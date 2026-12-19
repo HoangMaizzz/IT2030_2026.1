@@ -1,0 +1,64 @@
+% =====================================================================
+%  main.tex -- File ghép chính của survey
+%  "Hallucination trong Mô hình Ngôn ngữ Lớn"
+%
+%  KHÔNG viết nội dung ở đây. Mỗi mục nằm trong một file riêng ở
+%  sections/, bảng ở tables/, hình ở figures/, phụ lục ở appendix/.
+%  TV1 là người duy nhất sửa file này.
+%
+%  Biên dịch: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX
+%  (Overleaf: Menu > Compiler = pdfLaTeX)
+% =====================================================================
+\documentclass[11pt]{article}
+
+% Chế độ của template ACL:
+%   final    : bản nộp cuối (mặc định)
+%   review   : ẩn tên tác giả, có số dòng (dùng khi review chéo)
+%   preprint : có tên tác giả và số trang
+\usepackage[preprint]{acl}
+
+\input{preamble}
+
+% ---------------------------------------------------------------------
+%  Thông tin bài
+% ---------------------------------------------------------------------
+\title{Hallucination trong Mô hình Ngôn ngữ Lớn:\\
+       Nguyên nhân, Phát hiện và Giảm thiểu theo Vòng đời}
+
+\author{
+  Thành viên 1 \\ Trường / Khoa \\ \texttt{email1@example.edu} \And
+  Thành viên 2 \\ Trường / Khoa \\ \texttt{email2@example.edu} \And
+  Thành viên 3 \\ Trường / Khoa \\ \texttt{email3@example.edu} \AND
+  Thành viên 4 \\ Trường / Khoa \\ \texttt{email4@example.edu} \And
+  Thành viên 5 \\ Trường / Khoa \\ \texttt{email5@example.edu}
+}
+
+\begin{document}
+\maketitle
+
+% ----------------------------- Abstract ------------------------------
+\input{sections/00_abstract}
+
+% ----------------------------- Nội dung ------------------------------
+\input{sections/01_introduction}     % TV1
+\input{sections/02_taxonomy}         % TV1
+\input{sections/03_causes}           % TV2
+\input{sections/04_detection}        % TV3
+\input{sections/05_mitigation}       % TV4 (5.3 RAG do TV5 viết, được \input bên trong)
+\input{sections/06_benchmarks}       % TV5
+\input{sections/07_discussion}       % TV2
+\input{sections/08_conclusion}       % TV1
+
+% ------------------ Các mục không đánh số (chuẩn ACL) ----------------
+\input{sections/09_limitations}      % TV1 (cả nhóm góp ý)
+\input{sections/10_acknowledgments}  % TV1
+
+% ----------------------------- Tài liệu ------------------------------
+\bibliography{references}
+
+% ----------------------------- Phụ lục -------------------------------
+\appendix
+\input{appendix/A_methodology}       % TV1
+\input{appendix/B_glossary}          % TV1
+
+\end{document}

@@ -1,0 +1,18 @@
+% =====================================================================
+%  Mục 5.3. Bổ sung tri thức bằng truy xuất (RAG)
+%  Người viết: TV5 -- ~0,5 trang
+%  File này được \input bên trong sections/05_mitigation.tex
+%  Bài trích chính: lewis2020rag, asai2024selfrag, gao2023rag, liu2024lost
+% =====================================================================
+\subsection{Bổ sung tri thức bằng truy xuất}
+\label{sec:mitig-rag}
+\owner{TV5}
+
+\outline{Ý tưởng gốc: truy xuất tài liệu rồi sinh câu trả lời dựa trên tài liệu
+đó \citep{lewis2020rag}; các biến thể chính theo \citet{gao2023rag}.}
+
+\outline{Self-RAG: mô hình tự quyết khi nào cần truy xuất và tự chấm đầu ra
+\citep{asai2024selfrag}.}
+
+\outline{Giới hạn: RAG giảm lỗi factuality nhưng có thể gây lỗi faithfulness khi
+mô hình bỏ qua tài liệu \citep{liu2024lost}, xem \cref{sec:causes-inference}.}

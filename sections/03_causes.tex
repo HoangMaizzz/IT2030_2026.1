@@ -1,0 +1,38 @@
+% =====================================================================
+%  Mục 3. Vì sao LLM hallucinate -- Người viết: TV2 -- ~1,5 trang
+%  Hình 2: figures/fig2_causes.tex
+%  Bài trích chính: kalai2025why, xu2024inevitable, gekhman2024finetuning,
+%                   liu2024lost, yao2025reasoning, huang2025survey
+% =====================================================================
+\section{Vì sao LLM hallucinate}
+\label{sec:causes}
+\owner{TV2}
+
+\outline{Đoạn mở: giới thiệu \cref{fig:causes}, nguyên nhân xếp theo dữ liệu,
+huấn luyện và suy luận.}
+
+\input{figures/fig2_causes}
+
+\subsection{Nguyên nhân từ dữ liệu}
+\label{sec:causes-data}
+\outline{Dữ liệu sai hoặc lỗi thời; kiến thức hiếm, xuất hiện ít thì dễ bịa
+hơn \citep{huang2025survey,kalai2025why}.}
+
+\subsection{Nguyên nhân từ huấn luyện}
+\label{sec:causes-training}
+\outline{Mục tiêu dự đoán token không phân biệt đúng sai; fine-tune trên kiến
+thức mới làm tăng bịa \citep{gekhman2024finetuning}; cách chấm điểm thưởng cho
+việc đoán hơn là nói ``không biết'' \citep{kalai2025why}.
+ĐÂY LÀ ĐOẠN QUAN TRỌNG NHẤT CỦA MỤC.}
+
+\subsection{Nguyên nhân từ suy luận}
+\label{sec:causes-inference}
+\outline{Sampling ngẫu nhiên; ngữ cảnh dài khiến mô hình bỏ sót thông tin ở
+giữa \citep{liu2024lost}; mô hình suy luận có thể bịa nhiều hơn tùy cách huấn
+luyện \citep{yao2025reasoning}.}
+
+\subsection{Hallucination có tránh được không?}
+\label{sec:causes-theory}
+\outline{Không thể loại bỏ hoàn toàn \citep{xu2024inevitable}, nhưng có thể giảm
+bằng cách thưởng cho sự thận trọng \citep{kalai2025why}.
+Câu cuối nối sang \cref{sec:detection}.}

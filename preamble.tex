@@ -1,0 +1,72 @@
+% =====================================================================
+%  preamble.tex -- Gói lệnh và macro dùng chung
+%  Thêm gói mới ở ĐÂY, không thêm \usepackage trong các file sections/.
+% =====================================================================
+
+% --- Tiếng Việt (pdfLaTeX) -------------------------------------------
+\usepackage[T5,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,vietnamese]{babel}   % ngôn ngữ cuối = ngôn ngữ chính
+% Muốn viết bằng tiếng Anh: đổi thành [vietnamese,english]
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{inconsolata}
+
+% --- Toán, bảng, hình ------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}        % \toprule \midrule \bottomrule
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+% --- Sơ đồ (Hình 1 taxonomy, Hình 2 nguyên nhân) ---------------------
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[edges]{forest}
+
+% --- Tham chiếu chéo -------------------------------------------------
+% \cref{sec:causes} -> "Mục 3"; \cref{tab:detection} -> "Bảng 2"
+\usepackage[capitalise,noabbrev]{cleveref}
+\crefname{section}{Mục}{Mục}
+\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{Mục}{Mục}
+\Crefname{subsection}{Mục}{Mục}
+\crefname{table}{Bảng}{Bảng}
+\Crefname{table}{Bảng}{Bảng}
+\crefname{figure}{Hình}{Hình}
+\Crefname{figure}{Hình}{Hình}
+\crefname{appendix}{Phụ lục}{Phụ lục}
+\Crefname{appendix}{Phụ lục}{Phụ lục}
+
+% --- Màu cho sơ đồ ---------------------------------------------------
+\definecolor{factcolor}{HTML}{DCE9F5}
+\definecolor{faithcolor}{HTML}{FBE3D6}
+\definecolor{lifecolor}{HTML}{E2F0D9}
+\definecolor{rootcolor}{HTML}{EDEDED}
+
+% --- Ghi chú khi viết nháp -------------------------------------------
+% Đặt \showtodosfalse trước khi nộp để ẩn toàn bộ ghi chú.
+\newif\ifshowtodos
+\showtodostrue
+\newcommand{\TODO}[1]{\ifshowtodos\leavevmode{\color{red!75!black}\textbf{[TODO:} #1\textbf{]}}\fi}
+\newcommand{\outline}[1]{\ifshowtodos\leavevmode{\color{gray}\small\itshape #1}\fi}
+\newcommand{\owner}[1]{\ifshowtodos\marginpar{\color{blue}\tiny #1}\fi}
+
+% --- Thuật ngữ thống nhất (xem Phụ lục B) ----------------------------
+% Luôn dùng macro thay vì gõ tay, để cả bài gọi cùng một tên.
+\newcommand{\llm}{LLM}
+\newcommand{\llms}{LLM}
+\newcommand{\hallu}{hallucination}
+\newcommand{\factuality}{\textit{factuality hallucination}}
+\newcommand{\faithfulness}{\textit{faithfulness hallucination}}
+\newcommand{\rag}{RAG}
+\newcommand{\eg}{ví dụ,~}
+\newcommand{\ie}{tức là~}
+
+% Khoảng cách bảng gọn cho 2 cột
+\renewcommand{\arraystretch}{1.15}

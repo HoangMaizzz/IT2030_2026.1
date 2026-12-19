@@ -1,0 +1,46 @@
+% =====================================================================
+%  Mục 4. Phát hiện hallucination -- Người viết: TV3 -- ~1,5 trang
+%  Bảng 2: tables/tab2_detection.tex
+%  Bài trích chính: manakul2023selfcheckgpt, farquhar2024semantic,
+%                   kadavath2022know, orgad2025llms
+% =====================================================================
+\section{Phát hiện hallucination}
+\label{sec:detection}
+\owner{TV3}
+
+\outline{Đoạn mở: định nghĩa bài toán (cho câu hỏi và câu trả lời, đoán câu trả
+lời có bịa không); chia phương pháp theo mức truy cập vào mô hình: hộp đen,
+xác suất đầu ra, trạng thái ẩn. Tổng hợp ở \cref{tab:detection}.}
+
+\subsection{Dựa trên tri thức bên ngoài}
+\label{sec:detect-external}
+\outline{Tách câu trả lời thành các sự kiện rồi đối chiếu với nguồn; nối sang
+FActScore và SAFE ở \cref{sec:bench-longform}
+\citep{min2023factscore,wei2024longform}.}
+
+\subsection{Dựa trên độ bất định}
+\label{sec:detect-uncertainty}
+\outline{Xác suất token; mô hình tự ước lượng mình đúng hay sai
+\citep{kadavath2022know}; semantic entropy đo bất định theo nghĩa thay vì theo
+từ \citep{farquhar2024semantic}. Giải thích semantic entropy bằng một ví dụ
+nhỏ (có thể dùng công thức).}
+% Gợi ý công thức:
+% \begin{equation}
+%   SE(x) = -\sum_{c} p(c \mid x) \log p(c \mid x)
+% \end{equation}
+
+\subsection{Dựa trên tự nhất quán}
+\label{sec:detect-consistency}
+\outline{Lấy mẫu nhiều lần; câu trả lời mâu thuẫn nhau thì nhiều khả năng là bịa
+\citep{manakul2023selfcheckgpt}. Ưu điểm: không cần truy cập bên trong mô hình.}
+
+\subsection{Dựa trên trạng thái ẩn}
+\label{sec:detect-internal}
+\outline{Probing trên activation cho thấy mô hình ``biết nhiều hơn nó nói''
+\citep{orgad2025llms}.}
+
+\input{tables/tab2_detection}
+
+\paragraph{Nhận xét.}
+\outline{Chưa có phương pháp nào vừa rẻ vừa chính xác; nối sang
+\cref{sec:mitigation}: phát hiện được rồi thì sửa thế nào.}

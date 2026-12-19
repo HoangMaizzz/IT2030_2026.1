@@ -1,0 +1,36 @@
+% =====================================================================
+%  Mục 6. Đánh giá và benchmark -- Người viết: TV5 -- ~1 trang
+%  Bảng 4: tables/tab4_benchmarks.tex (số liệu lấy trực tiếp từ bài gốc)
+%  Bài trích chính: lin2022truthfulqa, li2023halueval, min2023factscore,
+%                   wei2024longform, bang2025hallulens
+% =====================================================================
+\section{Đánh giá và benchmark}
+\label{sec:benchmarks}
+\owner{TV5}
+
+\outline{Đoạn mở: đo hallucination khó vì cần biết sự thật; hai kiểu đánh giá:
+câu trả lời ngắn và văn bản dài. Tổng hợp ở \cref{tab:benchmarks}.}
+
+\input{tables/tab4_benchmarks}
+
+\subsection{Câu trả lời ngắn}
+\label{sec:bench-short}
+\outline{TruthfulQA: câu hỏi gài hiểu lầm phổ biến \citep{lin2022truthfulqa};
+HaluEval: nhận ra hallucination trong QA, hội thoại, tóm tắt
+\citep{li2023halueval}.}
+
+\subsection{Văn bản dài}
+\label{sec:bench-longform}
+\outline{FActScore chấm từng sự kiện nguyên tử \citep{min2023factscore};
+LongFact và SAFE dùng LLM kết hợp Google Search để chấm tự động
+\citep{wei2024longform}.}
+
+\subsection{Benchmark thế hệ mới}
+\label{sec:bench-new}
+\outline{HalluLens tách rõ hallucination với factuality và sinh dữ liệu động để
+tránh rò rỉ \citep{bang2025hallulens}.}
+
+\subsection{Hạn chế của việc đánh giá}
+\label{sec:bench-limits}
+\outline{Rò rỉ dữ liệu benchmark vào tập huấn luyện; dùng LLM làm giám khảo cũng
+có thể sai. Ý này được dùng lại ở \cref{sec:discussion}.}

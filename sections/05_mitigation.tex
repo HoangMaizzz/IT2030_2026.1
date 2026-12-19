@@ -1,0 +1,42 @@
+% =====================================================================
+%  Mục 5. Giảm thiểu hallucination
+%  Người viết: TV4 (đoạn mở, 5.1, 5.2, 5.4, Bảng 3, đoạn kết)
+%              TV5 (5.3, file riêng sections/05_3_rag.tex)
+%  ~1,3 trang (TV4) + ~0,5 trang (TV5)
+%  Bảng 3: tables/tab3_mitigation.tex
+%  Bài trích chính: tian2024finetuning, chuang2024dola, li2023iti,
+%                   dhuliawala2024cove (+ lewis2020rag, asai2024selfrag, gao2023rag)
+% =====================================================================
+\section{Giảm thiểu hallucination}
+\label{sec:mitigation}
+\owner{TV4}
+
+\outline{Đoạn mở: các cách giảm thiểu được xếp theo vị trí can thiệp trong vòng
+đời, khớp với nguyên nhân ở \cref{sec:causes}. Tổng hợp ở \cref{tab:mitigation}.}
+
+\subsection{Can thiệp ở dữ liệu và huấn luyện}
+\label{sec:mitig-training}
+\outline{Factuality fine-tuning bằng DPO với nhãn đúng sai tự động
+\citep{tian2024finetuning}; nối với phát hiện của \citet{gekhman2024finetuning}
+ở \cref{sec:causes-training}.}
+
+\subsection{Can thiệp khi suy luận}
+\label{sec:mitig-inference}
+\outline{DoLa so sánh lớp sâu với lớp nông khi sinh token
+\citep{chuang2024dola}; ITI dịch activation theo hướng ``trung thực''
+\citep{li2023iti}. Cả hai không cần huấn luyện lại.}
+
+% ---- 5.3 do TV5 viết ở file riêng để tránh sửa trùng ----------------
+\input{sections/05_3_rag}
+
+\subsection{Tự kiểm chứng và prompting}
+\label{sec:mitig-selfverify}
+\outline{Chain-of-Verification gồm 4 bước: trả lời nháp, đặt câu hỏi kiểm chứng,
+trả lời từng câu, sửa câu trả lời \citep{dhuliawala2024cove}. Minh họa bằng
+một ví dụ ngắn.}
+
+\input{tables/tab3_mitigation}
+
+\paragraph{Nhận xét.}
+\outline{(Viết cùng TV5) Không có cách nào đủ một mình; thực tế thường kết hợp
+RAG với tự kiểm chứng.}

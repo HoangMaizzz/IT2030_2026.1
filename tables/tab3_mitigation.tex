@@ -1,0 +1,20 @@
+% Bảng 3 -- So sánh phương pháp giảm thiểu.
+% Người phụ trách: TV4; TV5 điền hàng RAG và Self-RAG.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l c l X@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{Giai đoạn} & \textbf{Huấn luyện lại?} & \textbf{Chi phí khi chạy} & \textbf{Loại hallucination nhắm tới} \\
+\midrule
+Factuality fine-tuning \citep{tian2024finetuning} & Huấn luyện & Có    & \TODO{} & \TODO{} \\
+DoLa \citep{chuang2024dola}                       & Suy luận   & Không & \TODO{} & \TODO{} \\
+ITI \citep{li2023iti}                             & Suy luận   & Không & \TODO{} & \TODO{} \\
+RAG \citep{lewis2020rag}                          & Suy luận   & \TODO{} & \TODO{} & \TODO{} \\ % TV5
+Self-RAG \citep{asai2024selfrag}                  & \TODO{}    & \TODO{} & \TODO{} & \TODO{} \\ % TV5
+CoVe \citep{dhuliawala2024cove}                   & Suy luận   & Không & \TODO{} & \TODO{} \\
+\bottomrule
+\end{tabularx}
+\caption{So sánh các phương pháp giảm thiểu hallucination (\cref{sec:mitigation}).}
+\label{tab:mitigation}
+\end{table*}

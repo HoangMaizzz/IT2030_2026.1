@@ -2,41 +2,124 @@
 %  Mục 5. Giảm thiểu hallucination
 %  Người viết: TV4 (đoạn mở, 5.1, 5.2, 5.4, Bảng 3, đoạn kết)
 %              TV5 (5.3, file riêng sections/05_3_rag.tex)
-%  ~1,3 trang (TV4) + ~0,5 trang (TV5)
+%  Mục 5 hiện được viết bằng tiếng Anh, bao gồm phần 5.3.
 %  Bảng 3: tables/tab3_mitigation.tex
 %  Bài trích chính: tian2024finetuning, chuang2024dola, li2023iti,
 %                   dhuliawala2024cove (+ lewis2020rag, asai2024selfrag, gao2023rag)
 % =====================================================================
-\section{Giảm thiểu hallucination}
+\begin{otherlanguage}{english}
+\newcommand{\tvfourenglishreferences}{%
+  \crefname{section}{Section}{Sections}%
+  \Crefname{section}{Section}{Sections}%
+  \crefname{subsection}{Section}{Sections}%
+  \Crefname{subsection}{Section}{Sections}%
+  \crefname{table}{Table}{Tables}%
+  \Crefname{table}{Table}{Tables}%
+  \crefname{figure}{Figure}{Figures}%
+  \Crefname{figure}{Figure}{Figures}%
+}
+\tvfourenglishreferences
+
+\section{Mitigating Hallucination}
 \label{sec:mitigation}
 \owner{TV4}
 
-\outline{Đoạn mở: các cách giảm thiểu được xếp theo vị trí can thiệp trong vòng
-đời, khớp với nguyên nhân ở \cref{sec:causes}. Tổng hợp ở \cref{tab:mitigation}.}
+The causes discussed in \cref{sec:causes} motivate interventions at different
+stages of the LLM lifecycle \citep{huang2025survey,lamba2026lifecycle}.
+We organize representative methods by what they change: the training objective,
+generation-time computation, available evidence, or response revision.
+The methods below primarily address factual errors; their results should not
+be interpreted as guarantees of faithfulness to every instruction or context.
+\Cref{tab:mitigation} summarizes their intervention points and costs.
 
-\subsection{Can thiệp ở dữ liệu và huấn luyện}
+\subsection{Data and Training Interventions}
 \label{sec:mitig-training}
-\outline{Factuality fine-tuning bằng DPO với nhãn đúng sai tự động
-\citep{tian2024finetuning}; nối với phát hiện của \citet{gekhman2024finetuning}
-ở \cref{sec:causes-training}.}
+One approach is to make factuality an explicit learning objective.
+\citet{tian2024finetuning} introduce FactTune: candidate responses are sampled,
+scored for factuality, and ranked to construct preference pairs for Direct
+Preference Optimization (DPO). Their reference-based variant uses FActScore
+to check atomic claims against Wikipedia; their reference-free variants
+estimate confidence through repeated answer sampling. These are automatic
+preference signals, rather than manually verified truth labels. Scoring is
+needed during data preparation, while the tuned model can generate normally
+at inference time.
 
-\subsection{Can thiệp khi suy luận}
+In their Llama-2-7B biography experiment, the reported proportion of correct
+claims rises from 68.7\% for supervised fine-tuning (SFT) to 88.0\% for
+FactTune-FS \citep[Table~2]{tian2024finetuning}. Relating this result to
+\cref{sec:causes-training} requires distinguishing the training objectives:
+\citet{gekhman2024finetuning} associate
+learning previously unknown facts through SFT with increased hallucination
+in their closed-book QA experiments. That finding concerns a different
+training setup and does not establish the same effect for FactTune's DPO
+objective. FactTune's reference-based signal depends on retrieved evidence
+and the fact-checking model, while its confidence-based signal depends on
+calibration.
+
+\subsection{Inference-Time Interventions}
 \label{sec:mitig-inference}
-\outline{DoLa so sánh lớp sâu với lớp nông khi sinh token
-\citep{chuang2024dola}; ITI dịch activation theo hướng ``trung thực''
-\citep{li2023iti}. Cả hai không cần huấn luyện lại.}
+When changing LLM weights is undesirable, interventions can instead modify
+how existing representations produce an answer. DoLa changes decoding:
+\citet{chuang2024dola} contrast the final layer's token log-probabilities
+with those of an intermediate layer selected dynamically using
+Jensen--Shannon divergence. A plausibility constraint restricts the candidate
+tokens. On LLaMA-7B, their open-ended TruthfulQA evaluation reports a
+\textit{True$\times$Info} score of 40.8\%, compared with 26.9\% for baseline
+decoding. This metric accounts for both truthfulness and informativeness.
+DoLa requires access to intermediate predictions, but no additional
+fine-tuning or retrieval. Its reliance on internal knowledge limits its
+ability to correct misinformation already learned by the model.
+
+ITI acts on activations rather than decoding scores. \citet{li2023iti} use
+probes trained on labeled question--answer pairs to select attention heads,
+then shift their activations along directions associated with truthful
+answers. Although ITI does not require fine-tuning LLM weights, it requires
+supervised preparation and access to internal computations. On Alpaca,
+\textit{True$\times$Info} increases from 32.5\% to 65.1\% under two-fold
+cross-validation on TruthfulQA. Stronger intervention can also increase
+uninformative responses, making intervention strength a practical trade-off.
+These results are not a direct comparison with DoLa because the model and
+evaluation protocols differ. Both approaches operate on internal knowledge;
+the next subsection considers supplying external evidence.
 
 % ---- 5.3 do TV5 viết ở file riêng để tránh sửa trùng ----------------
 \input{sections/05_3_rag}
 
-\subsection{Tự kiểm chứng và prompting}
+\subsection{Self-Verification and Prompting}
 \label{sec:mitig-selfverify}
-\outline{Chain-of-Verification gồm 4 bước: trả lời nháp, đặt câu hỏi kiểm chứng,
-trả lời từng câu, sửa câu trả lời \citep{dhuliawala2024cove}. Minh họa bằng
-một ví dụ ngắn.}
+An alternative that does not require internal access is to revise the
+response through prompting. Chain-of-Verification (CoVe) uses the same LLM
+to draft an answer, plan verification questions, answer them, and generate
+a revised response \citep{dhuliawala2024cove}. In its factored variant,
+verification questions are answered independently without access to the
+draft, reducing opportunities to repeat its errors. \Cref{fig:cove} shows
+how checking individual birthplaces can identify unsuitable entries in a
+generated list. The original experiments use the LLM itself for verification,
+without retrieval tools.
+
+For Llama~65B biography generation, CoVe's factor+revise variant raises
+FActScore from 55.9 to 71.4, while the average number of generated facts
+falls from 16.6 to 12.3 \citep[Table~3]{dhuliawala2024cove}. Reporting both
+quantities distinguishes factual precision from the amount of content.
+Additional verification prompts increase inference cost, and the verifier
+can still make mistakes. Thus, the revised response is not guaranteed to
+be factually correct.
+
+\input{figures/fig3_cove}
 
 \input{tables/tab3_mitigation}
 
-\paragraph{Nhận xét.}
-\outline{(Viết cùng TV5) Không có cách nào đủ một mình; thực tế thường kết hợp
-RAG với tự kiểm chứng.}
+\FloatBarrier
+\paragraph{Synthesis.}
+Method selection therefore depends on access, preparation, and inference
+budgets, rather than a ranking across these different experiments.
+Combining interventions is worth examining: \citet[Table~4]{tian2024finetuning}
+find that adding DoLa to FactTune improves factuality in most tested
+combinations, but not all. \citet{dhuliawala2024cove} propose retrieval during
+verification as future work; their experiments do not establish the
+effectiveness of that combination. Evaluations in \cref{sec:benchmarks}
+should consequently consider factuality, retained information, and cost
+together.
+
+\FloatBarrier
+\end{otherlanguage}

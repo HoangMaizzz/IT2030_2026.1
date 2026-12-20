@@ -1,20 +1,42 @@
 % Bảng 3 -- So sánh phương pháp giảm thiểu.
 % Người phụ trách: TV4; TV5 điền hàng RAG và Self-RAG.
-\begin{table*}[t]
+\begin{table}[tbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l l c l X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}
+  >{\raggedright\arraybackslash}p{0.14\linewidth}
+  >{\raggedright\arraybackslash}p{0.13\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Phương pháp} & \textbf{Giai đoạn} & \textbf{Huấn luyện lại?} & \textbf{Chi phí khi chạy} & \textbf{Loại hallucination nhắm tới} \\
+\textbf{Method} & \textbf{Intervention} & \textbf{LLM fine-tuning?} & \textbf{Inference overhead} & \textbf{Primary target} \\
 \midrule
-Factuality fine-tuning \citep{tian2024finetuning} & Huấn luyện & Có    & \TODO{} & \TODO{} \\
-DoLa \citep{chuang2024dola}                       & Suy luận   & Không & \TODO{} & \TODO{} \\
-ITI \citep{li2023iti}                             & Suy luận   & Không & \TODO{} & \TODO{} \\
-RAG \citep{lewis2020rag}                          & Suy luận   & \TODO{} & \TODO{} & \TODO{} \\ % TV5
-Self-RAG \citep{asai2024selfrag}                  & \TODO{}    & \TODO{} & \TODO{} & \TODO{} \\ % TV5
-CoVe \citep{dhuliawala2024cove}                   & Suy luận   & Không & \TODO{} & \TODO{} \\
+FactTune \citep{tian2024finetuning} & Training objective & Yes & Standard generation after tuning & Factuality in long-form generation \\
+\addlinespace
+DoLa \citep{chuang2024dola} & Decoding & No & Extra intermediate-layer predictions & Factuality using internal knowledge \\
+\addlinespace
+ITI \citep{li2023iti} & Activations & No\textsuperscript{a} & Additional activation shifts & Truthfulness; evaluated mainly on TruthfulQA \\
+\addlinespace
+RAG \citep{lewis2020rag,gao2023rag} & Retrieval and conditioning & Optional\textsuperscript{b} & Retrieval and passage-conditioned generation & Factuality through external evidence \\ % TV5
+\addlinespace
+Self-RAG \citep{asai2024selfrag} & Training and adaptive retrieval & Yes & Conditional retrieval, candidate generation and critique tokens & Factuality and support from retrieved sources \\ % TV5
+\addlinespace
+CoVe \citep{dhuliawala2024cove} & Prompting and revision & No & Multiple generations; depends on facts checked & Factuality through response revision \\
 \bottomrule
 \end{tabularx}
-\caption{So sánh các phương pháp giảm thiểu hallucination (\cref{sec:mitigation}).}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+\textsuperscript{a}ITI requires labeled data and probe training to select
+heads and estimate intervention directions.
+\textsuperscript{b}RAG denotes the broader retrieval-augmented approach:
+prompt-based pipelines can keep the generator frozen, whereas
+\citet{lewis2020rag} fine-tune the generator and query encoder.
+Inference overhead excludes offline data preparation and training, including
+ITI's supervised setup and Self-RAG's critic-based annotations. Primary
+targets summarize the studied settings, not guarantees over all
+hallucination types.
+\end{minipage}
+\caption{Comparison of representative hallucination mitigation methods
+(\cref{sec:mitigation}).}
 \label{tab:mitigation}
-\end{table*}
+\end{table}

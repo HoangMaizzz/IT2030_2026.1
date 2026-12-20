@@ -4,15 +4,39 @@
 %  File này được \input bên trong sections/05_mitigation.tex
 %  Bài trích chính: lewis2020rag, asai2024selfrag, gao2023rag, liu2024lost
 % =====================================================================
-\subsection{Bổ sung tri thức bằng truy xuất}
+\subsection{Retrieval-Augmented Generation}
 \label{sec:mitig-rag}
 \owner{TV5}
 
-\outline{Ý tưởng gốc: truy xuất tài liệu rồi sinh câu trả lời dựa trên tài liệu
-đó \citep{lewis2020rag}; các biến thể chính theo \citet{gao2023rag}.}
+When the required knowledge is missing or outdated, retrieval-augmented
+generation (RAG) supplies external passages as evidence for generation.
+\citet{lewis2020rag} combine a dense retriever with a BART generator,
+jointly fine-tuning the query encoder and generator while keeping the
+document encoder and index fixed. Their RAG-Sequence and RAG-Token models
+marginalize over retrieved passages at the sequence and token levels,
+respectively. This trained architecture should be distinguished from
+prompt-based RAG with a frozen generator. More broadly,
+\citet{gao2023rag} distinguish naive retrieve-and-generate pipelines,
+advanced pipelines with retrieval and context-processing improvements,
+and modular designs with reconfigurable components.
 
-\outline{Self-RAG: mô hình tự quyết khi nào cần truy xuất và tự chấm đầu ra
-\citep{asai2024selfrag}.}
+Beyond supplying passages, a system must decide when retrieval is useful
+and how to use the results. Self-RAG trains a generator to emit reflection
+tokens that control retrieval and assess passage relevance, evidential
+support, and response utility \citep{asai2024selfrag}. When retrieval is
+triggered, passage-conditioned continuation candidates are generated and
+ranked using these signals. A separate critic supplies training annotations
+offline; it is not required at inference, when the generator predicts the
+reflection tokens itself. Thus, Self-RAG requires generator training, and
+its runtime cost depends on retrieval frequency and candidate decoding.
 
-\outline{Giới hạn: RAG giảm lỗi factuality nhưng có thể gây lỗi faithfulness khi
-mô hình bỏ qua tài liệu \citep{liu2024lost}, xem \cref{sec:causes-inference}.}
+These mechanisms still depend on finding useful evidence and using it
+correctly. \citet{gao2023rag} identify retrieval failures and unsupported
+generation as remaining challenges. In controlled multi-document QA
+experiments, \citet{liu2024lost} observe lower performance when relevant
+information lies in the middle of long contexts, as discussed in
+\cref{sec:causes-inference}. This finding motivates checking evidence use
+rather than assuming that retrieving the right passage is sufficient.
+Similarly, Self-RAG's predicted support tokens are learned assessments,
+not independent proof of correctness. The next subsection considers
+verification and revision of an already generated draft.

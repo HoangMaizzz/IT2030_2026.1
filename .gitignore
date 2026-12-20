@@ -10,3 +10,8 @@
 *.synctex.gz
 main.pdf
 *.zip
+Kế-hoạch-survey-Hallucination-trong-LLM (1).pdf
+
+# Local TV4 reading notes and figure previews
+/TV4_outline_va_ghi_chu_vi.md
+/.local/tv4-survey/

@@ -13,6 +13,22 @@
 \usepackage{microtype}
 \usepackage{inconsolata}
 
+% --- Bố cục một cột, giữ kiểu chữ và trích dẫn ACL -------------------
+\usepackage{etoolbox}
+\setlength{\titlebox}{12\baselineskip}
+\makeatletter
+\AtBeginDocument{%
+  \onecolumn
+  \raggedbottom
+  \patchcmd{\maketitle}
+    {\twocolumn[\@maketitle]}
+    {\@maketitle\suppressfloats[t]}
+    {}
+    {\PackageError{survey}{Cannot switch ACL title to one column}
+      {Check the maketitle definition in acl.sty.}}%
+}
+\makeatother
+
 % --- Toán, bảng, hình ------------------------------------------------
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}        % \toprule \midrule \bottomrule
@@ -68,5 +84,5 @@
 \newcommand{\eg}{ví dụ,~}
 \newcommand{\ie}{tức là~}
 
-% Khoảng cách bảng gọn cho 2 cột
+% Khoảng cách bảng
 \renewcommand{\arraystretch}{1.15}

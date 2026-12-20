@@ -1,38 +1,100 @@
-% =====================================================================
-%  Mục 3. Vì sao LLM hallucinate -- Người viết: TV2 -- ~1,5 trang
-%  Hình 2: figures/fig2_causes.tex
-%  Bài trích chính: kalai2025why, xu2024inevitable, gekhman2024finetuning,
-%                   liu2024lost, yao2025reasoning, huang2025survey
-% =====================================================================
-\section{Vì sao LLM hallucinate}
+% Section 3 -- TV2. Evidence and review notes: notes/TV2_sources_and_handoff.md.
+% Keep existing labels: other members refer to these subsections.
+\begingroup
+\selectlanguage{english}
+\section{Why LLMs Hallucinate}
 \label{sec:causes}
 \owner{TV2}
 
-\outline{Đoạn mở: giới thiệu \cref{fig:causes}, nguyên nhân xếp theo dữ liệu,
-huấn luyện và suy luận.}
+Hallucination can arise at several points in a model's lifecycle.
+Figure~\ref{fig:causes} organizes the causes into data, training, and
+inference, following the framework of \citet{huang2025survey}. These stages
+interact: incomplete evidence can leave a knowledge gap, training can reward
+an unsupported answer, and inference can turn that answer into fluent text.
+This distinction connects the taxonomy in Section~\ref{sec:taxonomy} to
+the interventions discussed in Section~\ref{sec:mitigation}.
 
 \input{figures/fig2_causes}
 
-\subsection{Nguyên nhân từ dữ liệu}
+\subsection{Causes Related to Data}
 \label{sec:causes-data}
-\outline{Dữ liệu sai hoặc lỗi thời; kiến thức hiếm, xuất hiện ít thì dễ bịa
-hơn \citep{huang2025survey,kalai2025why}.}
+Training corpora contain misinformation and knowledge that becomes outdated.
+Learning to reproduce these corpora can therefore reproduce their errors.
+Coverage is also uneven: frequently discussed entities receive more evidence
+than rare facts, while events after data collection may be absent altogether
+\citep{huang2025survey}. Missing information and incorrect information are
+different problems, but either can produce a factuality hallucination when a
+model presents an unsupported completion as established knowledge. For
+example, a question about a recently changed organizational role requires
+current evidence; familiarity with the organization does not establish who
+holds that role now.
 
-\subsection{Nguyên nhân từ huấn luyện}
+\subsection{Causes Related to Training}
 \label{sec:causes-training}
-\outline{Mục tiêu dự đoán token không phân biệt đúng sai; fine-tune trên kiến
-thức mới làm tăng bịa \citep{gekhman2024finetuning}; cách chấm điểm thưởng cho
-việc đoán hơn là nói ``không biết'' \citep{kalai2025why}.
-ĐÂY LÀ ĐOẠN QUAN TRỌNG NHẤT CỦA MỤC.}
+Next-token prediction rewards matching observed text rather than directly
+checking each statement against reality. As \citet{huang2025survey} explain,
+limitations of pre-training and alignment can consequently affect factual
+reliability. \citet{kalai2025why} complement this account by separating
+statistical errors acquired during pre-training from incentives that preserve
+confident mistakes after post-training. Fluency alone is therefore an
+insufficient indicator of factual support.
 
-\subsection{Nguyên nhân từ suy luận}
+Supervised fine-tuning can introduce a further mismatch between what a model
+already knows and what its training answers require it to assert.
+\citet{gekhman2024finetuning} investigate this in controlled closed-book QA
+experiments. Examples containing unfamiliar facts are learned more slowly
+than examples consistent with the model's existing knowledge. As the model
+eventually fits those unfamiliar examples, its tendency to hallucinate
+increases, including on previously known facts. Their training curves show
+why fitting more training answers can accompany worse held-out performance.
+The study uses a single model and a restricted QA setting, so it identifies
+a risk of this training regime rather than establishing that all fine-tuning
+harms factuality. This qualification matters when comparing knowledge
+injection with factuality-oriented training in
+Section~\ref{sec:mitig-training}.
+
+Evaluation can reinforce the same behavior. If an incorrect answer and
+``I do not know'' both receive zero credit, guessing offers a chance of
+earning credit while abstaining offers none \citep{kalai2025why}.
+Thus, rewarding answer accuracy without distinguishing errors from
+abstentions can favor confident guessing. Changing these incentives is
+different from merely adding more facts to the training set.
+
+\subsection{Causes Related to Inference}
 \label{sec:causes-inference}
-\outline{Sampling ngẫu nhiên; ngữ cảnh dài khiến mô hình bỏ sót thông tin ở
-giữa \citep{liu2024lost}; mô hình suy luận có thể bịa nhiều hơn tùy cách huấn
-luyện \citep{yao2025reasoning}.}
+Decoding determines which continuation is produced from the learned
+distribution. Stochastic sampling can select less-supported alternatives,
+but deterministic decoding is not a factuality guarantee: choosing the most
+likely continuation still does not verify it \citep{huang2025survey}.
+Evidence already present in a prompt can also be poorly used.
+\citet{liu2024lost} test multi-document QA and key-value retrieval, finding
+that performance often falls when relevant information is placed in the
+middle rather than at the beginning or end of a long context. Their result
+concerns information use, not a universal hallucination rate. Nevertheless,
+it helps explain why supplying retrieved documents may fail to prevent
+faithfulness errors, motivating the discussion of RAG in
+Section~\ref{sec:mitig-rag}.
 
-\subsection{Hallucination có tránh được không?}
+Longer reasoning is likewise insufficient by itself.
+\citet{yao2025reasoning} compare publicly released reasoning models on
+SimpleQA and TriviaQA. Models trained with cold-start supervised fine-tuning
+followed by reinforcement learning generally improve factual performance,
+whereas distillation-only and RL-only pipelines show less favorable results.
+The authors identify repeated flawed reasoning and mismatches between a
+reasoning trace and its final answer. Because the study cannot fully control
+the models' training histories, these comparisons should not be treated as
+isolated causal estimates of individual training steps.
+
+\subsection{Can Hallucination Be Eliminated?}
 \label{sec:causes-theory}
-\outline{Không thể loại bỏ hoàn toàn \citep{xu2024inevitable}, nhưng có thể giảm
-bằng cách thưởng cho sự thận trọng \citep{kalai2025why}.
-Câu cuối nối sang \cref{sec:detection}.}
+\citet{xu2024inevitable} formalize hallucination as disagreement with a
+deterministic, computable ground-truth function. Their results rule out a
+universal guarantee of learning all computable ground-truth functions.
+This worst-case statement does not establish a minimum error rate on a
+particular benchmark, nor does it rule out reliable answers within a
+restricted domain. Meanwhile, \citet{kalai2025why} argue that post-training
+and evaluation can discourage confident errors by recognizing uncertainty.
+Practical progress therefore requires both reducing errors and identifying
+when an answer lacks support. Section~\ref{sec:detection} examines the latter
+problem.
+\endgroup

@@ -1,23 +1,44 @@
-% =====================================================================
-%  Mục 7. Thảo luận và thách thức mở -- Người viết: TV2 -- ~0,7 trang
-%  Mỗi thách thức một đoạn \paragraph{}.
-%  Bài trích chính: kalai2025why, yao2025reasoning, alansari2025survey,
-%                   lamba2026lifecycle
-% =====================================================================
-\section{Thảo luận và thách thức mở}
+% Section 7 -- TV2. Research priorities also serve as a handoff to TV1.
+\begingroup
+\selectlanguage{english}
+\section{Discussion and Open Challenges}
 \label{sec:discussion}
 \owner{TV2}
 
-\paragraph{Hữu ích và thận trọng.}
-\outline{Giảm bịa dễ khiến mô hình từ chối quá nhiều \citep{kalai2025why}.}
+\paragraph{Usefulness and calibrated caution.}
+A system that avoids every difficult question may make fewer false claims
+while providing little useful information. The incentive problem identified
+by \citet{kalai2025why} suggests evaluating errors, correct answers, and
+abstentions separately. A useful comparison should report how much a model
+answers alongside its error rate on answered questions. The open challenge
+is to make caution depend on available evidence rather than encourage
+either indiscriminate guessing or indiscriminate refusal.
 
-\paragraph{Mô hình suy luận và agent.}
-\outline{Lỗi trong chuỗi suy luận dài bị tích lũy \citep{yao2025reasoning}.}
+\paragraph{Reasoning models and agents.}
+The repeated flaws and reasoning--answer mismatches reported by
+\citet{yao2025reasoning} caution against treating a longer explanation as
+verification. Their experiments concern fact-seeking QA, so extending the
+finding to agents remains a research question. In a multi-step workflow,
+an unsupported intermediate claim could become an assumption for later
+actions. Evaluation should therefore examine intermediate evidence and
+downstream consequences as well as final-answer correctness.
 
-\paragraph{Đo lường chưa thống nhất.}
-\outline{Mỗi benchmark định nghĩa hallucination một kiểu (lấy ý từ
-\cref{sec:bench-limits}).}
+\paragraph{Comparable and trustworthy evaluation.}
+As Section~\ref{sec:benchmarks} illustrates, benchmark scores answer different
+questions. TruthfulQA tests resistance to common misconceptions, whereas
+FActScore measures the proportion of supported atomic claims in long-form
+responses \citep{lin2022truthfulqa,min2023factscore}. These scores cannot be
+interpreted as interchangeable hallucination rates. Task, reference sources,
+answer coverage, and judging procedure should accompany comparisons.
+Section~\ref{sec:bench-limits} further highlights contamination and evaluator
+reliability; automated judgments should be audited against human assessment
+on a documented sample.
 
-\paragraph{Đa phương thức.}
-\outline{(Tùy chọn, một câu) Hallucination ở mô hình ảnh và video nằm ngoài
-phạm vi bài này \citep{alansari2025survey}.}
+\paragraph{Research priorities and scope.}
+Two priorities follow from this synthesis: develop evidence-sensitive
+abstention policies evaluated at comparable answer coverage, and evaluate
+whether claim-level verification prevents errors from propagating through
+long reasoning or agent workflows. These are proposed directions rather
+than demonstrated solutions. Hallucination in image and video models
+remains outside this survey's text-only scope.
+\endgroup

@@ -37,6 +37,20 @@ một ví dụ ngắn.}
 
 \input{tables/tab3_mitigation}
 
-\paragraph{Nhận xét.}
-\outline{(Viết cùng TV5) Không có cách nào đủ một mình; thực tế thường kết hợp
-RAG với tự kiểm chứng.}
+\begingroup
+\selectlanguage{english}
+
+\paragraph{Discussion.}
+The methods in Table~\ref{tab:mitigation} address different sources of
+error. Retrieval supplies external evidence, while verification checks
+whether a proposed answer is supported. Combining these components is
+a reasonable design choice, but its benefit must be evaluated against
+the additional computational cost
+\citep{gao2023rag,dhuliawala2024cove}.
+The training requirements listed for RAG and Self-RAG refer to the
+models in the original papers; a retrieval pipeline using frozen models
+does not necessarily require additional training.
+Evaluation should examine both factual correctness and evidence
+faithfulness, alongside answer coverage and inference cost.
+
+\endgroup

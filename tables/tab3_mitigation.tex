@@ -10,8 +10,18 @@
 Factuality fine-tuning \citep{tian2024finetuning} & Huấn luyện & Có    & \TODO{} & \TODO{} \\
 DoLa \citep{chuang2024dola}                       & Suy luận   & Không & \TODO{} & \TODO{} \\
 ITI \citep{li2023iti}                             & Suy luận   & Không & \TODO{} & \TODO{} \\
-RAG \citep{lewis2020rag}                          & Suy luận   & \TODO{} & \TODO{} & \TODO{} \\ % TV5
-Self-RAG \citep{asai2024selfrag}                  & \TODO{}    & \TODO{} & \TODO{} & \TODO{} \\ % TV5
+RAG \citep{lewis2020rag}
+& \shortstack[l]{Training and\\inference}
+& \shortstack{Yes\\(original model)}
+& \shortstack[l]{Additional retrieval step\\and longer input context}
+& Primarily \factuality{}; evidence faithfulness still requires evaluation
+\\ % TV5
+Self-RAG \citep{asai2024selfrag}
+& \shortstack[l]{Training and\\inference}
+& Yes
+& \shortstack[l]{Variable cost depending on\\retrieval frequency and\\candidate passages evaluated}
+& \factuality{} and evidence-related \faithfulness{}
+\\ % TV5
 CoVe \citep{dhuliawala2024cove}                   & Suy luận   & Không & \TODO{} & \TODO{} \\
 \bottomrule
 \end{tabularx}

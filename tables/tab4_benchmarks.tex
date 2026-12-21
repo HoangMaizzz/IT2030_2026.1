@@ -1,20 +1,70 @@
-% Bảng 4 -- Tổng hợp benchmark. Người phụ trách: TV5.
-% Số liệu (kích thước...) lấy TRỰC TIẾP từ bài gốc, không ước lượng.
+% Table 4 -- TV5
 \begin{table*}[t]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l c X l l X@{}}
+\setlength{\tabcolsep}{3pt}
+
+\begin{tabularx}{\textwidth}{
+  @{}
+  >{\raggedright\arraybackslash}p{0.15\textwidth}
+  c
+  *{4}{>{\raggedright\arraybackslash}X}
+  @{}
+}
 \toprule
-\textbf{Benchmark} & \textbf{Năm} & \textbf{Tác vụ} & \textbf{Kích thước} & \textbf{Loại} & \textbf{Cách chấm} \\
+\textbf{Benchmark} &
+\textbf{Year} &
+\textbf{Task} &
+\textbf{Scale} &
+\textbf{Focus} &
+\textbf{Scoring} \\
 \midrule
-TruthfulQA \citep{lin2022truthfulqa}   & 2022 & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-HaluEval \citep{li2023halueval}        & 2023 & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-FActScore \citep{min2023factscore}     & 2023 & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-LongFact / SAFE \citep{wei2024longform}& 2024 & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-HalluLens \citep{bang2025hallulens}    & 2025 & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+
+TruthfulQA \citep{lin2022truthfulqa} &
+2022 &
+Answer questions targeting common misconceptions &
+817 questions; 38 categories &
+\factuality{} &
+Truthfulness and informativeness; multiple-choice evaluation also available \\
+\addlinespace
+
+HaluEval \citep{li2023halueval} &
+2023 &
+Detect hallucinations in QA, dialogue, and summarization &
+30,000 task-specific samples; 5,000 general responses &
+\factuality{} and \faithfulness{}, depending on task &
+Hallucination recognition accuracy against benchmark labels \\
+\addlinespace
+
+FActScore \citep{min2023factscore} &
+2023 &
+Evaluate factual precision in generated biographies &
+183 people in the human-labeled study &
+\factuality{} &
+Proportion of atomic facts supported by a reference source \\
+\addlinespace
+
+LongFact / SAFE \citep{wei2024longform} &
+2024 &
+Generate and evaluate long-form factual answers &
+2,280 prompts; 38 topics &
+\factuality{} &
+Search-based fact checking; precision and $F_1@K$ \\
+\addlinespace
+
+HalluLens \citep{bang2025hallulens} &
+2025 &
+Evaluate short answers, long answers, refusal, and context consistency &
+Dynamic; 5,000 questions per PreciseWikiQA test set &
+Extrinsic and intrinsic hallucination under its own taxonomy &
+Task-specific correctness, support, refusal, and false acceptance metrics \\
+
 \bottomrule
 \end{tabularx}
-\caption{Tổng hợp các benchmark đánh giá hallucination (\cref{sec:benchmarks}).
-Cột ``Loại'' theo taxonomy ở \cref{sec:taxonomy}.}
+
+\caption{Representative hallucination evaluation resources.
+Dataset sizes refer to different units and are not directly comparable.
+SAFE is an evaluation method used with LongFact.
+HalluLens uses its own taxonomy; see Section~\ref{sec:bench-new}.}
 \label{tab:benchmarks}
 \end{table*}

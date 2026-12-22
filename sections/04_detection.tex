@@ -4,43 +4,116 @@
 %  Bài trích chính: manakul2023selfcheckgpt, farquhar2024semantic,
 %                   kadavath2022know, orgad2025llms
 % =====================================================================
-\section{Phát hiện hallucination}
+\begingroup
+\selectlanguage{english}
+\crefname{section}{Section}{Sections}%
+\Crefname{section}{Section}{Sections}%
+\crefname{subsection}{Section}{Sections}%
+\Crefname{subsection}{Section}{Sections}%
+\crefname{table}{Table}{Tables}%
+\Crefname{table}{Table}{Tables}%
+\crefname{figure}{Figure}{Figures}%
+\Crefname{figure}{Figure}{Figures}%
+
+\section{Detecting Hallucinations}
 \label{sec:detection}
 \owner{TV3}
 
-\outline{Đoạn mở: định nghĩa bài toán (cho câu hỏi và câu trả lời, đoán câu trả
-lời có bịa không); chia phương pháp theo mức truy cập vào mô hình: hộp đen,
-xác suất đầu ra, trạng thái ẩn. Tổng hợp ở \cref{tab:detection}.}
+\Cref{sec:causes} explained why language models hallucinate; this section
+asks how we can tell when they have. Given a prompt and a response, a
+detector estimates whether the response, or a single claim within it, is
+wrong. Methods differ mainly in the access they need: \emph{black-box}
+methods see only the generated text, \emph{grey-box} methods also read the
+token probabilities, and \emph{white-box} methods read the model's internal
+activations, which is possible only for open models. We group them into four
+families, compared in \cref{tab:detection}.
 
-\subsection{Dựa trên tri thức bên ngoài}
+\subsection{Checking against external knowledge}
 \label{sec:detect-external}
-\outline{Tách câu trả lời thành các sự kiện rồi đối chiếu với nguồn; nối sang
-FActScore và SAFE ở \cref{sec:bench-longform}
-\citep{min2023factscore,wei2024longform}.}
 
-\subsection{Dựa trên độ bất định}
+FActScore \citep{min2023factscore} splits a response into \emph{atomic
+facts}, short statements carrying one piece of information each, and checks
+whether each fact is supported by a knowledge source such as Wikipedia.
+Working below the sentence level matters: about 40\% of ChatGPT's sentences
+mixed supported and unsupported information. SAFE \citep{wei2024longform}
+replaces the fixed source with an LLM agent that writes Google Search queries
+for each fact and judges the results; it agreed with crowdsourced annotators
+on 72\% of facts and was right in 76\% of re-checked disagreements, at about
+\$0.19 per response. Both are discussed as benchmarks in
+\cref{sec:bench-longform}; used as detectors, they point to the exact claims
+that lack support. They are only as good as their evidence: search is thin
+in expert domains such as law and medicine, FActScore's automatic judge is
+more reliable for overall scores than for single facts, and both cover
+factual claims only.
+
+\subsection{Measuring uncertainty}
 \label{sec:detect-uncertainty}
-\outline{Xác suất token; mô hình tự ước lượng mình đúng hay sai
-\citep{kadavath2022know}; semantic entropy đo bất định theo nghĩa thay vì theo
-từ \citep{farquhar2024semantic}. Giải thích semantic entropy bằng một ví dụ
-nhỏ (có thể dùng công thức).}
-% Gợi ý công thức:
-% \begin{equation}
-%   SE(x) = -\sum_{c} p(c \mid x) \log p(c \mid x)
-% \end{equation}
 
-\subsection{Dựa trên tự nhất quán}
+Uncertainty methods treat the model's doubt as a warning sign. This is a
+risk estimate, not a verdict: a model can be confident and wrong. Low token
+probability often marks invented details \citep{manakul2023selfcheckgpt},
+but reading it requires grey-box access. \citet{kadavath2022know} show that
+large models are well calibrated on multiple-choice and true/false
+questions and can estimate P(True), the probability that their own answer is
+correct, although this needs few-shot examples to be calibrated. Models
+fine-tuned to predict whether they know an answer at all (P(IK)) transfer
+only partly to new tasks.
+
+Token probabilities also mix uncertainty about \emph{meaning} with
+uncertainty about \emph{wording}: ``Paris'', ``It's Paris'' and ``France's
+capital Paris'' look uncertain even though they agree. Semantic entropy
+\citep{farquhar2024semantic} samples about ten answers, groups those that
+entail each other in both directions into clusters $c$, and computes
+entropy over the clusters:
+\begin{equation}
+  SE(x) = -\sum_{c} p(c \mid x)\,\log p(c \mid x).
+\end{equation}
+A discrete variant sets $p(c \mid x)$ to the share of samples in each
+cluster, so it also works on closed models. Ten answers that all mean
+Paris give $SE = 0$; a six-to-four split between two different answers
+gives $SE \approx 0.67$, flagging a likely error. Across 30 model and dataset
+combinations, semantic entropy reached an AUROC of 0.79, ahead of naive
+entropy and P(True) (both about 0.70), without any training data. It
+detects only \emph{confabulations}, errors that change between samples, and
+misses errors the model repeats consistently.
+
+\subsection{Checking self-consistency}
 \label{sec:detect-consistency}
-\outline{Lấy mẫu nhiều lần; câu trả lời mâu thuẫn nhau thì nhiều khả năng là bịa
-\citep{manakul2023selfcheckgpt}. Ưu điểm: không cần truy cập bên trong mô hình.}
 
-\subsection{Dựa trên trạng thái ẩn}
+SelfCheckGPT \citep{manakul2023selfcheckgpt} assumes that facts a model
+knows recur across samples, while invented details vary and contradict each
+other. It draws extra samples (20 in the paper) and scores each sentence of
+the main response by how well the samples support it, using BERTScore,
+question answering, $n$-grams, natural language inference (NLI) or an LLM
+prompt. On 238 GPT-3 biographies from WikiBio, the prompt variant was best,
+NLI was nearly as good at lower cost, and most variants beat GPT-3's own
+token probabilities. Because it needs only sampled text, it works with any
+API model, but it costs many extra calls and, like semantic entropy, cannot
+see consistent errors: agreeing samples come from the same model with the
+same gaps in knowledge.
+
+\subsection{Probing hidden states}
 \label{sec:detect-internal}
-\outline{Probing trên activation cho thấy mô hình ``biết nhiều hơn nó nói''
-\citep{orgad2025llms}.}
+
+\citet{orgad2025llms} train linear probes on a model's internal activations
+to predict whether its answer is correct. The signal is strongest at the
+\emph{exact answer tokens}, such as ``Hartford'' in a long answer about the
+capital of Connecticut, and probing them outperformed logit-based scores and
+P(True). The probes transferred poorly between tasks needing different
+skills, suggesting that models hold several task-specific notions of
+truthfulness rather than one. When used to choose among 30 sampled answers,
+the probe raised accuracy by 30 to 40 points for some error types: models can
+encode the correct answer yet still generate a wrong one. Probing requires
+open weights and labelled training data.
+
+\paragraph{Summary.}
+As \cref{tab:detection} shows, no family is cheap, accurate and general at
+once. External checks are the easiest to trust but slow and limited to
+factual claims; sampling-based methods work on closed models but miss
+consistent errors; probes are cheap at inference but need open weights and
+do not transfer well. Detection is therefore most useful as a trigger: once
+a likely hallucination is flagged, the system can decline to answer, warn
+the user, or apply the mitigation methods of \cref{sec:mitigation}.
 
 \input{tables/tab2_detection}
-
-\paragraph{Nhận xét.}
-\outline{Chưa có phương pháp nào vừa rẻ vừa chính xác; nối sang
-\cref{sec:mitigation}: phát hiện được rồi thì sửa thế nào.}
+\endgroup

@@ -1,27 +1,29 @@
-% Appendix B -- TV1
 \section{Terminology}
 \label{app:glossary}
-\Cref{tab:glossary} defines the main terms as this paper uses them.
+\Cref{tab:glossary} defines the main terms as they are used in this survey.
 
-\begin{table}[!ht]
+\begin{table}[!t]
 \centering
-\small
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}P{1.75cm} L@{}}
 \toprule
-\textbf{Term} & \textbf{Meaning in this paper} \\
+\textbf{Term} & \textbf{Meaning} \\
 \midrule
 Hallucination & Plausible output that is false, unverifiable, or unfaithful to the input or to itself \\
-Factuality hallucination & Output that contradicts real-world facts or cannot be verified against them \\
+Factuality hallucination & Output that contradicts, or cannot be verified against, real-world knowledge \\
 Faithfulness hallucination & Output that departs from the instruction, the supplied context, or its own logic \\
+Atomic claim & A statement carrying one piece of information that can be checked on its own \\
 Abstention & Declining to answer, for example by saying ``I do not know'' \\
-Calibration & Agreement between a model's stated or estimated confidence and how often it is right \\
+Answer coverage & The share of questions a system attempts to answer \\
+Calibration & Agreement between stated confidence and the frequency of being correct \\
+Confabulation & A wrong answer that varies with irrelevant details such as the random seed \\
+Semantic entropy & Uncertainty over the meanings of sampled answers instead of their wording \\
+Probe & A small classifier trained on a model's internal activations \\
 Decoding & The procedure that turns next-token probabilities into text \\
-Semantic entropy & Uncertainty measured over the meanings of sampled answers rather than their wording \\
-Probing & Training a small classifier on a model's internal activations \\
 Retrieval-augmented generation (RAG) & Generating an answer conditioned on retrieved documents \\
-Atomic fact & A short statement that carries one piece of information and can be checked on its own \\
 \bottomrule
 \end{tabularx}
-\caption{Terminology used in this paper.}
+\caption{Terminology used in this survey.}
 \label{tab:glossary}
 \end{table}

@@ -1,28 +1,34 @@
-% Appendix A -- TV1. States only what the project plan records.
 \section{Paper Selection}
 \label{app:methodology}
-We fixed a core set of 26 papers before writing, so that each section could rest
-on a small, shared set of sources. The selection was purposive rather than systematic: we
-wanted foundational surveys, work on causes and theory, representative methods
-for each detection and mitigation family, and widely used or recent benchmarks.
-Where a paper has both a preprint and a published version, we cite the
-published one. \Cref{tab:papers} lists the papers by group. Two legal decisions
-used as examples in \cref{sec:intro} are cited separately.
+The review draws on 51 papers. A core set of 26 was fixed at the start to cover
+foundational surveys, causes and theory, detection, mitigation, and benchmarks. A
+further 25 were added during writing to fill specific gaps, such as evidence on rare
+facts, abstention, faithfulness to context, and evaluation of retrieval-based
+systems. Selection was purposive. We favored papers that introduced a method or
+benchmark discussed in later work, that provide controlled evidence about a cause, or
+that report a result which qualifies a common claim. We did not apply a formal search
+protocol or count exclusions.
 
-\begin{table}[!ht]
+Where both a preprint and a published version exist, we cite the published one.
+Numerical results are taken from the papers themselves. \Cref{tab:papers} lists the papers by
+their main role; many are cited in several sections. The two legal decisions cited in
+\cref{sec:intro} are not included in the count.
+
+\begin{table}[!t]
 \centering
-\small
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm} c >{\raggedright\arraybackslash}X@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}P{1.7cm} c L@{}}
 \toprule
-\textbf{Group} & \textbf{No.} & \textbf{References} \\
+\textbf{Role} & \textbf{No.} & \textbf{References} \\
 \midrule
-Foundational surveys & 5 & \citet{huang2025survey}; \citet{zhang2025siren}; \citet{ji2023survey}; \citet{alansari2025survey}; \citet{lamba2026lifecycle} \\
-Causes and theory & 5 & \citet{kalai2025why}; \citet{xu2024inevitable}; \citet{gekhman2024finetuning}; \citet{liu2024lost}; \citet{yao2025reasoning} \\
-Detection & 4 & \citet{manakul2023selfcheckgpt}; \citet{farquhar2024semantic}; \citet{kadavath2022know}; \citet{orgad2025llms} \\
-Mitigation & 7 & \citet{lewis2020rag}; \citet{asai2024selfrag}; \citet{gao2023rag}; \citet{chuang2024dola}; \citet{li2023iti}; \citet{dhuliawala2024cove}; \citet{tian2024finetuning} \\
-Benchmarks & 5 & \citet{lin2022truthfulqa}; \citet{li2023halueval}; \citet{min2023factscore}; \citet{wei2024longform}; \citet{bang2025hallulens} \\
+Surveys & 6 & \citet{ji2023survey}; \citet{zhang2025siren}; \citet{huang2025survey}; \citet{alansari2025survey}; \citet{lamba2026lifecycle}; \citet{wen2025abstention} \\
+Causes, theory, and evidence of prevalence & 15 & \citet{maynez2020faithfulness}; \citet{lee2022factuality}; \citet{kandpal2023longtail}; \citet{mallen2023trust}; \citet{liu2024lost}; \citet{gekhman2024finetuning}; \citet{sharma2024sycophancy}; \citet{zhang2024snowball}; \citet{huang2024selfcorrect}; \citet{kalai2024calibrated}; \citet{xu2024inevitable}; \citet{kalai2025why}; \citet{yao2025reasoning}; \citet{dahl2024legal}; \citet{magesh2025legal} \\
+Detection and uncertainty & 9 & \citet{guo2017calibration}; \citet{kadavath2022know}; \citet{lin2022teaching}; \citet{kuhn2023semantic}; \citet{manakul2023selfcheckgpt}; \citet{azaria2023internal}; \citet{farquhar2024semantic}; \citet{kossen2024probes}; \citet{orgad2025llms} \\
+Mitigation & 12 & \citet{lewis2020rag}; \citet{gao2023rag}; \citet{gao2023rarr}; \citet{jiang2023flare}; \citet{li2023iti}; \citet{asai2024selfrag}; \citet{chuang2024dola}; \citet{dhuliawala2024cove}; \citet{shi2024cad}; \citet{tian2024finetuning}; \citet{yan2024crag}; \citet{zhang2024rtuning} \\
+Benchmarks & 9 & \citet{lin2022truthfulqa}; \citet{li2023halueval}; \citet{min2023factscore}; \citet{niu2024ragtruth}; \citet{vu2024freshllms}; \citet{wei2024longform}; \citet{wei2024simpleqa}; \citet{bang2025hallulens}; \citet{ravichander2025halogen} \\
 \bottomrule
 \end{tabularx}
-\caption{The 26 core papers by group.}
+\caption{The 51 papers reviewed, with the number in each role.}
 \label{tab:papers}
 \end{table}

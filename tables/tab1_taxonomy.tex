@@ -1,25 +1,24 @@
-% Table 1 -- TV1. Definitions paraphrase Huang et al.; examples are our own.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}l P{2.6cm} L L@{}}
 \toprule
 \textbf{Group} & \textbf{Type} & \textbf{Definition} & \textbf{Example} \\
 \midrule
-\multirow{2}{*}{Factuality}
-  & Factual contradiction & The output conflicts with a fact that can be checked. & ``The Eiffel Tower was completed in 1925.'' (It was completed in 1889.) \\
+\multirow{3}{*}{Factuality}
+  & Factual contradiction & A claim conflicts with verifiable knowledge. & ``The Eiffel Tower was completed in 1925.'' (It was completed in 1889.) \\
   \addlinespace
-  & Factual fabrication & The output states something that does not exist or cannot be verified. & A legal brief cites a court decision that was never issued. \\
+  & Factual fabrication & A claim refers to something that does not exist or cannot be verified. & A legal brief cites a court decision that was never issued. \\
 \midrule
-\multirow{3}{*}{Faithfulness}
-  & Instruction inconsistency & The output does not do what the user asked. & Asked to translate a question into Spanish, the model answers the question instead. \\
+\multirow{4}{*}{Faithfulness}
+  & Instruction inconsistency & The response does not carry out the instruction. & Asked to translate a question into Spanish, the model answers it instead. \\
   \addlinespace
-  & Context inconsistency & The output conflicts with the supplied text. & The source says a meeting moved to Thursday; the summary says Tuesday. \\
+  & Context inconsistency & A claim conflicts with, or is not supported by, the supplied context. & The source says a meeting moved to Thursday; the summary says Tuesday. \\
   \addlinespace
-  & Logical inconsistency & The output contradicts itself. & A solution derives $x = 4$ and then reports $x = 3$ as the answer. \\
+  & Logical inconsistency & Claims in the response contradict one another. & A solution derives $x = 4$ and then reports $x = 3$ as the answer. \\
 \bottomrule
 \end{tabularx}
-\caption{Five types of hallucination. The types follow \citet{huang2025survey},
-as do the instruction and logic examples; the other examples are ours.}
+\caption{Types of hallucination. The types follow \citet{huang2025survey}, as do
+the instruction and logic examples; the remaining examples are ours.}
 \label{tab:taxonomy}
 \end{table*}

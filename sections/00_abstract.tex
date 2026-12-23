@@ -1,17 +1,19 @@
-% Abstract -- TV1
 \begin{abstract}
-Large language models (LLMs) write fluent text that is sometimes false or
-unfaithful to the material they were given, and nothing in the wording warns
-the reader. This survey asks why this happens, how it can be detected, and how
-it can be reduced. We combine two views: \emph{what} is wrong with an output
-(factuality or faithfulness) and \emph{where} in the model lifecycle the
-problem arises (data, training, or inference). Using this frame, we compare
-four families of detection methods by the model access they need, compare
-mitigation methods by the stage at which they intervene, and review the main
-benchmarks and what their scores do and do not measure. Three points recur:
-knowledge gaps, training incentives, and poor use of evidence are different
-problems that need different remedies; no detector is cheap, accurate, and
-general at once; and benchmark scores are not interchangeable hallucination
-rates. We close with open challenges in calibrated abstention and in verifying
-intermediate claims during long reasoning.
+Large language models (LLMs) produce fluent text that can be false or
+unfaithful to the material they were given, often with no sign that anything is
+wrong. This survey examines why such \emph{hallucinations} occur, how they can be
+detected, how they can be reduced, and how progress is measured. We organize the
+literature along two axes: the \emph{type} of error (factuality or faithfulness)
+and the \emph{lifecycle stage} at which it originates (data, training, or
+inference). Within this framework we compare four families of detection methods
+by the model access they require, relate mitigation methods to the causes they
+address, and analyze what current benchmarks do and do not measure. The evidence
+supports three conclusions. Knowledge gaps, incentives that reward guessing, and
+poor use of evidence are distinct problems that call for distinct remedies. No
+detection family is at once cheap, accurate, and general, and methods that rely
+on the model's own outputs miss errors it makes consistently. Finally, benchmark
+scores are not interchangeable hallucination rates, and they are hard to
+interpret without the rate at which a model declines to answer. We map causes to
+suitable remedies, give guidance by level of model access, and identify open
+problems in calibrated abstention, long-horizon reasoning, and evaluation.
 \end{abstract}

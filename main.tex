@@ -1,29 +1,11 @@
-% =====================================================================
-%  main.tex -- Main file of the survey
-%  "Hallucination in Large Language Models"
-%
-%  Do NOT write content here. Each section has its own file in sections/;
-%  tables are in tables/, figures in figures/, appendices in appendix/.
-%  Only TV1 edits this file.
-%
-%  Build: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX
-%  (Overleaf: Menu > Compiler = pdfLaTeX)
-% =====================================================================
+% Hallucination in Large Language Models: a survey.
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
 \documentclass[11pt]{article}
-
-% ACL template modes:
-%   final    : camera-ready version (default)
-%   review   : anonymous, with line numbers (use for peer review)
-%   preprint : with author names and page numbers
 \usepackage[preprint]{acl}
-
 \input{preamble}
 
-% ---------------------------------------------------------------------
-%  Paper information
-% ---------------------------------------------------------------------
-\title{Hallucination in Large Language Models:\\
-       Causes, Detection, and Mitigation across the Lifecycle}
+\title{Hallucination in Large Language Models: \\
+       A Lifecycle Survey of Causes, Detection, Mitigation, and Evaluation}
 
 \author{
   Member 1 \\ University / Department \\ \texttt{email1@example.edu} \And
@@ -36,29 +18,21 @@
 \begin{document}
 \maketitle
 
-% ----------------------------- Abstract ------------------------------
 \input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_taxonomy}
+\input{sections/03_causes}
+\input{sections/04_detection}
+\input{sections/05_mitigation}
+\input{sections/06_benchmarks}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+\input{sections/09_limitations}
 
-% ----------------------------- Main text ------------------------------
-\input{sections/01_introduction}     % TV1
-\input{sections/02_taxonomy}         % TV1
-\input{sections/03_causes}           % TV2
-\input{sections/04_detection}        % TV3
-\input{sections/05_mitigation}       % TV4 (5.3 RAG is written by TV5 and \input inside)
-\input{sections/06_benchmarks}       % TV5
-\input{sections/07_discussion}       % TV2
-\input{sections/08_conclusion}       % TV1
-
-% ------------------ Unnumbered sections (ACL style) ----------------
-\input{sections/09_limitations}      % TV1 (with input from the team)
-% \input{sections/10_acknowledgments}  % TV1
-
-% ----------------------------- References ------------------------------
 \bibliography{references}
 
-% ----------------------------- Appendices -------------------------------
 \appendix
-\input{appendix/A_methodology}       % TV1
-\input{appendix/B_glossary}          % TV1
+\input{appendix/A_methodology}
+\input{appendix/B_glossary}
 
 \end{document}

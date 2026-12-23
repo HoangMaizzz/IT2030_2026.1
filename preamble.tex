@@ -1,95 +1,61 @@
-% =====================================================================
-%  preamble.tex -- Shared packages and macros
-%  Add new packages HERE, never \usepackage inside files in sections/.
-% =====================================================================
+% Shared packages and macros.
 
-% --- Language: English (pdfLaTeX) ------------------------------------
-% T5 and vietnamese stay loaded so that Vietnamese names, and outlines
-% not yet replaced by English drafts, still compile.
-\usepackage[T5,T1]{fontenc}
+% Language and fonts
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[vietnamese,english]{babel}   % last language = main language
-% Fallbacks so Vietnamese letters missing from T1 still print in English text.
-\DeclareTextCommandDefault{\h}[1]{{\fontencoding{T5}\selectfont\h{#1}}}
-\DeclareTextSymbolDefault{\ohorn}{T5}
-\DeclareTextSymbolDefault{\OHORN}{T5}
-\DeclareTextSymbolDefault{\uhorn}{T5}
-\DeclareTextSymbolDefault{\UHORN}{T5}
-\DeclareTextCommandDefault{\abreve}{\u{a}}
-\DeclareTextCommandDefault{\ABREVE}{\u{A}}
-\DeclareTextCommandDefault{\acircumflex}{\^{a}}
-\DeclareTextCommandDefault{\ACIRCUMFLEX}{\^{A}}
-\DeclareTextCommandDefault{\ecircumflex}{\^{e}}
-\DeclareTextCommandDefault{\ECIRCUMFLEX}{\^{E}}
-\DeclareTextCommandDefault{\ocircumflex}{\^{o}}
-\DeclareTextCommandDefault{\OCIRCUMFLEX}{\^{O}}
+\usepackage[english]{babel}
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage{microtype}
 \usepackage{inconsolata}
 
-% --- Two-column ACL layout -------------------------------------------------
+% Two-column ACL layout
 \setlength{\titlebox}{6cm}            % room for two rows of authors
-\renewcommand{\dbltopfraction}{0.9}   % let wide figures and tables sit near their text
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
 \renewcommand{\dblfloatpagefraction}{0.8}
 \setcounter{dbltopnumber}{3}
 
-% --- Math, tables, figures ------------------------------------------------
+\raggedbottom
+
+% Math, tables, figures
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs}        % \toprule \midrule \bottomrule
+\usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{graphicx}
-\usepackage{placeins}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
 
-% --- Diagrams (Figure 1 taxonomy, Figure 2 causes) ---------------------
+% Diagrams and plots
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[edges]{forest}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 
-% --- Cross-references -------------------------------------------------
-% \cref{sec:causes} -> "Section 3"; \cref{tab:detection} -> "Table 2"
+% Cross-references
 \usepackage[capitalise,noabbrev]{cleveref}
 \crefname{section}{Section}{Sections}
-\Crefname{section}{Section}{Sections}
 \crefname{subsection}{Section}{Sections}
-\Crefname{subsection}{Section}{Sections}
-\crefname{table}{Table}{Tables}
-\Crefname{table}{Table}{Tables}
-\crefname{figure}{Figure}{Figures}
-\Crefname{figure}{Figure}{Figures}
 \crefname{appendix}{Appendix}{Appendices}
-\Crefname{appendix}{Appendix}{Appendices}
 
-% --- Diagram colors ---------------------------------------------------
+% Colors
 \definecolor{factcolor}{HTML}{DCE9F5}
 \definecolor{faithcolor}{HTML}{FBE3D6}
 \definecolor{lifecolor}{HTML}{E2F0D9}
 \definecolor{rootcolor}{HTML}{EDEDED}
+\definecolor{plotblue}{HTML}{1F5A92}
+\definecolor{plotorange}{HTML}{C4551A}
+\definecolor{plotgrey}{HTML}{8A8A8A}
 
-% --- Drafting notes -------------------------------------------
-% Set \showtodosfalse before submission to hide all notes.
-\newif\ifshowtodos
-\showtodosfalse   % review PDF: notes hidden; use \showtodostrue while writing
-\newcommand{\TODO}[1]{\ifshowtodos\leavevmode{\color{red!75!black}\textbf{[TODO:} #1\textbf{]}}\fi}
-\newcommand{\outline}[1]{\ifshowtodos\leavevmode{\color{gray}\small\itshape #1}\fi}
-\newcommand{\owner}[1]{\ifshowtodos\marginpar{\color{blue}\tiny #1}\fi}
-
-% --- Consistent terminology (see Appendix B) ----------------------------
-% Use these macros instead of typing the terms, so names stay consistent.
-\newcommand{\llm}{LLM}
-\newcommand{\llms}{LLMs}
-\newcommand{\hallu}{hallucination}
+% Terminology
 \newcommand{\factuality}{\textit{factuality hallucination}}
 \newcommand{\faithfulness}{\textit{faithfulness hallucination}}
-\newcommand{\rag}{RAG}
-\newcommand{\eg}{e.g.,~}
-\newcommand{\ie}{i.e.,~}
-
-% Table row spacing
-\renewcommand{\arraystretch}{1.15}

@@ -1,122 +1,117 @@
-% =====================================================================
-%  Mục 4. Phát hiện hallucination -- Người viết: TV3 -- ~1,5 trang
-%  Bảng 2: tables/tab2_detection.tex
-%  Bài trích chính: manakul2023selfcheckgpt, farquhar2024semantic,
-%                   kadavath2022know, orgad2025llms
-% =====================================================================
-\begingroup
-\selectlanguage{english}
-\crefname{section}{Section}{Sections}%
-\Crefname{section}{Section}{Sections}%
-\crefname{subsection}{Section}{Sections}%
-\Crefname{subsection}{Section}{Sections}%
-\crefname{table}{Table}{Tables}%
-\Crefname{table}{Table}{Tables}%
-\crefname{figure}{Figure}{Figures}%
-\Crefname{figure}{Figure}{Figures}%
-
 \section{Detecting Hallucinations}
 \label{sec:detection}
-\owner{TV3}
+
+Given a prompt and a response, a detector estimates whether the response, or a
+single claim within it, is hallucinated. Methods differ first in the access they
+need. \emph{Black-box} methods see only generated text, \emph{gray-box} methods
+also read token probabilities, and \emph{white-box} methods read internal
+activations, which normally requires open weights. We group methods into four
+families, compared in \cref{tab:detection}. \Cref{fig:detection-results} shows
+reported results for two of them.
 
 \input{tables/tab2_detection}
 \input{figures/fig_semantic_entropy}
 
-\Cref{sec:causes} explained why language models hallucinate; this section
-asks how we can tell when they have. Given a prompt and a response, a
-detector estimates whether the response, or a single claim within it, is
-wrong. Methods differ mainly in the access they need: \emph{black-box}
-methods see only the generated text, \emph{grey-box} methods also read the
-token probabilities, and \emph{white-box} methods read the model's internal
-activations, which is possible only for open models. We group them into four
-families, compared in \cref{tab:detection}.
-
-\subsection{Checking against external knowledge}
+\subsection{Checking Against External Knowledge}
 \label{sec:detect-external}
+The most direct approach is to verify claims against a source. FActScore
+\citep{min2023factscore} splits a response into atomic facts and checks whether
+each is supported by a knowledge source such as Wikipedia. Working below the
+sentence level matters: about 40\% of ChatGPT's sentences mixed supported and
+unsupported information. SAFE \citep{wei2024longform} replaces the fixed source
+with an LLM agent that issues search queries for each fact and judges the results.
+It agreed with crowdsourced annotators on 72\% of facts and was judged correct in
+76\% of a sample of 100 disagreements, at about \$0.19 per response compared with
+\$4 for human annotation.
 
-FActScore \citep{min2023factscore} splits a response into \emph{atomic
-facts}, short statements carrying one piece of information each, and checks
-whether each fact is supported by a knowledge source such as Wikipedia.
-Working below the sentence level matters: about 40\% of ChatGPT's sentences
-mixed supported and unsupported information. SAFE \citep{wei2024longform}
-replaces the fixed source with an LLM agent that writes Google Search queries
-for each fact and judges the results; it agreed with crowdsourced annotators
-on 72\% of facts and was right in 76\% of re-checked disagreements, at about
-\$0.19 per response. Both are discussed as benchmarks in
-\cref{sec:bench-longform}; used as detectors, they point to the exact claims
-that lack support. They are only as good as their evidence: search is thin
-in expert domains such as law and medicine, FActScore's automatic judge is
-more reliable for overall scores than for single facts, and both cover
-factual claims only.
+When a response should rest on supplied documents, those documents serve as the
+reference. RAGTruth \citep{niu2024ragtruth} provides nearly 18,000 responses from
+retrieval-augmented systems with word-level annotations. Its authors find that
+existing detectors have limited effectiveness on this data, and that a small model
+fine-tuned on it is competitive with prompting GPT-4.
 
-\subsection{Measuring uncertainty}
+External checks point to the exact claims that lack support, but they are only as
+good as their evidence. Sources can be incomplete or wrong, and each step of the
+pipeline (claim extraction, retrieval, and judgment) can introduce errors.
+
+\subsection{Measuring Uncertainty}
 \label{sec:detect-uncertainty}
+Uncertainty methods treat the model's doubt as a warning sign. This yields a risk
+estimate and not a verdict, because a model can be confident and wrong. The
+estimate is useful to the extent that it is \emph{calibrated}, meaning that stated
+confidence matches the frequency of being correct \citep{guo2017calibration}.
 
-Uncertainty methods treat the model's doubt as a warning sign. This is a
-risk estimate, not a verdict: a model can be confident and wrong. Low token
-probability often marks invented details \citep{manakul2023selfcheckgpt},
-but reading it requires grey-box access. \citet{kadavath2022know} show that
-large models are well calibrated on multiple-choice and true/false
-questions and can estimate P(True), the probability that their own answer is
-correct, although this needs few-shot examples to be calibrated. Models
-fine-tuned to predict whether they know an answer at all (P(IK)) transfer
-only partly to new tasks.
+\paragraph{Self-assessment.}
+\citet{kadavath2022know} show that large models are well calibrated on
+multiple-choice and true/false questions in a suitable format. Models can also
+estimate P(True), the probability that their own answer is correct, although good
+calibration generally requires few-shot examples. Models trained to predict
+whether they know an answer, P(IK), generalize only partially to new tasks.
+Confidence can also be expressed in words: \citet{lin2022teaching} fine-tune GPT-3
+to state calibrated confidence without access to token probabilities.
 
-Token probabilities also mix uncertainty about \emph{meaning} with
-uncertainty about \emph{wording}: ``Paris'', ``It's Paris'' and ``France's
-capital Paris'' look uncertain even though they agree. Semantic entropy
-\citep{farquhar2024semantic} samples about ten answers, groups those that
-entail each other in both directions into clusters $c$, and computes
-entropy over the clusters:
+\paragraph{Semantic entropy.}
+Token probabilities mix uncertainty about \emph{meaning} with uncertainty about
+\emph{wording}. ``Paris'', ``It's Paris'', and ``France's capital Paris'' differ as
+strings but agree in content. Semantic entropy
+\citep{kuhn2023semantic,farquhar2024semantic} removes this effect. It samples
+several answers, groups those that entail each other in both directions into
+clusters $s$, and computes the entropy over clusters:
 \begin{equation}
-  SE(x) = -\sum_{c} p(c \mid x)\,\log p(c \mid x).
+  SE(x) = -\sum_{s} p(s \mid x)\,\log p(s \mid x).
+  \label{eq:se}
 \end{equation}
-\Cref{fig:semantic-entropy} illustrates the computation.
-A discrete variant sets $p(c \mid x)$ to the share of samples in each
-cluster, so it also works on closed models. Ten answers that all mean
-Paris give $SE = 0$; a six-to-four split between two different answers
-gives $SE \approx 0.67$, flagging a likely error. Across 30 model and dataset
-combinations, semantic entropy reached an AUROC of 0.79, ahead of naive
-entropy and P(True) (both about 0.70), without any training data. It
-detects only \emph{confabulations}, errors that change between samples, and
-misses errors the model repeats consistently.
+A discrete variant sets $p(s \mid x)$ to the share of samples in each cluster and
+therefore works on closed models. \Cref{fig:semantic-entropy} gives an example:
+ten answers with the same meaning yield $SE=0$, whereas a six-to-four split yields
+$SE \approx 0.67$. Across 30 combinations of model and dataset, semantic entropy
+reached a mean AUROC (area under the receiver operating characteristic curve) of
+0.79, compared with about 0.70 for P(True) and for entropy computed without
+clustering \citep{farquhar2024semantic}. It targets \emph{confabulations}, which
+are wrong answers that vary with irrelevant details such as the random seed. Errors
+that the model repeats consistently go undetected.
 
-\subsection{Checking self-consistency}
+\input{figures/fig_detection_results}
+
+\subsection{Checking Self-Consistency}
 \label{sec:detect-consistency}
+SelfCheckGPT \citep{manakul2023selfcheckgpt} assumes that facts a model knows recur
+across samples, while invented details vary and contradict one another. It draws
+additional samples (20 in the paper) and scores each sentence of the main response
+by how well the samples support it, using BERTScore, question answering,
+$n$-grams, natural language inference (NLI), or an LLM prompt. On 238 GPT-3
+biographies, the prompt variant performed best, NLI was close behind, and most
+variants outperformed GPT-3's own token probabilities
+(\cref{fig:detection-results}b). The method works with any system that returns
+text. Its costs are many additional calls and the same blind spot as semantic
+entropy: agreement among samples from one model is not independent evidence.
 
-SelfCheckGPT \citep{manakul2023selfcheckgpt} assumes that facts a model
-knows recur across samples, while invented details vary and contradict each
-other. It draws extra samples (20 in the paper) and scores each sentence of
-the main response by how well the samples support it, using BERTScore,
-question answering, $n$-grams, natural language inference (NLI) or an LLM
-prompt. On 238 GPT-3 biographies from WikiBio, the prompt variant was best,
-NLI was nearly as good at lower cost, and most variants beat GPT-3's own
-token probabilities. Because it needs only sampled text, it works with any
-API model, but it costs many extra calls and, like semantic entropy, cannot
-see consistent errors: agreeing samples come from the same model with the
-same gaps in knowledge.
-
-\subsection{Probing hidden states}
+\subsection{Probing Hidden States}
 \label{sec:detect-internal}
+A model's activations can carry information that its output does not.
+\citet{azaria2023internal} train a classifier on hidden activations to predict
+whether a statement is true and report 71--83\% accuracy, depending on the base
+model. \citet{orgad2025llms} find that the signal is strongest at the \emph{exact
+answer tokens}, such as ``Hartford'' in a longer answer about the capital of
+Connecticut. When used to choose among 30 sampled answers, their probe raised
+accuracy by roughly 30 to 40 points for some error types, which suggests that a
+model can encode a correct answer and still generate a wrong one. The probes
+transferred poorly between tasks requiring different skills, so there may be no
+single internal representation of truthfulness.
 
-\citet{orgad2025llms} train linear probes on a model's internal activations
-to predict whether its answer is correct. The signal is strongest at the
-\emph{exact answer tokens}, such as ``Hartford'' in a long answer about the
-capital of Connecticut, and probing them outperformed logit-based scores and
-P(True). The probes transferred poorly between tasks needing different
-skills, suggesting that models hold several task-specific notions of
-truthfulness rather than one. When used to choose among 30 sampled answers,
-the probe raised accuracy by 30 to 40 points for some error types: models can
-encode the correct answer yet still generate a wrong one. Probing requires
-open weights and labelled training data.
+Probes also reduce the cost of sampling. \citet{kossen2024probes} predict semantic
+entropy from the hidden states of a single generation. This removes nearly all of
+the additional cost and generalizes to new tasks better than probes trained
+directly on correctness. All probing methods require access to activations and a
+training set.
 
-\paragraph{Summary.}
-As \cref{tab:detection} shows, no family is cheap, accurate and general at
-once. External checks are the easiest to trust but slow and limited to
-factual claims; sampling-based methods work on closed models but miss
-consistent errors; probes are cheap at inference but need open weights and
-do not transfer well. Detection is therefore most useful as a trigger: once
-a likely hallucination is flagged, the system can decline to answer, warn
-the user, or apply the mitigation methods of \cref{sec:mitigation}.
-
-\endgroup
+\subsection{Comparison}
+\label{sec:detect-summary}
+No family is at once cheap, accurate, and general. External checks are the easiest
+to justify, because they cite evidence, but they are slow and limited by their
+sources. Sampling-based methods work on closed models but miss consistent errors.
+Probes are cheap at inference but need open weights and may not transfer. The
+failure modes are complementary, which favors combining families: a cheap internal
+or sampling-based signal can decide which responses need an external check.
+Detection is most useful as a trigger, after which a system can abstain, warn the
+user, or apply the methods of \cref{sec:mitigation}.

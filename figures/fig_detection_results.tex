@@ -1,0 +1,33 @@
+% (a) Farquhar et al. 2024, mean over 30 task-model combinations.
+% (b) Manakul et al. 2023, Table 2, sentence-level NonFact AUC-PR.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a, width=5.9cm, height=3.7cm, scale only axis=false,
+  xmin=0.5, xmax=0.86, ymin=0.5, ymax=4.5, ytick={1,2,3,4},
+  yticklabels={Embedding regression, Naive entropy, P(True), Semantic entropy},
+  xtick={0.5,0.6,0.7,0.8}, axis lines=left, tick align=outside, xmajorgrids, grid style={black!10},
+  xlabel={Mean AUROC (0.5 = chance)}, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  title={(a) Question answering}, title style={font=\small\bfseries, yshift=-3pt}]
+  \addplot[only marks, mark=*, mark size=2.3pt, plotgrey] coordinates {(0.687,1)(0.691,2)(0.698,3)};
+  \addplot[only marks, mark=square*, mark size=2.5pt, plotblue] coordinates {(0.790,4)};
+\end{axis}
+\begin{axis}[at={(a.below south west)}, anchor=north west, yshift=-0.75cm, xshift=0cm,
+  width=5.9cm, height=4.9cm, name=b,
+  xmin=70, xmax=97, ymin=0.5, ymax=7.5, ytick={1,...,7},
+  yticklabels={Random, BERTScore, Token probability, QA, Unigram (max), NLI, LLM prompt},
+  xtick={70,75,80,85,90,95}, axis lines=left, tick align=outside, xmajorgrids, grid style={black!10},
+  xlabel={AUC-PR (\%)}, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  title={(b) GPT-3 biographies}, title style={font=\small\bfseries, yshift=-3pt}]
+  \addplot[only marks, mark=*, mark size=2.3pt, plotgrey] coordinates {(72.96,1)(83.21,3)};
+  \addplot[only marks, mark=square*, mark size=2.5pt, plotblue] coordinates {(81.96,2)(84.26,4)(85.63,5)(92.50,6)(93.42,7)};
+\end{axis}
+\end{tikzpicture}
+\caption{Reported detection performance; higher is better. (a) Means over 30
+combinations of model and dataset \citep{farquhar2024semantic}. (b) Detection of
+non-factual sentences \citep{manakul2023selfcheckgpt}. Blue squares mark the
+method proposed in each paper (in (b), the SelfCheckGPT variants) and gray circles
+its baselines. The panels use different data and metrics and cannot be compared
+with each other.}
+\label{fig:detection-results}
+\end{figure}

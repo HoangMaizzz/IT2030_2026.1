@@ -1,44 +1,83 @@
-% Section 7 -- TV2. Research priorities also serve as a handoff to TV1.
-\begingroup
-\selectlanguage{english}
-\section{Discussion and Open Challenges}
+\section{Discussion and Open Problems}
 \label{sec:discussion}
-\owner{TV2}
 
-\paragraph{Usefulness and calibrated caution.}
-A system that avoids every difficult question may make fewer false claims
-while providing little useful information. The incentive problem identified
-by \citet{kalai2025why} suggests evaluating errors, correct answers, and
-abstentions separately. A useful comparison should report how much a model
-answers alongside its error rate on answered questions. The open challenge
-is to make caution depend on available evidence rather than encourage
-either indiscriminate guessing or indiscriminate refusal.
+\input{tables/tab_synthesis}
 
-\paragraph{Reasoning models and agents.}
-The repeated flaws and reasoning--answer mismatches reported by
-\citet{yao2025reasoning} caution against treating a longer explanation as
-verification. Their experiments concern fact-seeking QA, so extending the
-finding to agents remains a research question. In a multi-step workflow,
-an unsupported intermediate claim could become an assumption for later
-actions. Evaluation should therefore examine intermediate evidence and
-downstream consequences as well as final-answer correctness.
+\subsection{Matching Remedies to Causes}
+\label{sec:synthesis}
+\Cref{tab:synthesis} connects the preceding sections. Three patterns stand out.
+
+\paragraph{The same symptom can have different causes.}
+A false date may reflect a missing fact, a learned misconception, a sampled
+alternative, or a retrieved passage that was ignored. Retrieval helps with the first,
+may help with the second, and does nothing for the last. Diagnosing the cause
+therefore matters more than selecting the method with the largest reported gain.
+
+\paragraph{Consistent errors are the hardest to detect.}
+Uncertainty and self-consistency expose errors that vary between samples. A
+misconception absorbed from the training data does not vary, so a method that
+consults only the model is unlikely to find it. For such errors, external evidence is
+the most dependable check.
+
+\paragraph{Evidence helps only if it is used.}
+Retrieval changes what a model could say and does not ensure that it says it.
+Faithfulness to retrieved text is a separate property that needs its own
+interventions, such as context-aware decoding, and its own evaluation.
+
+\subsection{Guidance by Model Access}
+\label{sec:guidance}
+In practice, the available access often decides which methods are feasible.
+\Cref{tab:access} lists the options at each level. With only a text interface,
+retrieval combined with claim verification is the natural starting point when
+reliable sources exist, and sampling-based checks when they do not. Token
+probabilities allow cheaper confidence estimates. Open weights add probes and
+interventions on decoding or activations, and the ability to train adds methods that
+change what the model prefers to say. At every level, the system needs a policy for
+flagged responses, whether that is to abstain, to cite evidence, or to refer the
+question to a person.
+
+\input{tables/tab_access}
+
+\subsection{Open Problems}
+\label{sec:open-problems}
+
+\input{figures/fig_simpleqa}
+
+\paragraph{Calibrated abstention.}
+A system that avoids every difficult question makes few false claims and is of
+little use. \Cref{fig:simpleqa} illustrates why accuracy alone does not capture this
+trade-off. On SimpleQA, GPT-4o answered 38.2\% of questions correctly and attempted
+almost all of them, so 60.8\% of its responses were wrong. Claude~3.5 Sonnet
+answered fewer correctly (28.9\%) but declined 35.0\%, and was wrong on 36.1\%
+\citep{wei2024simpleqa}. Which behavior is preferable depends on the cost of an
+error. The open problem is to make caution depend on the available evidence and to
+compare systems at equal answer coverage. Scoring rules with explicit confidence
+targets (\cref{sec:causes-training}) are one proposal, and their effect on
+deployed models remains to be established.
+
+\paragraph{Long-horizon reasoning and agents.}
+The mismatches between reasoning and answer reported by \citet{yao2025reasoning}, and
+the snowballing effect of \citet{zhang2024snowball}, caution against treating a longer
+explanation as verification. Both studies concern question answering. Whether the
+findings extend to agents is an open question, but the risk is plausible: an
+unsupported intermediate claim can become an assumption for later actions. Evaluation
+should examine intermediate claims and their consequences as well as the final answer.
+
+\paragraph{Faithful use of evidence.}
+Most methods and benchmarks reviewed here target factuality. Less is known about how
+to ensure that a model follows supplied evidence, particularly when that evidence
+conflicts with its internal knowledge or when retrieved sources disagree with one
+another. Progress would benefit from benchmarks that vary the quality and position of
+evidence systematically.
 
 \paragraph{Comparable and trustworthy evaluation.}
-As Section~\ref{sec:benchmarks} illustrates, benchmark scores answer different
-questions. TruthfulQA tests resistance to common misconceptions, whereas
-FActScore measures the proportion of supported atomic claims in long-form
-responses \citep{lin2022truthfulqa,min2023factscore}. These scores cannot be
-interpreted as interchangeable hallucination rates. Task, reference sources,
-answer coverage, and judging procedure should accompany comparisons.
-Section~\ref{sec:bench-limits} further highlights contamination and evaluator
-reliability; automated judgments should be audited against human assessment
-on a documented sample.
+Scores on different benchmarks answer different questions, and automated judges have
+errors of their own. Comparisons need a shared reporting standard that includes the
+reference sources, the treatment of abstention, the amount of content produced, and
+an audit of the judge against human assessment.
 
-\paragraph{Research priorities and scope.}
-Two priorities follow from this synthesis: develop evidence-sensitive
-abstention policies evaluated at comparable answer coverage, and evaluate
-whether claim-level verification prevents errors from propagating through
-long reasoning or agent workflows. These are proposed directions rather
-than demonstrated solutions. Hallucination in image and video models
-remains outside this survey's text-only scope.
-\endgroup
+\paragraph{Transfer of detectors.}
+Probes transfer poorly between skills \citep{orgad2025llms}, and learned confidence
+generalizes only partially \citep{kadavath2022know}. A detector validated on trivia
+questions may therefore be unreliable in medicine or law, where errors matter most.
+Evaluation under domain shift should be a standard requirement for detection methods.

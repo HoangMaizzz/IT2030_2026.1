@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.9cm} P{1.5cm} L L L@{}}
+\toprule
+\textbf{Cause} & \textbf{Stage} & \textbf{Suitable detection} & \textbf{Suitable intervention} & \textbf{What remains difficult} \\
+\midrule
+Rare, missing, or outdated facts & Data & External check; uncertainty & Retrieval; abstention & Knowing that knowledge is missing \\
+\addlinespace
+Learned misinformation & Data & External check & Data curation; retrieval from reliable sources & Errors are consistent, so sampling does not reveal them \\
+\addlinespace
+New facts in fine-tuning & Training & Comparison with the model's prior knowledge & Factuality tuning; avoiding or relabeling unknown examples & Adding knowledge without side effects \\
+\addlinespace
+Rewards for guessing & Training & Evaluation that records abstention & Refusal-aware tuning; scoring that credits abstention & Avoiding excessive refusal \\
+\addlinespace
+Sampling randomness & Inference & Semantic entropy; self-consistency & Lower randomness; contrastive decoding & The most likely answer may still be wrong \\
+\addlinespace
+Poor use of context & Inference & Check against the supplied context & Context-aware decoding; fewer, better-placed passages & Conflicts between context and memory \\
+\addlinespace
+Propagated errors & Inference & Verification of intermediate claims & Independent verification; revision against evidence & Self-correction is unreliable without feedback \\
+\bottomrule
+\end{tabularx}
+\caption{From causes to remedies: a synthesis of \cref{sec:causes,sec:detection,sec:mitigation}.
+The pairings are our reading of the literature and have not been tested as a set.}
+\label{tab:synthesis}
+\end{table*}

@@ -1,22 +1,28 @@
-% Section 8. Conclusion -- TV1
 \section{Conclusion}
 \label{sec:conclusion}
-\owner{TV1}
 
 This survey followed hallucination in LLMs from its causes to its detection,
-mitigation, and evaluation. Three conclusions stand out. First, hallucination
-is not one problem. Missing knowledge, incentives that reward guessing, and
-poor use of available evidence each need a different intervention. Second,
-detection and mitigation methods trade accuracy against cost and model access.
-Methods based on sampling or on the model's own knowledge can miss errors that
-the model makes consistently, while external evidence helps only when it is
-correct and actually used. Third, benchmarks measure different abilities, so a
-better score on one of them does not show that a model hallucinates less in
-general.
-
-Two directions deserve particular attention: abstention policies that respond
-to the available evidence and are compared at equal answer coverage, and
-claim-level verification that stops an early error from spreading through a long
-reasoning chain or agent workflow. Formal results rule out a universal
-guarantee against hallucination \citep{xu2024inevitable}, but they do not
-prevent systems from making fewer errors or from saying when they are unsure.
+mitigation, and measurement. With respect to the questions posed in
+\cref{sec:intro}, the literature supports the following answers.
+\begin{itemize}
+  \item \textbf{Causes (RQ1).} Hallucination is not a single problem. Gaps and errors
+        in data, training and evaluation that reward guessing, and poor use of
+        evidence at inference each contribute, and each calls for a different
+        response.
+  \item \textbf{Detection (RQ2).} The available access determines which detectors are
+        feasible. Methods that consult only the model can reveal errors that vary
+        between samples but not errors it makes consistently.
+  \item \textbf{Mitigation (RQ3).} Training, decoding, retrieval, and verification act
+        on different causes. Reported gains are substantial, but they come from
+        different settings and are not guaranteed to combine.
+  \item \textbf{Evaluation (RQ4).} Benchmarks measure different abilities. Scores are
+        informative only alongside answer coverage, reference sources, and the
+        reliability of the judge.
+\end{itemize}
+Formal results rule out a universal guarantee against hallucination
+\citep{xu2024inevitable}, but they do not prevent systems from making fewer errors
+or from indicating when they are unsure. We see two priorities: abstention policies
+that respond to evidence and are compared at equal coverage, and claim-level
+verification that stops early errors from spreading through long chains of
+reasoning. A reliable system need not know everything, but it should make clear what
+its answers rest on.

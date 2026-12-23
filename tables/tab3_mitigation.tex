@@ -1,42 +1,40 @@
-% Bảng 3 -- So sánh phương pháp giảm thiểu.
-% Người phụ trách: TV4; TV5 điền hàng RAG và Self-RAG.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}
-  >{\raggedright\arraybackslash}p{0.14\linewidth}
-  >{\raggedright\arraybackslash}p{0.13\linewidth}
-  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.0cm} P{2.7cm} P{1.75cm} L L@{}}
 \toprule
-\textbf{Method} & \textbf{Intervention} & \textbf{LLM fine-tuning?} & \textbf{Inference overhead} & \textbf{Primary target} \\
+\textbf{Method} & \textbf{What it changes} & \textbf{LLM training?} & \textbf{Cost at inference} & \textbf{Primary target} \\
 \midrule
-FactTune \citep{tian2024finetuning} & Training objective & Yes & Standard generation after tuning & Factuality in long-form generation \\
-\addlinespace
-DoLa \citep{chuang2024dola} & Decoding & No & Extra intermediate-layer predictions & Factuality using internal knowledge \\
-\addlinespace
-ITI \citep{li2023iti} & Activations & No\textsuperscript{a} & Additional activation shifts & Truthfulness; evaluated mainly on TruthfulQA \\
-\addlinespace
-RAG \citep{lewis2020rag,gao2023rag} & Retrieval and conditioning & Optional\textsuperscript{b} & Retrieval and passage-conditioned generation & Factuality through external evidence \\ % TV5
-\addlinespace
-Self-RAG \citep{asai2024selfrag} & Training and adaptive retrieval & Yes & Conditional retrieval, candidate generation and critique tokens & Factuality and support from retrieved sources \\ % TV5
-\addlinespace
-CoVe \citep{dhuliawala2024cove} & Prompting and revision & No & Multiple generations; depends on facts checked & Factuality through response revision \\
+\multicolumn{5}{@{}l}{\textit{Training}} \\
+FactTune \citep{tian2024finetuning} & Preference objective & Yes & None added & Factuality of long-form text \\
+R-Tuning \citep{zhang2024rtuning} & Instruction data & Yes & None added & Answering beyond the model's knowledge \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Inference}} \\
+DoLa \citep{chuang2024dola} & Decoding & No & Extra layer predictions & Factuality from internal knowledge \\
+CAD \citep{shi2024cad} & Decoding & No & Extra pass without the context & Faithfulness to context \\
+ITI \citep{li2023iti} & Activations & No\textsuperscript{a} & Small activation shift & Truthfulness on misconceptions \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Retrieval}} \\
+RAG \citep{lewis2020rag} & Available evidence & Optional\textsuperscript{b} & Retrieval and longer input & Missing or outdated knowledge \\
+Self-RAG \citep{asai2024selfrag} & Evidence and training & Yes & Adaptive retrieval, candidate ranking & Factuality and support from sources \\
+FLARE \citep{jiang2023flare} & When to retrieve & No & Repeated retrieval and regeneration & Long-form factuality \\
+CRAG \citep{yan2024crag} & Quality of evidence & No\textsuperscript{c} & Document scoring, optional web search & Irrelevant or poor retrieval \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Verification and revision}} \\
+CoVe \citep{dhuliawala2024cove} & Drafted response & No & Several additional generations & Factuality, checked by the same model \\
+RARR \citep{gao2023rarr} & Drafted response & No & Search and editing calls & Attribution to external evidence \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\begin{minipage}{\linewidth}
+\begin{minipage}{\textwidth}
 \footnotesize
-\textsuperscript{a}ITI requires labeled data and probe training to select
-heads and estimate intervention directions.
-\textsuperscript{b}RAG denotes the broader retrieval-augmented approach:
-prompt-based pipelines can keep the generator frozen, whereas
-\citet{lewis2020rag} fine-tune the generator and query encoder.
-Inference overhead excludes offline data preparation and training, including
-ITI's supervised setup and Self-RAG's critic-based annotations. Primary
-targets summarize the studied settings, not guarantees over all
-hallucination types.
+\textsuperscript{a}Requires labeled data to train probes.
+\textsuperscript{b}\citet{lewis2020rag} fine-tune the query encoder and the
+generator; pipelines with frozen models do not.
+\textsuperscript{c}Uses a separate lightweight retrieval evaluator.
 \end{minipage}
-\caption{Comparison of representative hallucination mitigation methods
-(\cref{sec:mitigation}).}
+\caption{Comparison of representative mitigation methods. Inference cost is
+relative to ordinary generation and excludes offline preparation. Targets describe
+the settings studied, not guarantees.}
 \label{tab:mitigation}
 \end{table*}

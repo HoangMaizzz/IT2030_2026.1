@@ -1,0 +1,25 @@
+% Values: Wei et al. 2024 (SimpleQA), Table 3.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.80\columnwidth, height=4.0cm, scale only axis=false,
+  bar width=11pt, xmin=0, xmax=100, ymin=0.4, ymax=3.6, ytick={1,2,3},
+  yticklabels={{Claude 3.5\\Sonnet},{o1-preview},{GPT-4o}},
+  yticklabel style={align=right, font=\footnotesize},
+  xtick={0,25,50,75,100}, axis lines=left, tick align=outside,
+  xlabel={Share of responses (\%)},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={draw=none, fill=none, font=\footnotesize, at={(0.36,1.04)}, anchor=south,
+                legend columns=3, /tikz/every even column/.append style={column sep=5pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);}]
+  \addplot[fill=plotblue, draw=white] coordinates {(28.9,1)(42.7,2)(38.2,3)};
+  \addplot[fill=black!12, draw=white] coordinates {(35.0,1)(9.2,2)(1.0,3)};
+  \addplot[fill=plotorange!75, draw=white] coordinates {(36.1,1)(48.1,2)(60.8,3)};
+  \legend{Correct, Not attempted, Incorrect}
+\end{axis}
+\end{tikzpicture}
+\caption{Results on SimpleQA for three models, as reported by
+\citet{wei2024simpleqa}. Accuracy alone hides how often
+a model is wrong, because models decline to answer at different rates.}
+\label{fig:simpleqa}
+\end{figure}

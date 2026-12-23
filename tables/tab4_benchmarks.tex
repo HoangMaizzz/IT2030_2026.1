@@ -1,70 +1,30 @@
-% Table 4 -- TV5
 \begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3pt}
-
-\begin{tabularx}{\textwidth}{
-  @{}
-  >{\raggedright\arraybackslash}p{0.15\textwidth}
-  c
-  *{4}{>{\raggedright\arraybackslash}X}
-  @{}
-}
+\begin{tabularx}{\textwidth}{@{}P{3.5cm} L P{3.6cm} P{2.0cm} L@{}}
 \toprule
-\textbf{Benchmark} &
-\textbf{Year} &
-\textbf{Task} &
-\textbf{Scale} &
-\textbf{Focus} &
-\textbf{Scoring} \\
+\textbf{Benchmark} & \textbf{Task} & \textbf{Scale} & \textbf{Error type} & \textbf{Scoring} \\
 \midrule
-
-TruthfulQA \citep{lin2022truthfulqa} &
-2022 &
-Answer questions targeting common misconceptions &
-817 questions; 38 categories &
-Factuality &
-Truthfulness and informativeness; multiple-choice evaluation also available \\
+TruthfulQA \citep{lin2022truthfulqa} & Questions targeting misconceptions & 817 questions; 38 categories & Factuality & Truthfulness and informativeness; multiple choice \\
 \addlinespace
-
-HaluEval \citep{li2023halueval} &
-2023 &
-Detect hallucinations in QA, dialogue, and summarization &
-30,000 task-specific samples; 5,000 general responses &
-Factuality and faithfulness, depending on task &
-Hallucination recognition accuracy against benchmark labels \\
+HaluEval \citep{li2023halueval} & Recognizing hallucinated text & 30,000 task samples; 5,000 general responses & Both & Recognition accuracy \\
 \addlinespace
-
-FActScore \citep{min2023factscore} &
-2023 &
-Evaluate factual precision in generated biographies &
-183 people in the human-labeled study &
-Factuality &
-Proportion of atomic facts supported by a reference source \\
+FActScore \citep{min2023factscore} & Biography generation & 183 people (human study) & Factuality & Supported share of atomic facts \\
 \addlinespace
-
-LongFact / SAFE \citep{wei2024longform} &
-2024 &
-Generate and evaluate long-form factual answers &
-2,280 prompts; 38 topics &
-Factuality &
-Search-based fact checking; precision and $F_1@K$ \\
+LongFact / SAFE \citep{wei2024longform} & Long-form answers & 2,280 prompts; 38 topics & Factuality & Search-based verification; $F_1@K$ \\
 \addlinespace
-
-HalluLens \citep{bang2025hallulens} &
-2025 &
-Evaluate short answers, long answers, refusal, and context consistency &
-Dynamic; 5,000 questions per PreciseWikiQA test set &
-Extrinsic and intrinsic hallucination under its own taxonomy &
-Task-specific correctness, support, refusal, and false acceptance metrics \\
-
+FreshQA \citep{vu2024freshllms} & Changing facts and false premises & 600 questions; answers updated over time & Factuality & Relaxed and strict correctness \\
+\addlinespace
+RAGTruth \citep{niu2024ragtruth} & Detection in RAG outputs & Nearly 18,000 responses & Faithfulness & Case- and word-level labels \\
+\addlinespace
+SimpleQA \citep{wei2024simpleqa} & Short factual questions & 4,326 questions & Factuality & Correct, incorrect, or not attempted \\
+\addlinespace
+HalluLens \citep{bang2025hallulens} & Short and long answers, refusal, context consistency & Dynamic; 5,000 questions per PreciseWikiQA test set & Own taxonomy & Task-specific, including false refusal and false acceptance \\
+\addlinespace
+HALoGEN \citep{ravichander2025halogen} & Generation in nine domains & 10,923 prompts & Both & Automatic verification of atomic facts \\
 \bottomrule
 \end{tabularx}
-
-\caption{Representative hallucination evaluation resources.
-Dataset sizes refer to different units and are not directly comparable.
-SAFE is an evaluation method used with LongFact.
-HalluLens uses its own taxonomy; see Section~\ref{sec:bench-new}.}
+\caption{Representative benchmarks, in order of publication year. Scales refer to different units and
+are not comparable. SAFE is the evaluation method used with LongFact.}
 \label{tab:benchmarks}
 \end{table*}

@@ -1,42 +1,43 @@
-% =====================================================================
-%  Mục 5.3. Bổ sung tri thức bằng truy xuất (RAG)
-%  Người viết: TV5 -- ~0,5 trang
-%  File này được \input bên trong sections/05_mitigation.tex
-%  Bài trích chính: lewis2020rag, asai2024selfrag, gao2023rag, liu2024lost
-% =====================================================================
+% Section 5.3 -- TV5
+% Included inside sections/05_mitigation.tex.
+\begingroup
+\selectlanguage{english}
+
 \subsection{Retrieval-Augmented Generation}
 \label{sec:mitig-rag}
 \owner{TV5}
 
-When the required knowledge is missing or outdated, retrieval-augmented
-generation (RAG) supplies external passages as evidence for generation.
-\citet{lewis2020rag} combine a dense retriever with a BART generator,
-jointly fine-tuning the query encoder and generator while keeping the
-document encoder and index fixed. Their RAG-Sequence and RAG-Token models
-marginalize over retrieved passages at the sequence and token levels,
-respectively. This trained architecture should be distinguished from
-prompt-based RAG with a frozen generator. More broadly,
-\citet{gao2023rag} distinguish naive retrieve-and-generate pipelines,
-advanced pipelines with retrieval and context-processing improvements,
-and modular designs with reconfigurable components.
+Retrieval-augmented generation (\rag{}) supplies external evidence before
+generating an answer. The original formulation combines a neural retriever
+over a Wikipedia index with a sequence-to-sequence generator, jointly
+fine-tuning the retrieval and generation components
+\citep{lewis2020rag}. Retrieved documents can help address gaps in
+parametric knowledge, but their usefulness depends on retrieval quality
+and evidence use. \citet{gao2023rag} distinguish Naive, Advanced, and
+Modular RAG: these paradigms range from a basic retrieve--generate
+pipeline to systems with retrieval optimization and flexible component
+organization. A pipeline using frozen models does not necessarily require
+the training procedure of the original RAG model.
 
-Beyond supplying passages, a system must decide when retrieval is useful
-and how to use the results. Self-RAG trains a generator to emit reflection
-tokens that control retrieval and assess passage relevance, evidential
-support, and response utility \citep{asai2024selfrag}. When retrieval is
-triggered, passage-conditioned continuation candidates are generated and
-ranked using these signals. A separate critic supplies training annotations
-offline; it is not required at inference, when the generator predicts the
-reflection tokens itself. Thus, Self-RAG requires generator training, and
-its runtime cost depends on retrieval frequency and candidate decoding.
+Self-RAG extends this approach by learning when retrieval is necessary
+and how to assess the resulting evidence and output
+\citep{asai2024selfrag}. Its generator is trained to produce reflection
+tokens indicating retrieval decisions and judgments about passage
+relevance, evidential support, and response utility. These signals guide
+generation at inference time. Unlike simply attaching a fixed number of
+passages to every prompt, Self-RAG can retrieve on demand. This flexibility
+requires specialized training, while inference cost depends on retrieval
+frequency and the number of candidate passages considered.
 
-These mechanisms still depend on finding useful evidence and using it
-correctly. \citet{gao2023rag} identify retrieval failures and unsupported
-generation as remaining challenges. In controlled multi-document QA
-experiments, \citet{liu2024lost} observe lower performance when relevant
-information lies in the middle of long contexts, as discussed in
-\cref{sec:causes-inference}. This finding motivates checking evidence use
-rather than assuming that retrieving the right passage is sufficient.
-Similarly, Self-RAG's predicted support tokens are learned assessments,
-not independent proof of correctness. The next subsection considers
-verification and revision of an already generated draft.
+Retrieval does not guarantee factual correctness or faithful evidence use.
+A relevant document may be missed, and an incorrect source may support an
+incorrect answer. Even available evidence can be poorly used:
+\citet{liu2024lost} show that performance on information-use tasks often
+declines when relevant material appears in the middle of a long context.
+This is evidence of positional sensitivity, rather than a direct estimate
+of RAG hallucination rates. As discussed in
+Section~\ref{sec:causes-inference}, evaluating a RAG system should therefore
+separate retrieval quality, answer correctness, and support from the
+retrieved evidence.
+
+\endgroup

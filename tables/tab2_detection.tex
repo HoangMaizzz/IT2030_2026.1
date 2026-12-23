@@ -1,17 +1,44 @@
 % Bảng 2 -- So sánh 4 nhóm phương pháp phát hiện. Người phụ trách: TV3.
-\begin{table*}[t]
+\begin{table*}[!htb]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l l l X X l@{}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}
+                               >{\raggedright\arraybackslash}p{2.3cm} L L L
+                               >{\raggedright\arraybackslash}p{2.0cm}@{}}
 \toprule
-\textbf{Nhóm} & \textbf{Truy cập cần có} & \textbf{Chi phí} & \textbf{Ưu điểm} & \textbf{Nhược điểm} & \textbf{Bài đại diện} \\
+\textbf{Family} & \textbf{Access needed} & \textbf{Cost} & \textbf{Strengths} & \textbf{Weaknesses} & \textbf{Representative} \\
 \midrule
-Tri thức ngoài & Hộp đen          & \TODO{} & \TODO{} & \TODO{} & \citet{min2023factscore} \\
-Độ bất định    & Xác suất đầu ra  & \TODO{} & \TODO{} & \TODO{} & \citet{farquhar2024semantic} \\
-Tự nhất quán   & Hộp đen          & \TODO{} & \TODO{} & \TODO{} & \citet{manakul2023selfcheckgpt} \\
-Trạng thái ẩn  & Trạng thái ẩn    & \TODO{} & \TODO{} & \TODO{} & \citet{orgad2025llms} \\
+External knowledge
+  & Black-box, plus a knowledge source or web search
+  & Retrieval and LLM calls per atomic fact
+  & Verdicts rest on evidence; points to the exact unsupported claim
+  & Limited by the source; factual claims only
+  & \citet{min2023factscore}; \citet{wei2024longform} \\
+\addlinespace
+Uncertainty
+  & Token probabilities (discrete semantic entropy: black-box)
+  & One extra prompt (P(True)) to about ten samples (semantic entropy)
+  & No training data needed for semantic entropy; best AUROC among compared methods
+  & Misses errors the model repeats consistently
+  & \citet{kadavath2022know}; \citet{farquhar2024semantic} \\
+\addlinespace
+Self-consistency
+  & Black-box
+  & Many extra samples (20 in the paper) plus a scorer
+  & Works with any API model; no database needed
+  & Misses consistent errors; costly in calls
+  & \citet{manakul2023selfcheckgpt} \\
+\addlinespace
+Hidden states
+  & White-box (open models)
+  & One forward pass, plus a probe trained on labelled data
+  & Strongest signal in its study; can recover the correct answer
+  & Needs open weights; transfers poorly across tasks
+  & \citet{orgad2025llms} \\
 \bottomrule
 \end{tabularx}
-\caption{So sánh các nhóm phương pháp phát hiện hallucination (\cref{sec:detection}).}
+\caption{Comparison of the four families of hallucination detection methods
+(\cref{sec:detection}).}
 \label{tab:detection}
 \end{table*}

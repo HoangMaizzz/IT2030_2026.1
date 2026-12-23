@@ -1,19 +1,34 @@
 % =====================================================================
-%  preamble.tex -- Gói lệnh và macro dùng chung
-%  Thêm gói mới ở ĐÂY, không thêm \usepackage trong các file sections/.
+%  preamble.tex -- Shared packages and macros
+%  Add new packages HERE, never \usepackage inside files in sections/.
 % =====================================================================
 
-% --- Tiếng Việt (pdfLaTeX) -------------------------------------------
+% --- Language: English (pdfLaTeX) ------------------------------------
+% T5 and vietnamese stay loaded so that Vietnamese names, and outlines
+% not yet replaced by English drafts, still compile.
 \usepackage[T5,T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[english,vietnamese]{babel}   % ngôn ngữ cuối = ngôn ngữ chính
-% Muốn viết bằng tiếng Anh: đổi thành [vietnamese,english]
+\usepackage[vietnamese,english]{babel}   % last language = main language
+% Fallbacks so Vietnamese letters missing from T1 still print in English text.
+\DeclareTextCommandDefault{\h}[1]{{\fontencoding{T5}\selectfont\h{#1}}}
+\DeclareTextSymbolDefault{\ohorn}{T5}
+\DeclareTextSymbolDefault{\OHORN}{T5}
+\DeclareTextSymbolDefault{\uhorn}{T5}
+\DeclareTextSymbolDefault{\UHORN}{T5}
+\DeclareTextCommandDefault{\abreve}{\u{a}}
+\DeclareTextCommandDefault{\ABREVE}{\u{A}}
+\DeclareTextCommandDefault{\acircumflex}{\^{a}}
+\DeclareTextCommandDefault{\ACIRCUMFLEX}{\^{A}}
+\DeclareTextCommandDefault{\ecircumflex}{\^{e}}
+\DeclareTextCommandDefault{\ECIRCUMFLEX}{\^{E}}
+\DeclareTextCommandDefault{\ocircumflex}{\^{o}}
+\DeclareTextCommandDefault{\OCIRCUMFLEX}{\^{O}}
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage{microtype}
 \usepackage{inconsolata}
 
-% --- Bố cục một cột, giữ kiểu chữ và trích dẫn ACL -------------------
+% --- One-column layout, keeping ACL fonts and citations -------------------
 \usepackage{etoolbox}
 \setlength{\titlebox}{12\baselineskip}
 \makeatletter
@@ -29,7 +44,7 @@
 }
 \makeatother
 
-% --- Toán, bảng, hình ------------------------------------------------
+% --- Math, tables, figures ------------------------------------------------
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}        % \toprule \midrule \bottomrule
 \usepackage{multirow}
@@ -40,49 +55,49 @@
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
 
-% --- Sơ đồ (Hình 1 taxonomy, Hình 2 nguyên nhân) ---------------------
+% --- Diagrams (Figure 1 taxonomy, Figure 2 causes) ---------------------
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
 \usepackage[edges]{forest}
 
-% --- Tham chiếu chéo -------------------------------------------------
-% \cref{sec:causes} -> "Mục 3"; \cref{tab:detection} -> "Bảng 2"
+% --- Cross-references -------------------------------------------------
+% \cref{sec:causes} -> "Section 3"; \cref{tab:detection} -> "Table 2"
 \usepackage[capitalise,noabbrev]{cleveref}
-\crefname{section}{Mục}{Mục}
-\Crefname{section}{Mục}{Mục}
-\crefname{subsection}{Mục}{Mục}
-\Crefname{subsection}{Mục}{Mục}
-\crefname{table}{Bảng}{Bảng}
-\Crefname{table}{Bảng}{Bảng}
-\crefname{figure}{Hình}{Hình}
-\Crefname{figure}{Hình}{Hình}
-\crefname{appendix}{Phụ lục}{Phụ lục}
-\Crefname{appendix}{Phụ lục}{Phụ lục}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
 
-% --- Màu cho sơ đồ ---------------------------------------------------
+% --- Diagram colors ---------------------------------------------------
 \definecolor{factcolor}{HTML}{DCE9F5}
 \definecolor{faithcolor}{HTML}{FBE3D6}
 \definecolor{lifecolor}{HTML}{E2F0D9}
 \definecolor{rootcolor}{HTML}{EDEDED}
 
-% --- Ghi chú khi viết nháp -------------------------------------------
-% Đặt \showtodosfalse trước khi nộp để ẩn toàn bộ ghi chú.
+% --- Drafting notes -------------------------------------------
+% Set \showtodosfalse before submission to hide all notes.
 \newif\ifshowtodos
 \showtodostrue
 \newcommand{\TODO}[1]{\ifshowtodos\leavevmode{\color{red!75!black}\textbf{[TODO:} #1\textbf{]}}\fi}
 \newcommand{\outline}[1]{\ifshowtodos\leavevmode{\color{gray}\small\itshape #1}\fi}
 \newcommand{\owner}[1]{\ifshowtodos\marginpar{\color{blue}\tiny #1}\fi}
 
-% --- Thuật ngữ thống nhất (xem Phụ lục B) ----------------------------
-% Luôn dùng macro thay vì gõ tay, để cả bài gọi cùng một tên.
+% --- Consistent terminology (see Appendix B) ----------------------------
+% Use these macros instead of typing the terms, so names stay consistent.
 \newcommand{\llm}{LLM}
-\newcommand{\llms}{LLM}
+\newcommand{\llms}{LLMs}
 \newcommand{\hallu}{hallucination}
 \newcommand{\factuality}{\textit{factuality hallucination}}
 \newcommand{\faithfulness}{\textit{faithfulness hallucination}}
 \newcommand{\rag}{RAG}
-\newcommand{\eg}{ví dụ,~}
-\newcommand{\ie}{tức là~}
+\newcommand{\eg}{e.g.,~}
+\newcommand{\ie}{i.e.,~}
 
-% Khoảng cách bảng
+% Table row spacing
 \renewcommand{\arraystretch}{1.15}

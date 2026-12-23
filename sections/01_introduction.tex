@@ -1,42 +1,42 @@
 % =====================================================================
-%  Mục 1. Mở đầu -- Người viết: TV1 -- ~0,7 trang
-%  Bài trích chính: kalai2025why, huang2025survey, zhang2025siren, ji2023survey
+%  Section 1. Introduction -- Author: TV1 -- ~0.7 page
+%  Key papers: kalai2025why, huang2025survey, zhang2025siren, ji2023survey
 % =====================================================================
-\section{Mở đầu}
+\section{Introduction}
 \label{sec:intro}
 \owner{TV1}
 
-% --- Đoạn 1: Hai ví dụ thật để mở bài --------------------------------
-\outline{Năm 2023, một luật sư tại New York nộp bản tóm tắt chứa các án lệ do
-ChatGPT bịa ra \citep{mata2023avianca}. Năm 2024, tòa án Canada buộc
-Air Canada bồi thường vì chatbot của hãng hứa sai chính sách hoàn tiền
-\citep{moffatt2024aircanada}.}
-\TODO{Viết đoạn mở bằng hai ví dụ trên; kiểm tra lại nguồn gốc.}
+% --- Paragraph 1: Two real opening examples --------------------------
+\outline{In 2023, a lawyer in New York filed a brief containing case law
+fabricated by ChatGPT \citep{mata2023avianca}. In 2024, a Canadian tribunal
+ordered Air Canada to pay compensation because its chatbot had misstated the
+refund policy \citep{moffatt2024aircanada}.}
+\TODO{Write the opening paragraph from these two examples; verify the original sources.}
 
-% --- Đoạn 2: Vì sao vấn đề khó ---------------------------------------
-\outline{LLM nói trôi chảy, tự tin nên người dùng khó nhận ra lỗi.
-\citet{kalai2025why} cho rằng gốc rễ nằm ở cách huấn luyện và chấm điểm,
-vốn thưởng cho việc đoán hơn là thừa nhận không biết.}
+% --- Paragraph 2: Why the problem is hard ----------------------------
+\outline{LLMs sound fluent and confident, so users struggle to notice errors.
+\citet{kalai2025why} argue that the root cause lies in how models are trained
+and scored, which rewards guessing over admitting uncertainty.}
 
-% --- Đoạn 3: Khoảng trống và vị trí của bài này -----------------------
-\outline{Đã có các survey lớn \citep{ji2023survey,huang2025survey,zhang2025siren}
-nhưng dài và trải rộng. Bài này gọn, đi theo vòng đời
-\citep{lamba2026lifecycle} và cập nhật các hướng 2025--2026 (mô hình suy luận
+% --- Paragraph 3: Gap and position of this paper ---------------------
+\outline{Large surveys exist \citep{ji2023survey,huang2025survey,zhang2025siren}
+but are long and broad. This paper is concise, follows the lifecycle
+\citep{lamba2026lifecycle}, and covers 2025--2026 directions (reasoning models
 \citep{yao2025reasoning}, HalluLens \citep{bang2025hallulens}).}
 
-% --- Đoạn 4: Đóng góp -------------------------------------------------
-Bài khảo sát này có ba đóng góp chính:
+% --- Paragraph 4: Contributions --------------------------------------
+This survey makes three main contributions:
 \begin{itemize}
-  \item \outline{Một taxonomy hai trục kết hợp \emph{loại} hallucination
-        (factuality/faithfulness) và \emph{vòng đời} (dữ liệu, huấn luyện,
-        suy luận) (\cref{sec:taxonomy}).}
-  \item \outline{So sánh có hệ thống các phương pháp phát hiện
-        (\cref{tab:detection}) và giảm thiểu (\cref{tab:mitigation}).}
-  \item \outline{Tổng hợp benchmark (\cref{tab:benchmarks}) và các thách thức mở
-        (\cref{sec:discussion}).}
+  \item \outline{A two-axis taxonomy combining the \emph{type} of hallucination
+        (factuality/faithfulness) with the \emph{lifecycle} stage (data,
+        training, inference) (\cref{sec:taxonomy}).}
+  \item \outline{A systematic comparison of detection methods
+        (\cref{tab:detection}) and mitigation methods (\cref{tab:mitigation}).}
+  \item \outline{A summary of benchmarks (\cref{tab:benchmarks}) and open
+        challenges (\cref{sec:discussion}).}
 \end{itemize}
 
-% --- Đoạn 5: Cấu trúc bài ---------------------------------------------
-\outline{Phần còn lại của bài được tổ chức như sau. \Cref{sec:taxonomy} \dots;
+% --- Paragraph 5: Paper structure ------------------------------------
+\outline{The rest of this paper is organized as follows. \Cref{sec:taxonomy} \dots;
 \cref{sec:causes} \dots; \cref{sec:detection} \dots; \cref{sec:mitigation} \dots;
-\cref{sec:benchmarks} \dots; \cref{sec:discussion} \dots; \cref{sec:conclusion} kết luận.}
+\cref{sec:benchmarks} \dots; \cref{sec:discussion} \dots; \cref{sec:conclusion} concludes.}

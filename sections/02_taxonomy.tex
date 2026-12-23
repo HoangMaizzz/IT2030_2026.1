@@ -1,35 +1,35 @@
 % =====================================================================
-%  Mục 2. Định nghĩa và phân loại -- Người viết: TV1 -- ~1 trang
-%  Hình 1: figures/fig1_taxonomy.tex   Bảng 1: tables/tab1_taxonomy.tex
-%  Bài trích chính: ji2023survey, huang2025survey, zhang2025siren, bang2025hallulens
+%  Section 2. Definitions and Taxonomy -- Author: TV1 -- ~1 page
+%  Figure 1: figures/fig1_taxonomy.tex   Table 1: tables/tab1_taxonomy.tex
+%  Key papers: ji2023survey, huang2025survey, zhang2025siren, bang2025hallulens
 % =====================================================================
-\section{Định nghĩa và phân loại}
+\section{Definitions and Taxonomy}
 \label{sec:taxonomy}
 \owner{TV1}
 
 \input{figures/fig1_taxonomy}
 
-\subsection{Định nghĩa}
+\subsection{Definition}
 \label{sec:definition}
-\outline{Hallucination là nội dung trôi chảy, nghe hợp lý nhưng sai sự thật hoặc
-không trung thành với nguồn hay yêu cầu \citep{ji2023survey,huang2025survey}.
-Phân biệt hallucination với factuality nói chung \citep{bang2025hallulens}.}
+\outline{Hallucination is fluent, plausible content that is factually wrong or
+unfaithful to the source or the request \citep{ji2023survey,huang2025survey}.
+Distinguish hallucination from factuality in general \citep{bang2025hallulens}.}
 
-\subsection{Sự thay đổi của thuật ngữ}
+\subsection{Evolution of the Terminology}
 \label{sec:terminology}
-\outline{Từ intrinsic/extrinsic trong NLG \citep{ji2023survey} sang
-factuality/faithfulness cho LLM \citep{huang2025survey}.}
+\outline{From intrinsic/extrinsic in NLG \citep{ji2023survey} to
+factuality/faithfulness for LLMs \citep{huang2025survey}.}
 
-\subsection{Taxonomy hai trục}
+\subsection{A Two-Axis Taxonomy}
 \label{sec:two-axis}
-\outline{Trục 1 (sai gì): \factuality{} gồm mâu thuẫn sự kiện và bịa sự kiện;
-\faithfulness{} gồm không nhất quán với chỉ dẫn, với ngữ cảnh và về logic
-\citep{huang2025survey}. Trục 2 (sai ở đâu): dữ liệu, huấn luyện, suy luận
-\citep{lamba2026lifecycle}. Xem \cref{fig:taxonomy} và \cref{tab:taxonomy}.}
+\outline{Axis 1 (what is wrong): \factuality{} covers factual contradiction and
+factual fabrication; \faithfulness{} covers instruction, context, and logical
+inconsistency \citep{huang2025survey}. Axis 2 (where it arises): data, training,
+inference \citep{lamba2026lifecycle}. See \cref{fig:taxonomy} and \cref{tab:taxonomy}.}
 
 \input{tables/tab1_taxonomy}
 
-\subsection{Các cách phân loại khác}
+\subsection{Alternative Taxonomies}
 \label{sec:other-taxonomies}
-\outline{Cách chia input-, context-, fact-conflicting của \citet{zhang2025siren};
-lý do bài này chọn cách của \citet{huang2025survey}.}
+\outline{The input-, context-, and fact-conflicting categories of
+\citet{zhang2025siren}; why this paper adopts the scheme of \citet{huang2025survey}.}

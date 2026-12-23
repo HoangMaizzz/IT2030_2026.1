@@ -1,36 +1,36 @@
 % =====================================================================
-%  main.tex -- File ghép chính của survey
-%  "Hallucination trong Mô hình Ngôn ngữ Lớn"
+%  main.tex -- Main file of the survey
+%  "Hallucination in Large Language Models"
 %
-%  KHÔNG viết nội dung ở đây. Mỗi mục nằm trong một file riêng ở
-%  sections/, bảng ở tables/, hình ở figures/, phụ lục ở appendix/.
-%  TV1 là người duy nhất sửa file này.
+%  Do NOT write content here. Each section has its own file in sections/;
+%  tables are in tables/, figures in figures/, appendices in appendix/.
+%  Only TV1 edits this file.
 %
-%  Biên dịch: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX
+%  Build: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX
 %  (Overleaf: Menu > Compiler = pdfLaTeX)
 % =====================================================================
 \documentclass[11pt]{article}
 
-% Chế độ của template ACL:
-%   final    : bản nộp cuối (mặc định)
-%   review   : ẩn tên tác giả, có số dòng (dùng khi review chéo)
-%   preprint : có tên tác giả và số trang
+% ACL template modes:
+%   final    : camera-ready version (default)
+%   review   : anonymous, with line numbers (use for peer review)
+%   preprint : with author names and page numbers
 \usepackage[preprint]{acl}
 
 \input{preamble}
 
 % ---------------------------------------------------------------------
-%  Thông tin bài
+%  Paper information
 % ---------------------------------------------------------------------
-\title{Hallucination trong Mô hình Ngôn ngữ Lớn:\\
-       Nguyên nhân, Phát hiện và Giảm thiểu theo Vòng đời}
+\title{Hallucination in Large Language Models:\\
+       Causes, Detection, and Mitigation across the Lifecycle}
 
 \author{
-  Thành viên 1 \\ Trường / Khoa \\ \texttt{email1@example.edu} \And
-  Thành viên 2 \\ Trường / Khoa \\ \texttt{email2@example.edu} \And
-  Thành viên 3 \\ Trường / Khoa \\ \texttt{email3@example.edu} \AND
-  Thành viên 4 \\ Trường / Khoa \\ \texttt{email4@example.edu} \And
-  Thành viên 5 \\ Trường / Khoa \\ \texttt{email5@example.edu}
+  Member 1 \\ University / Department \\ \texttt{email1@example.edu} \And
+  Member 2 \\ University / Department \\ \texttt{email2@example.edu} \And
+  Member 3 \\ University / Department \\ \texttt{email3@example.edu} \AND
+  Member 4 \\ University / Department \\ \texttt{email4@example.edu} \And
+  Member 5 \\ University / Department \\ \texttt{email5@example.edu}
 }
 
 \begin{document}
@@ -39,24 +39,24 @@
 % ----------------------------- Abstract ------------------------------
 \input{sections/00_abstract}
 
-% ----------------------------- Nội dung ------------------------------
+% ----------------------------- Main text ------------------------------
 \input{sections/01_introduction}     % TV1
 \input{sections/02_taxonomy}         % TV1
 \input{sections/03_causes}           % TV2
 \input{sections/04_detection}        % TV3
-\input{sections/05_mitigation}       % TV4 (5.3 RAG do TV5 viết, được \input bên trong)
+\input{sections/05_mitigation}       % TV4 (5.3 RAG is written by TV5 and \input inside)
 \input{sections/06_benchmarks}       % TV5
 \input{sections/07_discussion}       % TV2
 \input{sections/08_conclusion}       % TV1
 
-% ------------------ Các mục không đánh số (chuẩn ACL) ----------------
-\input{sections/09_limitations}      % TV1 (cả nhóm góp ý)
+% ------------------ Unnumbered sections (ACL style) ----------------
+\input{sections/09_limitations}      % TV1 (with input from the team)
 \input{sections/10_acknowledgments}  % TV1
 
-% ----------------------------- Tài liệu ------------------------------
+% ----------------------------- References ------------------------------
 \bibliography{references}
 
-% ----------------------------- Phụ lục -------------------------------
+% ----------------------------- Appendices -------------------------------
 \appendix
 \input{appendix/A_methodology}       % TV1
 \input{appendix/B_glossary}          % TV1

@@ -1,5 +1,5 @@
-% Hình 1 -- Cây taxonomy của survey (kiểu hình tổng quan quen thuộc của các
-% bài survey). Người phụ trách: TV1. Thêm/bớt nhánh lá bằng cách sửa cây dưới.
+% Figure 1 -- Taxonomy tree of the survey (the usual survey overview figure).
+% Owner: TV1. Add or remove leaves by editing the tree below.
 \begin{figure*}[t]
 \centering
 \scriptsize
@@ -13,27 +13,27 @@
     font=\scriptsize, inner sep=2pt,
   },
   where level=0{fill=rootcolor, font=\scriptsize\bfseries}{},
-  [Hallucination\\trong LLM
-    [Loại\\(\cref{sec:taxonomy}), fill=factcolor
+  [Hallucination\\in LLMs
+    [Types\\(\cref{sec:taxonomy}), fill=factcolor
       [Factuality, fill=factcolor
-        [Mâu thuẫn sự kiện; Bịa sự kiện, fill=factcolor]]
+        [Factual contradiction; Factual fabrication, fill=factcolor]]
       [Faithfulness, fill=faithcolor
-        [Chỉ dẫn; Ngữ cảnh; Logic, fill=faithcolor]]]
-    [Nguyên nhân\\(\cref{sec:causes}), fill=lifecolor
-      [Dữ liệu; Huấn luyện; Suy luận, fill=lifecolor
+        [Instruction; Context; Logical, fill=faithcolor]]]
+    [Causes\\(\cref{sec:causes}), fill=lifecolor
+      [Data; Training; Inference, fill=lifecolor
         [{\citet{kalai2025why}, \citet{gekhman2024finetuning}, \citet{liu2024lost}}, fill=white]]]
-    [Phát hiện\\(\cref{sec:detection}), fill=lifecolor
-      [Tri thức ngoài; Bất định; Nhất quán; Trạng thái ẩn, fill=lifecolor
+    [Detection\\(\cref{sec:detection}), fill=lifecolor
+      [External knowledge; Uncertainty; Consistency; Hidden states, fill=lifecolor
         [{\citet{manakul2023selfcheckgpt}, \citet{farquhar2024semantic}, \citet{orgad2025llms}}, fill=white]]]
-    [Giảm thiểu\\(\cref{sec:mitigation}), fill=lifecolor
-      [Huấn luyện; Suy luận; RAG; Tự kiểm, fill=lifecolor
+    [Mitigation\\(\cref{sec:mitigation}), fill=lifecolor
+      [Training; Inference; RAG; Self-verification, fill=lifecolor
         [{\citet{tian2024finetuning}, \citet{chuang2024dola}, \citet{lewis2020rag}, \citet{dhuliawala2024cove}}, fill=white]]]
-    [Đánh giá\\(\cref{sec:benchmarks}), fill=lifecolor
-      [Ngắn; Dài; Thế hệ mới, fill=lifecolor
+    [Evaluation\\(\cref{sec:benchmarks}), fill=lifecolor
+      [Short-form; Long-form; Newer designs, fill=lifecolor
         [{\citet{lin2022truthfulqa}, \citet{min2023factscore}, \citet{bang2025hallulens}}, fill=white]]]
   ]
 \end{forest}}
-\caption{Cấu trúc của bài khảo sát: taxonomy hai trục (loại và vòng đời) cùng
-các bài đại diện. \TODO{TV1 chỉnh lại nhánh sau khi chốt taxonomy.}}
+\caption{Structure of this survey: a two-axis taxonomy (type and lifecycle) with
+representative papers. \TODO{TV1: adjust branches once the taxonomy is final.}}
 \label{fig:taxonomy}
 \end{figure*}

@@ -1,42 +1,45 @@
-% =====================================================================
-%  Section 1. Introduction -- Author: TV1 -- ~0.7 page
-%  Key papers: kalai2025why, huang2025survey, zhang2025siren, ji2023survey
-% =====================================================================
+% Section 1. Introduction -- TV1
+% Case facts checked against the court order (Mata, Doc. 54) and the CRT decision (Moffatt).
 \section{Introduction}
 \label{sec:intro}
 \owner{TV1}
 
-% --- Paragraph 1: Two real opening examples --------------------------
-\outline{In 2023, a lawyer in New York filed a brief containing case law
-fabricated by ChatGPT \citep{mata2023avianca}. In 2024, a Canadian tribunal
-ordered Air Canada to pay compensation because its chatbot had misstated the
-refund policy \citep{moffatt2024aircanada}.}
-\TODO{Write the opening paragraph from these two examples; verify the original sources.}
+In 2023, two New York lawyers were sanctioned over a court filing that cited
+judicial opinions which did not exist. ChatGPT had invented them, and the
+lawyers kept defending them after the court questioned whether they were real;
+the judge imposed a \$5,000 penalty \citep{mata2023avianca}. In 2024, a Canadian
+tribunal ordered Air Canada to pay a passenger about 812 Canadian dollars
+because the chatbot on its website had wrongly said that a bereavement discount
+could be claimed after travel \citep{moffatt2024aircanada}. The decision does
+not establish what technology that chatbot used, but it shows who pays when an
+automated answer is wrong: the organization that deployed it.
 
-% --- Paragraph 2: Why the problem is hard ----------------------------
-\outline{LLMs sound fluent and confident, so users struggle to notice errors.
-\citet{kalai2025why} argue that the root cause lies in how models are trained
-and scored, which rewards guessing over admitting uncertainty.}
+The first case is an example of \emph{hallucination}: fluent, plausible output
+that is false or unsupported. It is hard to notice because the wording of a
+wrong answer looks just like that of a right one. It is also hard to remove.
+\citet{kalai2025why} argue that standard training and evaluation reward a model
+for guessing rather than for admitting uncertainty, much as an exam without a
+penalty for wrong answers rewards students who never leave a blank.
 
-% --- Paragraph 3: Gap and position of this paper ---------------------
-\outline{Large surveys exist \citep{ji2023survey,huang2025survey,zhang2025siren}
-but are long and broad. This paper is concise, follows the lifecycle
-\citep{lamba2026lifecycle}, and covers 2025--2026 directions (reasoning models
-\citep{yao2025reasoning}, HalluLens \citep{bang2025hallulens}).}
-
-% --- Paragraph 4: Contributions --------------------------------------
-This survey makes three main contributions:
+Several surveys already cover this area. \citet{ji2023survey} review
+hallucination across natural language generation tasks, while
+\citet{huang2025survey}, \citet{zhang2025siren}, and \citet{alansari2025survey}
+focus on LLMs. \citet{lamba2026lifecycle} organize the topic by lifecycle.
+Our survey is much shorter and is written as an entry point. It follows a
+hallucination from its origin to its detection and repair, and it includes
+recent work on reasoning models \citep{yao2025reasoning} and on benchmark
+design \citep{bang2025hallulens}. We make three contributions:
 \begin{itemize}
-  \item \outline{A two-axis taxonomy combining the \emph{type} of hallucination
-        (factuality/faithfulness) with the \emph{lifecycle} stage (data,
-        training, inference) (\cref{sec:taxonomy}).}
-  \item \outline{A systematic comparison of detection methods
-        (\cref{tab:detection}) and mitigation methods (\cref{tab:mitigation}).}
-  \item \outline{A summary of benchmarks (\cref{tab:benchmarks}) and open
-        challenges (\cref{sec:discussion}).}
+  \item a two-axis view that combines the \emph{type} of hallucination with the
+        \emph{lifecycle stage} at which it arises (\cref{sec:taxonomy});
+  \item side-by-side comparisons of detection methods (\cref{tab:detection})
+        and mitigation methods (\cref{tab:mitigation});
+  \item a summary of benchmarks and what they measure
+        (\cref{tab:benchmarks}), with open challenges (\cref{sec:discussion}).
 \end{itemize}
 
-% --- Paragraph 5: Paper structure ------------------------------------
-\outline{The rest of this paper is organized as follows. \Cref{sec:taxonomy} \dots;
-\cref{sec:causes} \dots; \cref{sec:detection} \dots; \cref{sec:mitigation} \dots;
-\cref{sec:benchmarks} \dots; \cref{sec:discussion} \dots; \cref{sec:conclusion} concludes.}
+\Cref{sec:taxonomy} defines hallucination and its types. \Cref{sec:causes}
+explains why it occurs, \cref{sec:detection} how it is detected, and
+\cref{sec:mitigation} how it is reduced. \Cref{sec:benchmarks} reviews
+evaluation, \cref{sec:discussion} discusses open problems, and
+\cref{sec:conclusion} concludes. \Cref{fig:taxonomy} gives an overview.

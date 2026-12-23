@@ -1,5 +1,5 @@
 % Table 4 -- TV5
-\begin{table*}[t]
+\begin{table*}[!htb]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
@@ -24,7 +24,7 @@ TruthfulQA \citep{lin2022truthfulqa} &
 2022 &
 Answer questions targeting common misconceptions &
 817 questions; 38 categories &
-\factuality{} &
+Factuality &
 Truthfulness and informativeness; multiple-choice evaluation also available \\
 \addlinespace
 
@@ -32,7 +32,7 @@ HaluEval \citep{li2023halueval} &
 2023 &
 Detect hallucinations in QA, dialogue, and summarization &
 30,000 task-specific samples; 5,000 general responses &
-\factuality{} and \faithfulness{}, depending on task &
+Factuality and faithfulness, depending on task &
 Hallucination recognition accuracy against benchmark labels \\
 \addlinespace
 
@@ -40,7 +40,7 @@ FActScore \citep{min2023factscore} &
 2023 &
 Evaluate factual precision in generated biographies &
 183 people in the human-labeled study &
-\factuality{} &
+Factuality &
 Proportion of atomic facts supported by a reference source \\
 \addlinespace
 
@@ -48,7 +48,7 @@ LongFact / SAFE \citep{wei2024longform} &
 2024 &
 Generate and evaluate long-form factual answers &
 2,280 prompts; 38 topics &
-\factuality{} &
+Factuality &
 Search-based fact checking; precision and $F_1@K$ \\
 \addlinespace
 

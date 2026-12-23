@@ -1,8 +1,4 @@
-% =====================================================================
-%  Section 2. Definitions and Taxonomy -- Author: TV1 -- ~1 page
-%  Figure 1: figures/fig1_taxonomy.tex   Table 1: tables/tab1_taxonomy.tex
-%  Key papers: ji2023survey, huang2025survey, zhang2025siren, bang2025hallulens
-% =====================================================================
+% Section 2. Definitions and Taxonomy -- TV1
 \section{Definitions and Taxonomy}
 \label{sec:taxonomy}
 \owner{TV1}
@@ -11,25 +7,63 @@
 
 \subsection{Definition}
 \label{sec:definition}
-\outline{Hallucination is fluent, plausible content that is factually wrong or
-unfaithful to the source or the request \citep{ji2023survey,huang2025survey}.
-Distinguish hallucination from factuality in general \citep{bang2025hallulens}.}
+We use \emph{hallucination} for generated content that reads as plausible but
+either conflicts with, or cannot be verified against, real-world knowledge, or
+departs from the user's input or from the rest of the output. This follows
+\citet{huang2025survey}. Two boundaries matter. First, an answer such as
+``I do not know'' may be unhelpful, but it is not a hallucination. Second,
+hallucination is related to factuality but is not the same thing.
+\citet{bang2025hallulens} define factuality as correctness against established
+sources, and hallucination as inconsistency with what the model had access to,
+meaning its training data or its input. Under their definition, a model that
+faithfully repeats an outdated fact from its training data makes a factual
+error without hallucinating. Under the broader definition used here, the same
+answer counts as a \factuality{}. Readers should keep this difference in mind
+when comparing results across papers.
 
 \subsection{Evolution of the Terminology}
 \label{sec:terminology}
-\outline{From intrinsic/extrinsic in NLG \citep{ji2023survey} to
-factuality/faithfulness for LLMs \citep{huang2025survey}.}
+The term was used in natural language generation before today's LLMs. For
+tasks such as summarization, \citet{ji2023survey} define hallucination as
+content that is nonsensical or unfaithful to the provided source. They call an
+output \emph{intrinsic} if it contradicts the source and \emph{extrinsic} if
+the source can neither support nor contradict it. This works when every task
+has a source text. A user of a general-purpose LLM often supplies only a
+question, so there may be no source to compare with, and world knowledge
+becomes the reference. \citet{huang2025survey} therefore separate
+\emph{factuality} from \emph{faithfulness}. The older words remain in use with
+new meanings: in HalluLens, \emph{extrinsic} means inconsistent with the
+training data \citep{bang2025hallulens}.
 
 \subsection{A Two-Axis Taxonomy}
 \label{sec:two-axis}
-\outline{Axis 1 (what is wrong): \factuality{} covers factual contradiction and
-factual fabrication; \faithfulness{} covers instruction, context, and logical
-inconsistency \citep{huang2025survey}. Axis 2 (where it arises): data, training,
-inference \citep{lamba2026lifecycle}. See \cref{fig:taxonomy} and \cref{tab:taxonomy}.}
+\paragraph{Axis 1: what is wrong.}
+Following \citet{huang2025survey}, a \factuality{} is a mismatch with
+verifiable facts. The output may contradict a known fact or fabricate something
+that cannot be verified. A \faithfulness{} is a mismatch with the instruction,
+with the supplied context, or with the output's own logic. \Cref{tab:taxonomy}
+defines the five types. One response can contain several of them, and the two
+groups are independent: a summary can be faithful to a source that is itself
+wrong.
+
+\paragraph{Axis 2: where it arises.}
+The second axis is the lifecycle stage: data, training, or inference
+\citep{huang2025survey,lamba2026lifecycle}. The type describes the symptom, and
+the stage points to a possible remedy. A wrong date caused by outdated training
+data may call for retrieval, whereas a wrong date caused by ignoring a
+retrieved document calls for better use of context. \Cref{sec:causes} follows
+this axis, and \cref{sec:mitigation} matches interventions to it.
 
 \input{tables/tab1_taxonomy}
 
 \subsection{Alternative Taxonomies}
 \label{sec:other-taxonomies}
-\outline{The input-, context-, and fact-conflicting categories of
-\citet{zhang2025siren}; why this paper adopts the scheme of \citet{huang2025survey}.}
+\citet{zhang2025siren} divide hallucinations by what the output conflicts with:
+the user's input, the context the model has already generated, or world
+knowledge. The two schemes overlap. Fact-conflicting hallucination corresponds
+closely to factuality, input-conflicting hallucination covers instruction and
+context inconsistency, and context-conflicting hallucination is closest to
+logical inconsistency. We adopt the scheme of \citet{huang2025survey} because it
+separates ignoring an instruction from misreading a document. These failures
+call for different checks, and the second is central to retrieval-augmented
+generation (\cref{sec:mitig-rag}).

@@ -1,25 +1,25 @@
-% =====================================================================
-%  Appendix B. Terminology -- Author: TV1
-%  Shared terminology that the whole team must use.
-% =====================================================================
+% Appendix B -- TV1
 \section{Terminology}
 \label{app:glossary}
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{@{}p{0.45\columnwidth}p{0.45\columnwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Term} & \textbf{Meaning in this paper} \\
 \midrule
-hallucination & \TODO{} \\
-factuality hallucination & \TODO{} \\
-faithfulness hallucination & \TODO{} \\
-retrieval-augmented generation (RAG) & \TODO{} \\
-semantic entropy & \TODO{} \\
-probing & \TODO{} \\
-decoding & \TODO{} \\
+Hallucination & Plausible output that is false, unverifiable, or unfaithful to the input or to itself \\
+Factuality hallucination & Output that contradicts real-world facts or cannot be verified against them \\
+Faithfulness hallucination & Output that departs from the instruction, the supplied context, or its own logic \\
+Abstention & Declining to answer, for example by saying ``I do not know'' \\
+Calibration & Agreement between a model's stated or estimated confidence and how often it is right \\
+Decoding & The procedure that turns next-token probabilities into text \\
+Semantic entropy & Uncertainty measured over the meanings of sampled answers rather than their wording \\
+Probing & Training a small classifier on a model's internal activations \\
+Retrieval-augmented generation (RAG) & Generating an answer conditioned on retrieved documents \\
+Atomic fact & A short statement that carries one piece of information and can be checked on its own \\
 \bottomrule
-\end{tabular}
-\caption{Terminology used consistently throughout this paper.}
+\end{tabularx}
+\caption{Terminology used in this paper.}
 \label{tab:glossary}
 \end{table}

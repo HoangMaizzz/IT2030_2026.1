@@ -1,10 +1,22 @@
-% =====================================================================
-%  Section 8. Conclusion -- Author: TV1 -- ~0.3 page
-%  (The "small experiment" section in the plan was dropped, so this is Section 8.)
-% =====================================================================
+% Section 8. Conclusion -- TV1
 \section{Conclusion}
 \label{sec:conclusion}
 \owner{TV1}
 
-\outline{The three main takeaways (one sentence each). Two promising research
-directions drawn from \cref{sec:discussion} (TV2 provides the ideas).}
+This survey followed hallucination in LLMs from its causes to its detection,
+mitigation, and evaluation. Three conclusions stand out. First, hallucination
+is not one problem. Missing knowledge, incentives that reward guessing, and
+poor use of available evidence each need a different intervention. Second,
+detection and mitigation methods trade accuracy against cost and model access.
+Methods based on sampling or on the model's own knowledge can miss errors that
+the model makes consistently, while external evidence helps only when it is
+correct and actually used. Third, benchmarks measure different abilities, so a
+better score on one of them does not show that a model hallucinates less in
+general.
+
+Two directions deserve particular attention: abstention policies that respond
+to the available evidence and are compared at equal answer coverage, and
+claim-level verification that stops an early error from spreading through a long
+reasoning chain or agent workflow. Formal results rule out a universal
+guarantee against hallucination \citep{xu2024inevitable}, but they do not
+prevent systems from making fewer errors or from saying when they are unsure.

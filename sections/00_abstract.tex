@@ -1,15 +1,17 @@
-% =====================================================================
-%  Abstract -- Author: TV1 -- Write this LAST
-%  ~150 words: context -> what the paper does -> contributions -> conclusion.
-% =====================================================================
+% Abstract -- TV1
 \begin{abstract}
-\outline{Context (1--2 sentences): LLMs are widely used but often generate
-fluent, confident content that is factually wrong or unfaithful to its source.
-What this paper does (1 sentence): surveys hallucination across the data,
-training, and inference lifecycle.
-Contributions (2--3 sentences): a two-axis taxonomy; a systematic comparison of
-detection and mitigation methods; a summary of benchmarks.
-Conclusion (1 sentence): hallucination cannot be eliminated entirely but can be
-reduced substantially; state the main open challenges.}
-\TODO{Write an abstract of about 150 words once all sections are complete.}
+Large language models (LLMs) write fluent text that is sometimes false or
+unfaithful to the material they were given, and nothing in the wording warns
+the reader. This survey asks why this happens, how it can be detected, and how
+it can be reduced. We combine two views: \emph{what} is wrong with an output
+(factuality or faithfulness) and \emph{where} in the model lifecycle the
+problem arises (data, training, or inference). Using this frame, we compare
+four families of detection methods by the model access they need, compare
+mitigation methods by the stage at which they intervene, and review the main
+benchmarks and what their scores do and do not measure. Three points recur:
+knowledge gaps, training incentives, and poor use of evidence are different
+problems that need different remedies; no detector is cheap, accurate, and
+general at once; and benchmark scores are not interchangeable hallucination
+rates. We close with open challenges in calibrated abstention and in verifying
+intermediate claims during long reasoning.
 \end{abstract}

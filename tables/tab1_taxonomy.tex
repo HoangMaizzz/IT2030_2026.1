@@ -1,22 +1,25 @@
-% Table 1 -- Taxonomy: 5 hallucination types, definition + one-sentence example
-% Owner: TV1.
-\begin{table*}[t]
+% Table 1 -- TV1. Definitions paraphrase Huang et al.; examples are our own.
+\begin{table}[!htb]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l l X X@{}}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Group} & \textbf{Type} & \textbf{Definition} & \textbf{Example} \\
 \midrule
 \multirow{2}{*}{Factuality}
-  & Factual contradiction     & \TODO{definition} & \TODO{one-sentence example} \\
-  & Factual fabrication       & \TODO{definition} & \TODO{one-sentence example} \\
+  & Factual contradiction & The output conflicts with a fact that can be checked. & ``The Eiffel Tower was completed in 1925.'' (It was completed in 1889.) \\
+  \addlinespace
+  & Factual fabrication & The output states something that does not exist or cannot be verified. & A legal brief cites a court decision that was never issued. \\
 \midrule
 \multirow{3}{*}{Faithfulness}
-  & Instruction inconsistency & \TODO{definition} & \TODO{one-sentence example} \\
-  & Context inconsistency     & \TODO{definition} & \TODO{one-sentence example} \\
-  & Logical inconsistency     & \TODO{definition} & \TODO{one-sentence example} \\
+  & Instruction inconsistency & The output does not do what the user asked. & Asked to translate a question into Spanish, the model answers the question instead. \\
+  \addlinespace
+  & Context inconsistency & The output conflicts with the supplied text. & The source says a meeting moved to Thursday; the summary says Tuesday. \\
+  \addlinespace
+  & Logical inconsistency & The output contradicts itself. & A solution derives $x = 4$ and then reports $x = 3$ as the answer. \\
 \bottomrule
 \end{tabularx}
-\caption{Types of hallucination following \citet{huang2025survey}, with examples.}
+\caption{Five types of hallucination. The types follow \citet{huang2025survey},
+as do the instruction and logic examples; the other examples are ours.}
 \label{tab:taxonomy}
-\end{table*}
+\end{table}

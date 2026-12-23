@@ -1,10 +1,28 @@
-% =====================================================================
-%  Appendix A. Literature Collection -- Author: TV1
-%  A professional survey should state how its papers were selected.
-% =====================================================================
-\section{Literature Collection}
+% Appendix A -- TV1. States only what the project plan records.
+\section{Paper Selection}
 \label{app:methodology}
-\outline{Search sources (arXiv, ACL Anthology, Google Scholar, Semantic Scholar);
-keywords; time range; inclusion and exclusion criteria; final number of papers
-(26 papers in five groups A--E: foundational surveys, causes, detection,
-mitigation, benchmarks).}
+We fixed a core set of 26 papers before writing, so that each section could rest
+on a small, shared set of sources. The selection was purposive rather than systematic: we
+wanted foundational surveys, work on causes and theory, representative methods
+for each detection and mitigation family, and widely used or recent benchmarks.
+Where a paper has both a preprint and a published version, we cite the
+published one. \Cref{tab:papers} lists the papers by group. Two legal decisions
+used as examples in \cref{sec:intro} are cited separately.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Group} & \textbf{Papers} & \textbf{References} \\
+\midrule
+Foundational surveys & 5 & \citet{huang2025survey}; \citet{zhang2025siren}; \citet{ji2023survey}; \citet{alansari2025survey}; \citet{lamba2026lifecycle} \\
+Causes and theory & 5 & \citet{kalai2025why}; \citet{xu2024inevitable}; \citet{gekhman2024finetuning}; \citet{liu2024lost}; \citet{yao2025reasoning} \\
+Detection & 4 & \citet{manakul2023selfcheckgpt}; \citet{farquhar2024semantic}; \citet{kadavath2022know}; \citet{orgad2025llms} \\
+Mitigation & 7 & \citet{lewis2020rag}; \citet{asai2024selfrag}; \citet{gao2023rag}; \citet{chuang2024dola}; \citet{li2023iti}; \citet{dhuliawala2024cove}; \citet{tian2024finetuning} \\
+Benchmarks & 5 & \citet{lin2022truthfulqa}; \citet{li2023halueval}; \citet{min2023factscore}; \citet{wei2024longform}; \citet{bang2025hallulens} \\
+\bottomrule
+\end{tabularx}
+\caption{The 26 core papers by group.}
+\label{tab:papers}
+\end{table}

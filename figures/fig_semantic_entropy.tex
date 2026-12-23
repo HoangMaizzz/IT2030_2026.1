@@ -1,0 +1,29 @@
+% Illustration for Section 4.2 (added while merging). Answers are invented;
+% entropies use the discrete estimator with natural log, ten samples.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!55, rounded corners=2pt, align=left, font=\small, inner sep=5pt},
+  cl/.style={box, text width=3.9cm, minimum height=0.95cm},
+  arr/.style={-Stealth, thick, black!65}, hd/.style={font=\small\bfseries}]
+  \node[box, fill=rootcolor, text width=2.7cm] (q1) at (0,0) {What is the capital of France?};
+  \node[box, text width=3.2cm] (s1) at (4.4,0) {``Paris''\\``It's Paris''\\``France's capital Paris''\\\ldots};
+  \node[cl, fill=factcolor] (c1) at (9.2,0) {Paris: 10 of 10};
+  \node[box, fill=lifecolor, align=center, text width=2.0cm] (e1) at (13.15,0) {$SE = 0$\\low risk};
+  \node[box, fill=rootcolor, text width=2.7cm] (q2) at (0,-2.7) {In which year was a little-known author born?};
+  \node[box, text width=3.2cm] (s2) at (4.4,-2.7) {``1931''\\``Born in 1931''\\``It was 1934''\\\ldots};
+  \node[cl, fill=factcolor] (c2) at (9.2,-2.15) {1931: 6 of 10};
+  \node[cl, fill=faithcolor] (c3) at (9.2,-3.25) {1934: 4 of 10};
+  \node[box, fill=faithcolor, align=center, text width=2.0cm] (e2) at (13.15,-2.7) {$SE \approx 0.67$\\flagged};
+  \node[hd] at (0,1.45) {Question}; \node[hd] at (4.4,1.45) {Sampled answers};
+  \node[hd] at (9.2,1.45) {Clusters by meaning}; \node[hd] at (13.15,1.45) {Entropy};
+  \draw[arr] (q1)--(s1); \draw[arr] (s1)--(c1); \draw[arr] (c1)--(e1);
+  \draw[arr] (q2)--(s2); \draw[arr] (s2.east)--(c2.west); \draw[arr] (s2.east)--(c3.west);
+  \draw[arr] (c2.east)--(e2.west); \draw[arr] (c3.east)--(e2.west);
+\end{tikzpicture}
+\caption{Semantic entropy on two illustrative questions with ten sampled answers
+each. Different wordings of one answer fall into one cluster, so only
+disagreement in meaning raises the entropy. Our illustration of the method of
+\citet{farquhar2024semantic}.}
+\label{fig:semantic-entropy}
+\end{figure}

@@ -58,7 +58,7 @@
 
 % --- Diagrams (Figure 1 taxonomy, Figure 2 causes) ---------------------
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
 \usepackage[edges]{forest}
 
 % --- Cross-references -------------------------------------------------
@@ -84,7 +84,7 @@
 % --- Drafting notes -------------------------------------------
 % Set \showtodosfalse before submission to hide all notes.
 \newif\ifshowtodos
-\showtodostrue
+\showtodosfalse   % review PDF: notes hidden; use \showtodostrue while writing
 \newcommand{\TODO}[1]{\ifshowtodos\leavevmode{\color{red!75!black}\textbf{[TODO:} #1\textbf{]}}\fi}
 \newcommand{\outline}[1]{\ifshowtodos\leavevmode{\color{gray}\small\itshape #1}\fi}
 \newcommand{\owner}[1]{\ifshowtodos\marginpar{\color{blue}\tiny #1}\fi}

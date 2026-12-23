@@ -68,6 +68,7 @@ entropy over the clusters:
 \begin{equation}
   SE(x) = -\sum_{c} p(c \mid x)\,\log p(c \mid x).
 \end{equation}
+\Cref{fig:semantic-entropy} illustrates the computation.
 A discrete variant sets $p(c \mid x)$ to the share of samples in each
 cluster, so it also works on closed models. Ten answers that all mean
 Paris give $SE = 0$; a six-to-four split between two different answers
@@ -76,6 +77,8 @@ combinations, semantic entropy reached an AUROC of 0.79, ahead of naive
 entropy and P(True) (both about 0.70), without any training data. It
 detects only \emph{confabulations}, errors that change between samples, and
 misses errors the model repeats consistently.
+
+\input{figures/fig_semantic_entropy}
 
 \subsection{Checking self-consistency}
 \label{sec:detect-consistency}

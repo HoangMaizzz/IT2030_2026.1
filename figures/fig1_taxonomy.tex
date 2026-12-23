@@ -1,39 +1,45 @@
-% Figure 1 -- Taxonomy tree of the survey (the usual survey overview figure).
-% Owner: TV1. Add or remove leaves by editing the tree below.
-\begin{figure*}[t]
+% Figure 1 -- TV1. Overview tree: type axis (blue/orange) and lifecycle sections (green).
+\begin{figure}[tbp]
 \centering
-\scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{forest}
   for tree={
-    grow'=0, draw, rounded corners, align=left, anchor=west,
-    child anchor=west, parent anchor=east, l sep=6mm, s sep=1.2mm,
-    edge path={\noexpand\path[\forestoption{edge}]
-      (!u.parent anchor) -- +(2.5mm,0) |- (.child anchor)\forestoption{edge label};},
-    font=\scriptsize, inner sep=2pt,
+    grow'=0, draw=black!55, rounded corners=2pt, align=left, anchor=west,
+    child anchor=west, parent anchor=east, l sep=7mm, s sep=1.6mm,
+    edge={black!55}, forked edge, fork sep=3mm,
+    font=\small, inner xsep=4pt, inner ysep=3pt,
   },
-  where level=0{fill=rootcolor, font=\scriptsize\bfseries}{},
+  where level=0{fill=rootcolor, font=\small\bfseries, align=center}{},
+  where level=1{font=\small\bfseries, text width=2.5cm}{},
+  where level=2{text width=3.7cm}{},
+  where level=3{text width=7.6cm, fill=white}{},
   [Hallucination\\in LLMs
-    [Types\\(\cref{sec:taxonomy}), fill=factcolor
+    [Types\\(\cref{sec:taxonomy}), fill=rootcolor
       [Factuality, fill=factcolor
-        [Factual contradiction; Factual fabrication, fill=factcolor]]
+        [{Factual contradiction, factual fabrication}]]
       [Faithfulness, fill=faithcolor
-        [Instruction; Context; Logical, fill=faithcolor]]]
+        [{Instruction, context, and logical inconsistency}]]]
     [Causes\\(\cref{sec:causes}), fill=lifecolor
-      [Data; Training; Inference, fill=lifecolor
-        [{\citet{kalai2025why}, \citet{gekhman2024finetuning}, \citet{liu2024lost}}, fill=white]]]
+      [Data, fill=lifecolor [\citet{huang2025survey}]]
+      [Training, fill=lifecolor [{\citet{kalai2025why}; \citet{gekhman2024finetuning}}]]
+      [Inference, fill=lifecolor [{\citet{liu2024lost}; \citet{yao2025reasoning}}]]]
     [Detection\\(\cref{sec:detection}), fill=lifecolor
-      [External knowledge; Uncertainty; Consistency; Hidden states, fill=lifecolor
-        [{\citet{manakul2023selfcheckgpt}, \citet{farquhar2024semantic}, \citet{orgad2025llms}}, fill=white]]]
+      [External knowledge, fill=lifecolor [{\citet{min2023factscore}; \citet{wei2024longform}}]]
+      [Uncertainty, fill=lifecolor [{\citet{kadavath2022know}; \citet{farquhar2024semantic}}]]
+      [Self-consistency, fill=lifecolor [\citet{manakul2023selfcheckgpt}]]
+      [Hidden states, fill=lifecolor [\citet{orgad2025llms}]]]
     [Mitigation\\(\cref{sec:mitigation}), fill=lifecolor
-      [Training; Inference; RAG; Self-verification, fill=lifecolor
-        [{\citet{tian2024finetuning}, \citet{chuang2024dola}, \citet{lewis2020rag}, \citet{dhuliawala2024cove}}, fill=white]]]
+      [Data and training, fill=lifecolor [\citet{tian2024finetuning}]]
+      [Decoding and activations, fill=lifecolor [{\citet{chuang2024dola}; \citet{li2023iti}}]]
+      [Retrieval (RAG), fill=lifecolor [{\citet{lewis2020rag}; \citet{asai2024selfrag}}]]
+      [Self-verification, fill=lifecolor [\citet{dhuliawala2024cove}]]]
     [Evaluation\\(\cref{sec:benchmarks}), fill=lifecolor
-      [Short-form; Long-form; Newer designs, fill=lifecolor
-        [{\citet{lin2022truthfulqa}, \citet{min2023factscore}, \citet{bang2025hallulens}}, fill=white]]]
+      [Short answers and detection, fill=lifecolor [{\citet{lin2022truthfulqa}; \citet{li2023halueval}}]]
+      [Long-form generation, fill=lifecolor [{\citet{min2023factscore}; \citet{wei2024longform}}]]
+      [Newer designs, fill=lifecolor [\citet{bang2025hallulens}]]]
   ]
 \end{forest}}
-\caption{Structure of this survey: a two-axis taxonomy (type and lifecycle) with
-representative papers. \TODO{TV1: adjust branches once the taxonomy is final.}}
+\caption{Overview of this survey: types of hallucination, followed by causes,
+detection, mitigation, and evaluation, with representative papers.}
 \label{fig:taxonomy}
-\end{figure*}
+\end{figure}

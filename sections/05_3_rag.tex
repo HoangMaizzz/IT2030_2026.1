@@ -10,14 +10,17 @@
 Retrieval-augmented generation (\rag{}) supplies external evidence before
 generating an answer. The original formulation combines a neural retriever
 over a Wikipedia index with a sequence-to-sequence generator, jointly
-fine-tuning the retrieval and generation components
-\citep{lewis2020rag}. Retrieved documents can help address gaps in
+fine-tuning the query encoder and the generator while the document encoder
+and index stay fixed \citep{lewis2020rag}. \Cref{fig:rag} shows the basic
+pipeline and where it can fail. Retrieved documents can help address gaps in
 parametric knowledge, but their usefulness depends on retrieval quality
 and evidence use. \citet{gao2023rag} distinguish Naive, Advanced, and
 Modular RAG: these paradigms range from a basic retrieve--generate
 pipeline to systems with retrieval optimization and flexible component
 organization. A pipeline using frozen models does not necessarily require
 the training procedure of the original RAG model.
+
+\input{figures/fig_rag}
 
 Self-RAG extends this approach by learning when retrieval is necessary
 and how to assess the resulting evidence and output

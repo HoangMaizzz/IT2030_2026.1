@@ -32,6 +32,8 @@ The methods below primarily address factual errors; their results should not
 be interpreted as guarantees of faithfulness to every instruction or context.
 \Cref{tab:mitigation} summarizes their intervention points and costs.
 
+\input{tables/tab3_mitigation}
+
 \subsection{Data and Training Interventions}
 \label{sec:mitig-training}
 One approach is to make factuality an explicit learning objective.
@@ -70,6 +72,8 @@ DoLa requires access to intermediate predictions, but no additional
 fine-tuning or retrieval. Its reliance on internal knowledge limits its
 ability to correct misinformation already learned by the model.
 
+\input{figures/fig_rag}
+
 ITI acts on activations rather than decoding scores. \citet{li2023iti} use
 probes trained on labeled question--answer pairs to select attention heads,
 then shift their activations along directions associated with truthful
@@ -81,6 +85,8 @@ uninformative responses, making intervention strength a practical trade-off.
 These results are not a direct comparison with DoLa because the model and
 evaluation protocols differ. Both approaches operate on internal knowledge;
 the next subsection considers supplying external evidence.
+
+\input{figures/fig3_cove}
 
 % ---- 5.3 do TV5 viết ở file riêng để tránh sửa trùng ----------------
 \input{sections/05_3_rag}
@@ -105,11 +111,6 @@ Additional verification prompts increase inference cost, and the verifier
 can still make mistakes. Thus, the revised response is not guaranteed to
 be factually correct.
 
-\input{figures/fig3_cove}
-
-\input{tables/tab3_mitigation}
-
-\FloatBarrier
 \paragraph{Synthesis.}
 Method selection therefore depends on access, preparation, and inference
 budgets, rather than a ranking across these different experiments.
@@ -121,5 +122,4 @@ effectiveness of that combination. Evaluations in \cref{sec:benchmarks}
 should consequently consider factuality, retained information, and cost
 together.
 
-\FloatBarrier
 \end{otherlanguage}

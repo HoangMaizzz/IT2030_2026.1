@@ -1,17 +1,17 @@
 % Figure 2 -- TV2. Original synthesis; arrows indicate lifecycle order.
-\begin{figure}[!htb]
+\begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  stage/.style={draw, rounded corners, fill=lifecolor, text width=4.2cm,
-                minimum height=0.8cm, align=center, font=\small\bfseries},
-  cause/.style={font=\small, align=center, text width=4.4cm},
+  stage/.style={draw, rounded corners, fill=lifecolor, text width=1.95cm,
+                minimum height=0.75cm, align=center, font=\footnotesize\bfseries},
+  cause/.style={font=\scriptsize, align=center, text width=2.25cm, inner sep=1pt},
   arr/.style={-Stealth, thick}]
   \node[stage] (d) {Data};
-  \node[stage, right=0.8cm of d] (t) {Training};
-  \node[stage, right=0.8cm of t] (i) {Inference};
+  \node[stage, right=0.4cm of d] (t) {Training};
+  \node[stage, right=0.4cm of t] (i) {Inference};
   \draw[arr] (d) -- (t);
   \draw[arr] (t) -- (i);
-  \node[cause, below=0.2cm of d] {Incorrect or stale facts\\Uneven coverage};
+  \node[cause, below=0.2cm of d] {Incorrect/stale facts\\Uneven coverage};
   \node[cause, below=0.2cm of t] {Prediction objective\\Unfamiliar SFT facts\\Incentives to guess};
   \node[cause, below=0.2cm of i] {Decoding choices\\Poor context use\\Reasoning failures};
 \end{tikzpicture}

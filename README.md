@@ -1,6 +1,6 @@
 # Khung LaTeX: Survey "Hallucination trong LLM"
 
-Template ACL (style chính thức từ github.com/acl-org/acl-style-files), bài viết bằng **tiếng Anh**, biên dịch bằng **pdfLaTeX**. Bài hiện trình bày **một cột**, đọc liên tục từ trên xuống; tùy chỉnh bố cục nằm trong `preamble.tex`.
+Template ACL (style chính thức từ github.com/acl-org/acl-style-files), bài viết bằng **tiếng Anh**, biên dịch bằng **pdfLaTeX**. Bài trình bày **hai cột** theo đúng template ACL gốc. Hình và bảng rộng dùng `figure*`/`table*` để trải hai cột.
 
 ## Cấu trúc thư mục
 

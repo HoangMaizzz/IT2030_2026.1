@@ -19,6 +19,9 @@
 \label{sec:detection}
 \owner{TV3}
 
+\input{tables/tab2_detection}
+\input{figures/fig_semantic_entropy}
+
 \Cref{sec:causes} explained why language models hallucinate; this section
 asks how we can tell when they have. Given a prompt and a response, a
 detector estimates whether the response, or a single claim within it, is
@@ -78,8 +81,6 @@ entropy and P(True) (both about 0.70), without any training data. It
 detects only \emph{confabulations}, errors that change between samples, and
 misses errors the model repeats consistently.
 
-\input{figures/fig_semantic_entropy}
-
 \subsection{Checking self-consistency}
 \label{sec:detect-consistency}
 
@@ -118,5 +119,4 @@ do not transfer well. Detection is therefore most useful as a trigger: once
 a likely hallucination is flagged, the system can decline to answer, warn
 the user, or apply the mitigation methods of \cref{sec:mitigation}.
 
-\input{tables/tab2_detection}
 \endgroup

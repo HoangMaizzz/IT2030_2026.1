@@ -28,21 +28,12 @@
 \usepackage{microtype}
 \usepackage{inconsolata}
 
-% --- One-column layout, keeping ACL fonts and citations -------------------
-\usepackage{etoolbox}
-\setlength{\titlebox}{12\baselineskip}
-\makeatletter
-\AtBeginDocument{%
-  \onecolumn
-  \raggedbottom
-  \patchcmd{\maketitle}
-    {\twocolumn[\@maketitle]}
-    {\@maketitle\suppressfloats[t]}
-    {}
-    {\PackageError{survey}{Cannot switch ACL title to one column}
-      {Check the maketitle definition in acl.sty.}}%
-}
-\makeatother
+% --- Two-column ACL layout -------------------------------------------------
+\setlength{\titlebox}{6cm}            % room for two rows of authors
+\renewcommand{\dbltopfraction}{0.9}   % let wide figures and tables sit near their text
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{3}
 
 % --- Math, tables, figures ------------------------------------------------
 \usepackage{amsmath,amssymb}

@@ -1,44 +1,6 @@
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{forest}
-  for tree={
-    grow'=0, draw=black!55, rounded corners=2pt, align=left, anchor=west,
-    child anchor=west, parent anchor=east, l sep=7mm, s sep=1.6mm,
-    edge={black!55}, forked edge, fork sep=3mm,
-    font=\small, inner xsep=4pt, inner ysep=3pt,
-  },
-  where level=0{fill=rootcolor, font=\small\bfseries, align=center}{},
-  where level=1{font=\small\bfseries, text width=2.5cm}{},
-  where level=2{text width=4.0cm}{},
-  where level=3{text width=9.3cm, fill=white}{},
-  [Hallucination\\in LLMs
-    [Types\\(\cref{sec:taxonomy}), fill=rootcolor
-      [Factuality, fill=factcolor
-        [{Factual contradiction, factual fabrication}]]
-      [Faithfulness, fill=faithcolor
-        [{Instruction, context, and logical inconsistency}]]]
-    [Causes\\(\cref{sec:causes}), fill=lifecolor
-      [Data, fill=lifecolor [{\citet{kandpal2023longtail}; \citet{mallen2023trust}}]]
-      [Training, fill=lifecolor [{\citet{gekhman2024finetuning}; \citet{sharma2024sycophancy}; \citet{kalai2025why}}]]
-      [Inference, fill=lifecolor [{\citet{liu2024lost}; \citet{zhang2024snowball}; \citet{yao2025reasoning}}]]]
-    [Detection\\(\cref{sec:detection}), fill=lifecolor
-      [External knowledge, fill=lifecolor [{\citet{min2023factscore}; \citet{wei2024longform}; \citet{niu2024ragtruth}}]]
-      [Uncertainty, fill=lifecolor [{\citet{kadavath2022know}; \citet{kuhn2023semantic}; \citet{farquhar2024semantic}}]]
-      [Self-consistency, fill=lifecolor [\citet{manakul2023selfcheckgpt}]]
-      [Hidden states, fill=lifecolor [{\citet{azaria2023internal}; \citet{kossen2024probes}; \citet{orgad2025llms}}]]]
-    [Mitigation\\(\cref{sec:mitigation}), fill=lifecolor
-      [Training, fill=lifecolor [{\citet{tian2024finetuning}; \citet{zhang2024rtuning}}]]
-      [Decoding and activations, fill=lifecolor [{\citet{li2023iti}; \citet{chuang2024dola}; \citet{shi2024cad}}]]
-      [Retrieval (RAG), fill=lifecolor [{\citet{lewis2020rag}; \citet{jiang2023flare}; \citet{asai2024selfrag}}]]
-      [Verification and revision, fill=lifecolor [{\citet{gao2023rarr}; \citet{dhuliawala2024cove}}]]]
-    [Evaluation\\(\cref{sec:benchmarks}), fill=lifecolor
-      [Short answers, fill=lifecolor [{\citet{lin2022truthfulqa}; \citet{wei2024simpleqa}; \citet{vu2024freshllms}}]]
-      [Recognition, fill=lifecolor [{\citet{li2023halueval}; \citet{niu2024ragtruth}}]]
-      [Long-form generation, fill=lifecolor [{\citet{min2023factscore}; \citet{wei2024longform}; \citet{ravichander2025halogen}}]]
-      [Unified and dynamic designs, fill=lifecolor [\citet{bang2025hallulens}]]]
-  ]
-\end{forest}}
+\includegraphics[width=\textwidth]{figures/fig1_taxonomy.pdf}
 \caption{Overview of this survey: types of hallucination, followed by causes,
 detection, mitigation, and evaluation, with representative papers.}
 \label{fig:taxonomy}

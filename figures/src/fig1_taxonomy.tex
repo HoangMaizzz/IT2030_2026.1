@@ -1,0 +1,68 @@
+% Source of figures/fig1_taxonomy.pdf. Rebuild: pdflatex fig1_taxonomy.tex, then move the PDF up one folder.
+\documentclass[11pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[edges]{forest}
+\definecolor{darkblue}{rgb}{0,0,0.5}
+\newcommand{\lk}[1]{\textcolor{darkblue}{#1}}
+\definecolor{factcolor}{HTML}{DCE9F5}
+\definecolor{faithcolor}{HTML}{FBE3D6}
+\definecolor{lifecolor}{HTML}{E2F0D9}
+\definecolor{rootcolor}{HTML}{EDEDED}
+\definecolor{plotblue}{HTML}{1F5A92}
+\definecolor{plotorange}{HTML}{C4551A}
+\definecolor{plotgrey}{HTML}{8A8A8A}
+% Font sizes of the ACL style
+\makeatletter
+\def\small{\@setsize\small{10pt}\ixpt\@ixpt}
+\def\footnotesize{\@setsize\footnotesize{10pt}\ixpt\@ixpt}
+\def\scriptsize{\@setsize\scriptsize{8pt}\viipt\@viipt}
+\makeatother
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\setlength{\textwidth}{16cm}\setlength{\columnwidth}{7.7cm}%
+\begin{forest}
+  for tree={
+    grow'=0, draw=black!55, rounded corners=2pt, align=left, anchor=west,
+    child anchor=west, parent anchor=east, l sep=7mm, s sep=1.6mm,
+    edge={black!55}, forked edge, fork sep=3mm,
+    font=\small, inner xsep=4pt, inner ysep=3pt,
+  },
+  where level=0{fill=rootcolor, font=\small\bfseries, align=center}{},
+  where level=1{font=\small\bfseries, text width=2.5cm}{},
+  where level=2{text width=4.0cm}{},
+  where level=3{text width=9.3cm, fill=white}{},
+  [Hallucination\\in LLMs
+    [Types\\(Section~\lk{2}), fill=rootcolor
+      [Factuality, fill=factcolor
+        [{Factual contradiction, factual fabrication}]]
+      [Faithfulness, fill=faithcolor
+        [{Instruction, context, and logical inconsistency}]]]
+    [Causes\\(Section~\lk{3}), fill=lifecolor
+      [Data, fill=lifecolor [{\lk{Kandpal et~al.} (\lk{2023}); \lk{Mallen et~al.} (\lk{2023})}]]
+      [Training, fill=lifecolor [{\lk{Gekhman et~al.} (\lk{2024}); \lk{Sharma et~al.} (\lk{2024}); \lk{Kalai et~al.} (\lk{2025})}]]
+      [Inference, fill=lifecolor [{\lk{Liu et~al.} (\lk{2024}); \lk{Zhang et~al.} (\lk{2024b}); \lk{Yao et~al.} (\lk{2025})}]]]
+    [Detection\\(Section~\lk{4}), fill=lifecolor
+      [External knowledge, fill=lifecolor [{\lk{Min et~al.} (\lk{2023}); \lk{Wei et~al.} (\lk{2024b}); \lk{Niu et~al.} (\lk{2024})}]]
+      [Uncertainty, fill=lifecolor [{\lk{Kadavath et~al.} (\lk{2022}); \lk{Kuhn et~al.} (\lk{2023}); \lk{Farquhar et~al.} (\lk{2024})}]]
+      [Self-consistency, fill=lifecolor [\lk{Manakul et~al.} (\lk{2023})]]
+      [Hidden states, fill=lifecolor [{\lk{Azaria and Mitchell} (\lk{2023}); \lk{Kossen et~al.} (\lk{2024}); \lk{Orgad et~al.} (\lk{2025})}]]]
+    [Mitigation\\(Section~\lk{5}), fill=lifecolor
+      [Training, fill=lifecolor [{\lk{Tian et~al.} (\lk{2024}); \lk{Zhang et~al.} (\lk{2024a})}]]
+      [Decoding and activations, fill=lifecolor [{\lk{Li et~al.} (\lk{2023b}); \lk{Chuang et~al.} (\lk{2024}); \lk{Shi et~al.} (\lk{2024})}]]
+      [Retrieval (RAG), fill=lifecolor [{\lk{Lewis et~al.} (\lk{2020}); \lk{Jiang et~al.} (\lk{2023}); \lk{Asai et~al.} (\lk{2024})}]]
+      [Verification and revision, fill=lifecolor [{\lk{Gao et~al.} (\lk{2023a}); \lk{Dhuliawala et~al.} (\lk{2024})}]]]
+    [Evaluation\\(Section~\lk{6}), fill=lifecolor
+      [Short answers, fill=lifecolor [{\lk{Lin et~al.} (\lk{2022b}); \lk{Wei et~al.} (\lk{2024a}); \lk{Vu et~al.} (\lk{2024})}]]
+      [Recognition, fill=lifecolor [{\lk{Li et~al.} (\lk{2023a}); \lk{Niu et~al.} (\lk{2024})}]]
+      [Long-form generation, fill=lifecolor [{\lk{Min et~al.} (\lk{2023}); \lk{Wei et~al.} (\lk{2024b}); \lk{Ravichander et~al.} (\lk{2025})}]]
+      [Unified and dynamic designs, fill=lifecolor [\lk{Bang et~al.} (\lk{2025})]]]
+  ]
+\end{forest}
+\end{document}

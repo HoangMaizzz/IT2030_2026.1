@@ -1,0 +1,46 @@
+% Source of figures/fig_rag.pdf. Rebuild: pdflatex fig_rag.tex, then move the PDF up one folder.
+\documentclass[11pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{factcolor}{HTML}{DCE9F5}
+\definecolor{faithcolor}{HTML}{FBE3D6}
+\definecolor{lifecolor}{HTML}{E2F0D9}
+\definecolor{rootcolor}{HTML}{EDEDED}
+\definecolor{plotblue}{HTML}{1F5A92}
+\definecolor{plotorange}{HTML}{C4551A}
+\definecolor{plotgrey}{HTML}{8A8A8A}
+% Font sizes of the ACL style
+\makeatletter
+\def\small{\@setsize\small{10pt}\ixpt\@ixpt}
+\def\footnotesize{\@setsize\footnotesize{10pt}\ixpt\@ixpt}
+\def\scriptsize{\@setsize\scriptsize{8pt}\viipt\@viipt}
+\makeatother
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\setlength{\textwidth}{16cm}\setlength{\columnwidth}{7.7cm}%
+\begin{tikzpicture}[
+  box/.style={draw=black!55, rounded corners=2pt, align=center, font=\small, inner sep=5pt,
+              text width=2.35cm, minimum height=1.05cm},
+  risk/.style={draw=black!55, dashed, rounded corners=2pt, fill=faithcolor, align=center,
+              font=\small, inner sep=4pt, text width=2.9cm, execute at begin node=\hyphenpenalty10000},
+  arr/.style={-Stealth, thick, black!65}, rl/.style={dashed, black!65}]
+  \node[box, fill=rootcolor] (q) at (0,0) {Question};
+  \node[box, fill=factcolor] (r) at (4.1,0) {Retriever};
+  \node[box, fill=factcolor] (p) at (8.2,0) {Question + retrieved passages};
+  \node[box, fill=factcolor] (g) at (12.3,0) {Generator (LLM)};
+  \node[box, fill=lifecolor] (a) at (12.3,1.9) {Answer};
+  \node[box, fill=rootcolor] (k) at (4.1,1.9) {Document index};
+  \draw[arr] (q)--(r); \draw[arr] (k)--(r); \draw[arr] (r)--(p); \draw[arr] (p)--(g); \draw[arr] (g)--(a);
+  \node[risk] (x1) at (4.1,-1.75) {Relevant document\\is missed};
+  \node[risk] (x2) at (8.2,-1.75) {Source is wrong or outdated};
+  \node[risk] (x3) at (12.3,-1.75) {Evidence is ignored\\or misread};
+  \draw[rl] (x1)--(r); \draw[rl] (x2)--(p); \draw[rl] (x3)--(g);
+\end{tikzpicture}
+\end{document}

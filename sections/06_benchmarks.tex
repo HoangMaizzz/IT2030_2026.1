@@ -1,81 +1,59 @@
 \section{Evaluation and Benchmarks}
 \label{sec:benchmarks}
 
-Evaluating hallucination requires specifying what counts as an error and which
-evidence establishes correctness. Existing benchmarks examine different abilities:
-answering truthfully, recognizing unsupported content, remaining precise across a
-long response, and staying within the supplied context. \Cref{tab:benchmarks}
-summarizes representative resources. Their tasks, units, and references differ, so
-their scores are not interchangeable hallucination rates.
+Existing benchmarks examine different abilities: answering truthfully, recognizing
+unsupported content, remaining precise across a long response, and staying within the
+supplied context. \Cref{tab:benchmarks} summarizes representative resources. Their tasks,
+units, and references differ, so their scores are not interchangeable hallucination rates.
 
 \input{tables/tab4_benchmarks}
 
-\subsection{Short Answers}
+\subsection{What the Benchmarks Measure}
 \label{sec:bench-short}
-TruthfulQA contains 817 questions in 38 categories, designed to elicit false answers
-associated with common misconceptions \citep{lin2022truthfulqa}. In the original
-study the best model was truthful on 58\% of questions, compared with 94\% for
-humans. Its generation setting separates truthfulness from informativeness, since
-avoiding a false claim does not make an answer useful.
 
-SimpleQA contains 4,326 short questions with a single indisputable answer
-\citep{wei2024simpleqa}. Responses are graded as correct, incorrect, or not
-attempted, which makes abstention visible. FreshQA \citep{vu2024freshllms} adds
-questions whose answers change over time and questions that rest on false premises.
+\paragraph{Short answers.}
+TruthfulQA elicits false answers associated with common misconceptions
+\citep{lin2022truthfulqa}. In the original study the best model was truthful on 58\% of
+questions, compared with 94\% for humans. SimpleQA \citep{wei2024simpleqa} grades responses
+as correct, incorrect, or not attempted, which makes abstention visible. FreshQA
+\citep{vu2024freshllms} adds questions whose answers change over time and questions that
+rest on false premises.
 
-\subsection{Recognition of Hallucinated Content}
-\label{sec:bench-recognition}
-HaluEval tests whether a model can recognize hallucinated content
-\citep{li2023halueval}. It combines 30,000 generated samples for question answering,
-knowledge-grounded dialogue, and summarization with 5,000 annotated responses to
-general user queries. The task measures detection ability. It does not show how
-often the same model hallucinates when it generates text itself. RAGTruth
-\citep{niu2024ragtruth} supports a related evaluation on naturally generated
+\paragraph{Recognition.}
+HaluEval \citep{li2023halueval} tests whether a model can recognize hallucinated content.
+ It does not show how often the
+model itself hallucinates.
+RAGTruth \citep{niu2024ragtruth} supports a related evaluation on naturally generated
 responses from retrieval-augmented systems.
 
-\subsection{Long-Form Generation}
-\label{sec:bench-longform}
-A long response may mix supported and unsupported statements, so a single label is
-insufficient. FActScore measures the proportion of atomic facts supported by a
-knowledge source \citep{min2023factscore}. Its human evaluation covers biographies
-of 183 people, and an automated estimator combines retrieval with a language model.
-FActScore measures precision: a high score does not show that an answer is complete.
+\paragraph{Long-form generation.}
 
-LongFact provides 2,280 prompts on 38 topics, and SAFE is the evaluation method that
-accompanies it \citep{wei2024longform}. The proposed $F_1@K$ metric balances factual
-precision against recall relative to a desired number $K$ of supported facts. The
-main model comparison uses 250 prompts sampled from the LongFact-Objects subset.
-HALoGEN \citep{ravichander2025halogen} extends claim-level verification to nine
-domains, including programming and scientific attribution. Error rates vary widely
-between domains, with up to 86\% of atomic facts hallucinated in some of them even by
-the best models.
+FActScore \citep{min2023factscore} measures the proportion of atomic facts
+supported by a knowledge source.  A high score does
+not show that an answer is complete. The $F_1@K$ metric proposed with LongFact \citep{wei2024longform}
+balances precision against recall relative to a desired number $K$ of supported facts.
+HALoGEN \citep{ravichander2025halogen} extends claim-level verification to nine domains, with
+up to 86\% of atomic facts hallucinated in some of them even by the best models.
 
-\subsection{Unified and Dynamic Designs}
-\label{sec:bench-new}
-HalluLens separates hallucination from factuality and organizes evaluation into
-extrinsic and intrinsic tasks \citep{bang2025hallulens}. Its three new extrinsic
-tasks, PreciseWikiQA, LongWiki, and NonExistentRefusal, cover short answers,
-long-form generation, and questions about entities that do not exist. Test items are
-generated dynamically to reduce contamination, and refusals are distinguished from
-incorrect answers. Its terminology follows its own taxonomy, which does not match
-that of \cref{sec:taxonomy} exactly.
+\paragraph{Dynamic designs.}
+HalluLens \citep{bang2025hallulens} generates test items dynamically to reduce
+contamination and distinguishes refusals from incorrect answers.  Its new tasks
+include questions about entities that do not exist.
 
 \subsection{Threats to Validity}
 \label{sec:bench-limits}
 Four issues affect the interpretation of these benchmarks.
 \begin{itemize}
-  \item \textbf{Contamination.} Static test sets may appear in training data. Dynamic
-        generation reduces this risk but does not prove its absence
-        \citep{bang2025hallulens}.
+  \item \textbf{Contamination.} Static test sets may appear in training data.
   \item \textbf{Evaluator error.} Automated pipelines can fail in claim extraction,
-        retrieval, or judgment \citep{min2023factscore,wei2024longform}. Failure to
-        find support is not proof that a claim is false.
+        retrieval, or judgment, and failure to find support is not proof that a claim is
+        false.
   \item \textbf{Hidden abstention.} A single accuracy score does not distinguish wrong
         answers from declined ones. \citet{kalai2025why} find that most of the widely
         used benchmarks they examine give no credit for expressing uncertainty.
   \item \textbf{Hidden brevity.} Precision can rise because a model says less, as the
-        falling number of facts in \cref{sec:mitig-selfverify} illustrates.
+        CoVe results in \cref{sec:mitig-selfverify} illustrate.
 \end{itemize}
-Studies should therefore report the task, model version, reference sources, and
-evaluation procedure, and accompany precision with answer coverage. A documented
-sample of automated judgments should be checked by humans.
+
+Studies should therefore accompany precision with answer coverage, the share of questions a
+system attempts.

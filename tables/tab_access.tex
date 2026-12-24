@@ -1,16 +1,17 @@
 \begin{table}[t]
 \centering
-\small
-\begin{tabularx}{\columnwidth}{@{}P{1.55cm} L L@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{@{}P{1.75cm} L L@{}}
 \toprule
 \textbf{Access} & \textbf{Detection} & \textbf{Mitigation} \\
 \midrule
 Text only & External checks; SelfCheckGPT; discrete semantic entropy & RAG with a frozen model; CoVe; RARR \\
-\addlinespace
-Token probabilities & P(True); semantic entropy & Confidence-triggered retrieval (FLARE) \\
-\addlinespace
+\addlinespace[2pt]
+Token probabilities & P(True); semantic entropy & FLARE \\
+\addlinespace[2pt]
 Open weights & Probes on hidden states & DoLa; CAD; ITI \\
-\addlinespace
+\addlinespace[2pt]
 Training & Learned confidence, P(IK) & FactTune; R-Tuning; Self-RAG \\
 \bottomrule
 \end{tabularx}

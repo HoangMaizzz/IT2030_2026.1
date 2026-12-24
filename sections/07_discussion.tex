@@ -5,79 +5,47 @@
 
 \subsection{Matching Remedies to Causes}
 \label{sec:synthesis}
-\Cref{tab:synthesis} connects the preceding sections. Three patterns stand out.
-
-\paragraph{The same symptom can have different causes.}
-A false date may reflect a missing fact, a learned misconception, a sampled
-alternative, or a retrieved passage that was ignored. Retrieval helps with the first,
-may help with the second, and does nothing for the last. Diagnosing the cause
-therefore matters more than selecting the method with the largest reported gain.
-
-\paragraph{Consistent errors are the hardest to detect.}
-Uncertainty and self-consistency expose errors that vary between samples. A
-misconception absorbed from the training data does not vary, so a method that
-consults only the model is unlikely to find it. For such errors, external evidence is
-the most dependable check.
-
-\paragraph{Evidence helps only if it is used.}
-Retrieval changes what a model could say and does not ensure that it says it.
-Faithfulness to retrieved text is a separate property that needs its own
+\Cref{tab:synthesis} connects the preceding sections.  First, the same symptom can have different causes. A false date may reflect a missing fact,
+a learned misconception, a sampled alternative, or a retrieved passage that was ignored.
+Retrieval helps with the first, may help with the second, and does nothing for the last,
+so diagnosing the cause comes first.
+Second, consistent errors are the hardest to detect. A misconception absorbed from the
+training data does not vary between samples, so external evidence is the most dependable
+check. Third, evidence helps only if it is used. Faithfulness to retrieved text needs its own
 interventions, such as context-aware decoding, and its own evaluation.
 
 \subsection{Guidance by Model Access}
 \label{sec:guidance}
-In practice, the available access often decides which methods are feasible.
-\Cref{tab:access} lists the options at each level. With only a text interface,
-retrieval combined with claim verification is the natural starting point when
-reliable sources exist, and sampling-based checks when they do not. Token
-probabilities allow cheaper confidence estimates. Open weights add probes and
-interventions on decoding or activations, and the ability to train adds methods that
-change what the model prefers to say. At every level, the system needs a policy for
-flagged responses, whether that is to abstain, to cite evidence, or to refer the
-question to a person.
+The available access often decides which methods are feasible (\cref{tab:access}). With
+only a text interface, retrieval combined with claim verification is the natural starting
+point when reliable sources exist, and sampling-based checks when they do not. 
 
 \input{tables/tab_access}
 
 \subsection{Open Problems}
 \label{sec:open-problems}
 
-\input{figures/fig_simpleqa}
-
 \paragraph{Calibrated abstention.}
 A system that avoids every difficult question makes few false claims and is of
-little use. \Cref{fig:simpleqa} illustrates why accuracy alone does not capture this
-trade-off. On SimpleQA, GPT-4o answered 38.2\% of questions correctly and attempted
-almost all of them, so 60.8\% of its responses were wrong. Claude~3.5 Sonnet
-answered fewer correctly (28.9\%) but declined 35.0\%, and was wrong on 36.1\%
-\citep{wei2024simpleqa}. Which behavior is preferable depends on the cost of an
-error. The open problem is to make caution depend on the available evidence and to
-compare systems at equal answer coverage. Scoring rules with explicit confidence
-targets (\cref{sec:causes-training}) are one proposal, and their effect on
-deployed models remains to be established.
+little use. On SimpleQA, GPT-4o answered 38.2\% of questions correctly and was wrong on
+60.8\%. Claude~3.5 Sonnet answered fewer correctly (28.9\%) but declined 35.0\%, and was
+wrong on 36.1\% \citep{wei2024simpleqa}.  The open problem is to make caution depend on the available evidence and to
+compare systems at equal answer coverage.
 
 \paragraph{Long-horizon reasoning and agents.}
-The mismatches between reasoning and answer reported by \citet{yao2025reasoning}, and
-the snowballing effect of \citet{zhang2024snowball}, caution against treating a longer
-explanation as verification. Both studies concern question answering. Whether the
-findings extend to agents is an open question, but the risk is plausible: an
-unsupported intermediate claim can become an assumption for later actions. Evaluation
-should examine intermediate claims and their consequences as well as the final answer.
+Mismatches between reasoning and answer \citep{yao2025reasoning} and the snowballing effect
+\citep{zhang2024snowball} caution against treating a longer explanation as verification.
+Whether these findings
+extend to agents, where an unsupported claim may shape later actions, is an open question. 
 
 \paragraph{Faithful use of evidence.}
-Most methods and benchmarks reviewed here target factuality. Less is known about how
-to ensure that a model follows supplied evidence, particularly when that evidence
-conflicts with its internal knowledge or when retrieved sources disagree with one
-another. Progress would benefit from benchmarks that vary the quality and position of
-evidence systematically.
+Most methods and benchmarks reviewed here target factuality. Less is known about how to
+ensure that a model follows supplied evidence, particularly when that evidence conflicts
+with its internal knowledge.
 
-\paragraph{Comparable and trustworthy evaluation.}
-Scores on different benchmarks answer different questions, and automated judges have
-errors of their own. Comparisons need a shared reporting standard that includes the
-reference sources, the treatment of abstention, the amount of content produced, and
-an audit of the judge against human assessment.
-
-\paragraph{Transfer of detectors.}
-Probes transfer poorly between skills \citep{orgad2025llms}, and learned confidence
-generalizes only partially \citep{kadavath2022know}. A detector validated on trivia
-questions may therefore be unreliable in medicine or law, where errors matter most.
-Evaluation under domain shift should be a standard requirement for detection methods.
+\paragraph{Trustworthy evaluation and transfer.}
+Automated judges have errors of their own, so they
+should be audited against human assessment. Probes transfer poorly between skills
+\citep{orgad2025llms}, and learned confidence generalizes only partially
+\citep{kadavath2022know}. A detector validated on trivia questions may therefore be
+unreliable in medicine or law, where errors are costly.

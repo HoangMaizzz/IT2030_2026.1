@@ -1,6 +1,7 @@
 \begin{table*}[t]
 \centering
-\small
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\textwidth}{@{}P{1.75cm} P{2.35cm} L L L P{2.75cm}@{}}
 \toprule
 \textbf{Family} & \textbf{Access needed} & \textbf{Cost} & \textbf{Strengths} & \textbf{Weaknesses} & \textbf{Examples} \\
@@ -11,21 +12,21 @@ External knowledge
   & Verdicts cite evidence and point to the unsupported claim
   & Limited by the coverage and quality of the source
   & \citet{min2023factscore}; \citet{wei2024longform}; \citet{niu2024ragtruth} \\
-\addlinespace
+\addlinespace[2pt]
 Uncertainty
   & Token probabilities; black-box for discrete semantic entropy
   & From one extra prompt to about ten samples
   & Semantic entropy needs no labeled data
   & Misses confident, consistent errors
   & \citet{kadavath2022know}; \citet{kuhn2023semantic}; \citet{farquhar2024semantic} \\
-\addlinespace
+\addlinespace[2pt]
 Self-consistency
   & Black-box
   & Many samples plus a scorer
   & Works with any text interface; needs no database
   & Misses consistent errors
   & \citet{manakul2023selfcheckgpt} \\
-\addlinespace
+\addlinespace[2pt]
 Hidden states
   & White-box
   & One pass, after training a probe

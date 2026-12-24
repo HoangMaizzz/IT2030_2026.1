@@ -1,138 +1,93 @@
 \section{Mitigating Hallucination}
 \label{sec:mitigation}
 
-The causes in \cref{sec:causes} motivate interventions at different stages of the
-lifecycle \citep{huang2025survey,lamba2026lifecycle}. We organize methods by what
-they change: the training objective, the computation at generation time, the
-evidence available to the model, or the response after it is drafted.
-\Cref{tab:mitigation} compares them, and \cref{fig:mitigation-results} shows
-reported gains for five representative methods. Most of these methods target
-factual errors, and their results should not be read as guarantees of faithfulness
-to every instruction or context.
+We organize mitigation methods by what they change: the training objective, the
+computation at generation time, the evidence available to the model, or the response
+after it is drafted. \Cref{tab:mitigation} compares them, and
+\cref{fig:mitigation-results} shows reported gains for five of them. Most target factual
+errors, and their results should not be read as guarantees of faithfulness.
 
 \input{tables/tab3_mitigation}
 
 \subsection{Training Interventions}
 \label{sec:mitig-training}
+FactTune \citep{tian2024finetuning} samples candidate responses, scores them for
+factuality, and uses the resulting preference pairs for Direct Preference Optimization.
+The scores come from FActScore or, without a reference, from the model's own confidence.
+For biographies written by Llama-2-7B, the proportion of correct claims rises from 68.7\%
+after supervised fine-tuning to 88.0\% with the reference-based variant. This does not
+contradict the finding that fine-tuning on new facts increases hallucination
+(\cref{sec:causes-training}): FactTune prefers claims that are already well supported and
+does not aim to inject new ones.
 
-\paragraph{Factuality as a training objective.}
-\citet{tian2024finetuning} introduce FactTune, which samples candidate responses,
-scores them for factuality, and uses the resulting preference pairs for Direct
-Preference Optimization (DPO). A reference-based variant scores atomic claims with
-FActScore, and reference-free variants estimate confidence from repeated samples.
-The preference signals are automatic and are not manually verified labels. Scoring
-is needed only during data preparation, so the tuned model generates at normal
-cost. For biographies written by Llama-2-7B, the proportion of correct claims rises
-from 68.7\% after supervised fine-tuning to 88.0\% with the reference-based variant
-\citep[Table~2]{tian2024finetuning}. This does not contradict the finding of
-\citet{gekhman2024finetuning} that fine-tuning on new facts increases
-hallucination (\cref{sec:causes-training}). FactTune prefers claims that are
-already well supported and does not aim to inject new ones.
-
-\paragraph{Learning to abstain.}
 A model can also be trained to recognize the limits of its knowledge. R-Tuning
 \citep{zhang2024rtuning} compares the model's own answers with the instruction data
 and appends an expression of certainty or uncertainty depending on whether the two
-agree. The tuned model is more accurate on the questions it chooses to answer,
-declines more questions it cannot answer, and transfers this behavior to unseen
-tasks. This addresses the incentive problem of
-\cref{sec:causes-training} more directly than adding facts does.
-\citet{wen2025abstention} survey abstention methods in depth.
+agree. The tuned model is more accurate on the questions it chooses to answer and declines
+more questions it cannot answer. \citet{wen2025abstention} survey abstention methods in
+depth.
 
 \subsection{Inference-Time Interventions}
 \label{sec:mitig-inference}
-When changing model weights is undesirable, interventions can modify how existing
-knowledge is turned into text.
 
-\paragraph{Contrastive decoding.}
-DoLa \citep{chuang2024dola} contrasts the final layer's token distribution with
-that of an earlier layer, selected dynamically by Jensen--Shannon divergence. On
-open-ended TruthfulQA, LLaMA-7B's \textit{True$\times$Info} score, which combines
-truthfulness and informativeness, rises from 26.9\% to 40.8\%. DoLa needs no
-additional training or retrieval, but it can only draw on knowledge the model
-already has. Context-aware decoding \citep{shi2024cad} applies the same principle to
-faithfulness. It contrasts output probabilities with and without the context, which
-strengthens the influence of the supplied evidence, particularly when that evidence
-conflicts with what the model has memorized.
+DoLa \citep{chuang2024dola} contrasts the final layer's
+token distribution with that of an earlier layer. On open-ended TruthfulQA, LLaMA-7B's
+\textit{True$\times$Info} score, which combines truthfulness and informativeness, rises
+from 26.9\% to 40.8\%. DoLa needs no training or retrieval, but it can only draw on
+knowledge the model already has. Context-aware decoding (CAD) \citep{shi2024cad} applies
+the same principle to faithfulness. It contrasts output probabilities with and without the
+context, which strengthens the influence of the supplied evidence.
 
-\paragraph{Activation editing.}
 Inference-Time Intervention (ITI) \citep{li2023iti} trains probes on labeled
 question--answer pairs to select attention heads, then shifts their activations
-along directions associated with truthful answers. On Alpaca,
-\textit{True$\times$Info} increases from 32.5\% to 65.1\% under two-fold
-cross-validation. A stronger intervention also makes answers less informative, so
-its strength must be tuned. The results for DoLa and ITI are not directly comparable, because
-the models and protocols differ.
+along directions associated with truthful answers. On Alpaca, \textit{True$\times$Info}
+increases from 32.5\% to 65.1\%. A stronger intervention also makes answers less
+informative, so its strength must be tuned.
 
 \input{figures/fig_mitigation_results}
-\input{figures/fig_rag}
 
 \subsection{Retrieval-Augmented Generation}
 \label{sec:mitig-rag}
 Retrieval-augmented generation (RAG) supplies external evidence for an answer. The
-original formulation combines a neural retriever over a Wikipedia index with a
-sequence-to-sequence generator, fine-tuning the query encoder and the generator
-jointly while the document encoder and index stay fixed \citep{lewis2020rag}.
-\citet{gao2023rag} distinguish \emph{naive}, \emph{advanced}, and \emph{modular}
-RAG, which range from a basic retrieve-then-generate pipeline to systems with
-optimized retrieval and interchangeable components. Many current pipelines use
-frozen models and require no training. RAG is well matched to rare or changing
-facts: retrieval reduces the dependence of accuracy on pre-training coverage
-\citep{kandpal2023longtail,mallen2023trust}, and adding search results to the prompt
-substantially improves answers about recent events \citep{vu2024freshllms}.
+original formulation fine-tunes a query encoder and a generator jointly over a fixed
+Wikipedia index \citep{lewis2020rag}. Later systems range from a basic
+retrieve-then-generate pipeline to modular designs \citep{gao2023rag}, and many use frozen
+models. RAG is well matched to rare or changing facts: retrieval reduces the dependence of
+accuracy on pre-training coverage \citep{kandpal2023longtail,mallen2023trust}, and adding
+search results to the prompt substantially improves answers about recent events
+\citep{vu2024freshllms}.
 
-\paragraph{Deciding when and what to retrieve.}
 Retrieving a fixed number of passages for every prompt is wasteful and can introduce
-irrelevant text. Three methods make retrieval conditional. Self-RAG
-\citep{asai2024selfrag} trains the generator to emit reflection tokens that decide
-when to retrieve and assess the relevance of a passage, the support it provides, and
-the utility of the response. FLARE \citep{jiang2023flare} retrieves again when the
-next predicted sentence contains low-confidence tokens. CRAG \citep{yan2024crag}
-scores the retrieved documents and falls back on web search when they are
-inadequate.
+irrelevant text. Self-RAG \citep{asai2024selfrag} trains the generator to emit reflection
+tokens that decide when to retrieve and assess whether a passage is relevant and supports
+the response. FLARE \citep{jiang2023flare} retrieves again when the next predicted sentence
+contains low-confidence tokens. CRAG \citep{yan2024crag} scores the retrieved documents and
+falls back on web search when they are inadequate.
 
-\paragraph{Remaining failure modes.}
-\Cref{fig:rag} marks three points at which a RAG system can still fail. The relevant
-document may be missed, the source itself may be wrong, or the model may ignore or
-misread correct evidence. The third is consistent with the position effects reported
-by \citet{liu2024lost} (\cref{sec:causes-inference}). Commercial systems illustrate
-the combined effect: legal research tools based on retrieval hallucinate less than a
-general-purpose model, but still do so in 17--33\% of queries
-\citep{magesh2025legal}. Evaluation of RAG should therefore separate retrieval
-quality, correctness of the answer, and support from the retrieved evidence.
-
-\input{figures/fig3_cove}
+A RAG system can still fail at three points: the relevant document may be missed, the
+source itself may be wrong, or the model may ignore or misread correct evidence.  The third is
+consistent with the findings of \citet{liu2024lost}. Evaluation of RAG
+should therefore separate retrieval quality, correctness of the answer, and support from the
+retrieved evidence.
 
 \subsection{Verification and Revision}
 \label{sec:mitig-selfverify}
 A response can also be checked and revised after it is drafted, which requires no
-internal access.
-
-\paragraph{Self-verification.}
-Chain-of-Verification (CoVe) \citep{dhuliawala2024cove} uses one LLM to draft an
-answer, plan verification questions, answer them, and produce a revised response
-(\cref{fig:cove}). In its factored variant, the questions are answered without
-access to the draft, which reduces the chance of repeating its errors. For
-biographies by Llama~65B, the factor+revise variant raises FActScore from 55.9 to
-71.4, while the average number of facts falls from 16.6 to 12.3
-\citep[Table~3]{dhuliawala2024cove}. Both numbers matter, because part of a gain in
-precision may come from saying less. Self-verification also has limits.
-\citet{huang2024selfcorrect} find that LLMs struggle to correct their own reasoning
-without external feedback and sometimes make it worse.
-
-\paragraph{Verification against evidence.}
-RARR \citep{gao2023rarr} instead searches for evidence about a drafted response and
-edits the parts that are unsupported while preserving the rest. It combines the
-strengths of retrieval with those of revision and can be applied to the output of
-any model.
+internal access. Chain-of-Verification (CoVe) \citep{dhuliawala2024cove} uses one LLM to
+draft an answer, plan verification questions, answer them, and produce a revised response.
+In its factored variant, the questions are answered without access to the draft, which
+reduces the chance of repeating its errors. For biographies by Llama~65B, the factor+revise
+variant raises FActScore from 55.9 to 71.4, while the average number of facts falls from
+16.6 to 12.3.  Part of such a gain may therefore come from saying less.  Self-verification also has limits, since LLMs struggle to correct their own reasoning
+without external feedback and sometimes make it worse \citep{huang2024selfcorrect}. RARR
+\citep{gao2023rarr} instead searches for evidence about a drafted response and edits the
+parts that are unsupported while preserving the rest.
 
 \subsection{Combining Interventions}
 \label{sec:mitig-synthesis}
-The choice of method depends on access, preparation cost, and inference budget, and
-the experiments above do not support a ranking. Because the interventions act at
-different points, combining them is attractive, but gains are not guaranteed to add
-up. Adding DoLa to FactTune improved the proportion of correct claims in three of
-four tested settings and slightly reduced it in the fourth
-\citep[Table~4]{tian2024finetuning}. \citet{dhuliawala2024cove} suggest retrieval
-during verification as future work. Evaluations should report factuality, the amount
-of information retained, and cost together.
+The experiments above use different models and protocols and do not support a ranking.
+Combining interventions that act at different points is attractive, but gains are not
+guaranteed to add up. Adding DoLa to FactTune improved the proportion of correct
+claims in three of four tested settings and slightly reduced it in the fourth
+\citep{tian2024finetuning}. Evaluations should report factuality, the amount of information
+retained, and cost together.

@@ -1,124 +1,89 @@
 \section{Why LLMs Hallucinate}
 \label{sec:causes}
 
-Hallucination can arise at several points in a model's lifecycle.
-\Cref{fig:causes} organizes the causes into data, training, and inference,
-following \citet{huang2025survey}. The stages interact: incomplete evidence can
-leave a knowledge gap, training can reward an unsupported answer, and inference
-can turn that answer into fluent text.
-
-\input{figures/fig2_causes}
+Following \citet{huang2025survey}, we group the causes of hallucination into data,
+training, and inference. \Cref{tab:synthesis} later pairs each cause with detectors and
+remedies.
 
 \subsection{Causes Related to Data}
 \label{sec:causes-data}
-Training corpora contain misinformation and knowledge that becomes outdated, and a
-model that learns to reproduce these corpora can reproduce their errors
-\citep{huang2025survey}. Coverage is also uneven. \citet{kandpal2023longtail}
-show that a model's accuracy on a factual question depends on how many
-pre-training documents are relevant to it, and present causal as well as
-correlational evidence. Larger models learn rare facts better, but the authors
-estimate that scale alone would have to increase by many orders of magnitude to
-close the gap. \citet{mallen2023trust} likewise find that scaling barely improves
-recall of facts about less popular entities. Events that occur after data
-collection are absent altogether: on questions about fast-changing knowledge,
-\citet{vu2024freshllms} find that models of all sizes struggle.
+Training corpora contain misinformation and outdated knowledge, which a model can
+reproduce \citep{huang2025survey}. Coverage is also uneven. \citet{kandpal2023longtail}
+show that accuracy on a factual question depends on how many pre-training documents are
+relevant to it, and estimate that scale alone would have to increase by many orders of
+magnitude to close the gap for rare facts. \citet{mallen2023trust} likewise find that
+scaling barely improves recall of facts about less popular entities. On questions about
+fast-changing knowledge, models of all sizes struggle \citep{vu2024freshllms}.
 
-Missing information and incorrect information are different problems. A gap can in
-principle be filled by supplying evidence at inference time, whereas a learned
-misconception may persist and be repeated with confidence. Either becomes a
-factuality hallucination when the model presents an unsupported completion as
-established knowledge.
+A gap can in principle be filled by supplying evidence at inference time, whereas a learned
+misconception may persist and be repeated with confidence.
 
 \subsection{Causes Related to Training}
 \label{sec:causes-training}
 
 \paragraph{Pre-training.}
 Next-token prediction rewards matching observed text and does not check statements
-against reality. Theoretical work suggests that some errors follow even from
-error-free data. \citet{kalai2024calibrated} consider arbitrary facts that cannot
-be inferred from others, such as a person's birthday. They show that a calibrated
-model must hallucinate on such facts at a rate close to the fraction that appear
-exactly once in training. \citet{kalai2025why} extend the argument by relating
-generation to binary classification: up to correction terms, the generative error
-rate is at least twice the error rate of deciding whether a candidate output is
-valid. If valid and invalid statements cannot be reliably told apart, some invalid
-ones will be generated.
+against reality. Some errors follow even from error-free data.
+\citet{kalai2024calibrated} show that, for arbitrary facts that cannot be inferred from
+others, such as a person's birthday, a calibrated model must hallucinate at a rate close
+to the fraction of facts that appear exactly once in training. \citet{kalai2025why} relate
+generation to binary classification: up to correction terms, the generative error rate is
+at least twice the error rate of deciding whether a candidate output is valid.
 
 \paragraph{Supervised fine-tuning.}
 Fine-tuning can require a model to assert what it does not know.
-\citet{gekhman2024finetuning} study this in controlled closed-book question
-answering (QA). Examples that introduce new facts are learned more slowly than
-those consistent with the model's existing knowledge, and as they are eventually
-learned, the model's tendency to hallucinate increases, including on facts it
-previously knew. The study uses one model and a restricted QA setting. It
-identifies a risk of this training regime and does not establish that all
-fine-tuning harms factuality. This qualification matters when knowledge injection
-is compared with factuality-oriented training (\cref{sec:mitig-training}).
+\citet{gekhman2024finetuning} study this in closed-book question answering (QA). Examples
+that introduce new facts are learned slowly, and as they are eventually learned, the
+model's tendency to hallucinate increases. The study uses one model and a restricted
+setting, so it identifies a risk and does not establish that all fine-tuning harms
+factuality.
 
 \input{figures/fig_incentives}
 
 \paragraph{Preference optimization and evaluation incentives.}
-Human feedback can favor answers that please over answers that are correct.
-\citet{sharma2024sycophancy} find that responses matching a user's stated views
-are more likely to be preferred, and that both people and preference models
-sometimes choose a convincing sycophantic response over a correct one.
-Evaluation reinforces guessing more directly. If a wrong answer and ``I do not
-know'' both score zero, a guess can only help \citep{kalai2025why}. Suppose
-instead that a correct answer earns one point, an abstention zero, and an error
-costs $t/(1-t)$ points. A model that is correct with probability $p$ then has the
-expected score
+Human feedback can favor answers that please over answers that are correct: people and
+preference models sometimes choose a convincing sycophantic response over a correct one
+\citep{sharma2024sycophancy}. Evaluation reinforces guessing more directly. If a wrong
+answer and ``I do not know'' both score zero, a guess can only help
+\citep{kalai2025why}. Suppose instead that a correct answer earns one point, an abstention
+zero, and an error costs $t/(1-t)$ points. A model that is correct with probability $p$
+then has the expected score
 \begin{equation}
   \mathbb{E}[\text{score}] = p - (1-p)\,\frac{t}{1-t},
   \label{eq:incentive}
 \end{equation}
-which is positive only when $p > t$. \Cref{fig:incentives} shows the
-consequence: under binary grading ($t=0$) answering is never worse than
-abstaining, whereas an explicit penalty makes abstention the better choice below
-the stated threshold. Changing these incentives is different from adding more
-facts to the training set.
+which is positive only when $p > t$. As \cref{fig:incentives} shows, answering is never
+worse than abstaining under binary grading ($t=0$), whereas an explicit penalty makes
+abstention the better choice below the stated threshold.
 
 \subsection{Causes Related to Inference}
 \label{sec:causes-inference}
 
 \paragraph{Decoding.}
-Decoding determines which continuation is produced from the learned distribution.
-\citet{lee2022factuality} find that the randomness introduced by nucleus sampling
-can harm factuality. Deterministic decoding is not a guarantee, however, since
-choosing the most likely continuation does not verify it.
+The randomness introduced by nucleus sampling can harm factuality
+\citep{lee2022factuality}.  Yet the most likely continuation may also be wrong.
 
 \paragraph{Use of context.}
-Evidence already present in a prompt can be poorly used. \citet{liu2024lost} test
-multi-document QA and key-value retrieval and find that performance often falls
-when the relevant information is in the middle of a long context. With 20
-documents, the accuracy of GPT-3.5-Turbo ranged from 75.8\% when the answer was
-in the first document to 53.8\% at the worst position, which is below its 56.1\%
-accuracy with no documents at all. The result concerns the use of information and
-is not a hallucination rate, but it helps explain why supplying retrieved
-documents may fail to prevent errors (\cref{sec:mitig-rag}).
+Evidence already present in a prompt can be poorly used. \citet{liu2024lost} find that
+performance often falls when the relevant information is in the middle of a long context.
+In QA with 20 documents, the accuracy of GPT-3.5-Turbo ranged from 75.8\% when the answer
+was in the first document to 53.8\% at the worst position, below its 56.1\% accuracy with
+no documents at all.
 
 \paragraph{Error propagation and reasoning.}
-Because text is generated sequentially, an early mistake becomes part of the
-context for what follows. \citet{zhang2024snowball} show that models which commit
-to a wrong answer then justify it with further false claims, many of which they
-can identify as wrong when asked separately: 67\% for GPT-3.5 and 87\% for GPT-4.
-Longer reasoning is not a sufficient remedy. \citet{yao2025reasoning} compare
-released reasoning models on SimpleQA and TriviaQA. Models trained with
-supervised fine-tuning followed by reinforcement learning generally improve,
-while pipelines based only on distillation or only on reinforcement learning tend
-to do worse. The authors identify repeated flawed reasoning and mismatches
-between a reasoning trace and its final answer. As the training histories of the
-released models cannot be fully controlled, these comparisons are not isolated
-causal estimates.
+Because text is generated sequentially, an early mistake becomes part of the context for
+what follows. \citet{zhang2024snowball} show that models justify a wrong answer with
+further false claims, many of which they can identify as wrong when asked separately:
+67\% for GPT-3.5 and 87\% for GPT-4. Longer reasoning is not a sufficient remedy. Comparing
+released reasoning models, \citet{yao2025reasoning} find that supervised fine-tuning
+followed by reinforcement learning generally improves factuality, while pipelines based
+only on distillation or only on reinforcement learning tend to do worse. The training histories of
+the models cannot be fully controlled, so these are not isolated causal estimates.
 
 \subsection{Can Hallucination Be Eliminated?}
 \label{sec:causes-theory}
-\citet{xu2024inevitable} formalize hallucination as disagreement with a computable
-ground-truth function and show that, for any computable LLM, some such function
-exists on which it errs. This rules out a universal guarantee. It does not
-establish a minimum error rate on a particular benchmark or preclude reliable
-answers within a restricted domain. The statistical bound of
-\citet{kalai2024calibrated} is similarly limited: it concerns calibrated
-pre-trained models. \citet{kalai2025why} argue that a model can avoid such errors
-by abstaining when it is uncertain. Practical progress therefore requires both
-reducing errors and recognizing when an answer lacks support, which is the subject
-of the next section.
+\citet{xu2024inevitable} show that, for any computable LLM, some computable ground-truth
+function exists on which it errs. This rules out a universal guarantee, but it does not
+set a minimum error rate on a particular benchmark or preclude reliable answers within a
+restricted domain. \citet{kalai2025why} argue that a model can avoid such errors by
+abstaining when it is uncertain. 

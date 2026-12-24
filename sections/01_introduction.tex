@@ -3,33 +3,25 @@
 
 In 2023, a United States federal court sanctioned two lawyers and their firm for
 a filing that cited judicial opinions which did not exist. ChatGPT had generated
-them, and the lawyers continued to stand by them after the court had questioned
-their existence \citep{mata2023avianca}. The episode was not an isolated
-curiosity. When asked specific, verifiable questions about randomly chosen
-federal court cases, ChatGPT~4 hallucinated 58\% of the time and Llama~2 88\%
-\citep{dahl2024legal}. Commercial legal research tools that ground their answers
-in retrieved documents do better, yet they still hallucinate between 17\% and
-33\% of the time \citep{magesh2025legal}.
+them \citep{mata2023avianca}. The episode was not an isolated curiosity. When asked
+specific, verifiable questions about randomly chosen federal court cases, ChatGPT~4
+hallucinated 58\% of the time and Llama~2 88\% \citep{dahl2024legal}. Commercial
+legal research tools that ground their answers in retrieved documents do better, yet
+they still hallucinate between 17\% and 33\% of the time \citep{magesh2025legal}.
 
 These failures are instances of \emph{hallucination}: fluent, plausible output
-that is false, unverifiable, or unfaithful to its input. Two properties make the
-problem hard. First, a wrong answer is written in the same confident register as
-a right one, so readers cannot rely on style as a warning. Second, the behavior
-is partly a product of how models are built and scored. \citet{kalai2025why}
-argue that common training and evaluation procedures reward guessing over
-acknowledging uncertainty. Responsibility for the result also falls on those who
-deploy these systems: a Canadian tribunal held Air Canada liable for incorrect
-information given by the chatbot on its website, whose underlying technology was
-not described \citep{moffatt2024aircanada}.
+that is false, unverifiable, or unfaithful to its input. A wrong answer is written in
+the same confident register as a right one, so readers cannot rely on style as a
+warning. The behavior is also partly a product of how models are built and scored:
+\citet{kalai2025why} argue that common training and evaluation procedures reward
+guessing over acknowledging uncertainty. Responsibility can fall on those who deploy these systems.  A Canadian tribunal held Air Canada liable for incorrect
+information given by its chatbot
+\citep{moffatt2024aircanada}.
 
-Research on hallucination has grown quickly and is spread across work on model
-training, uncertainty estimation, interpretability, retrieval, and evaluation.
-Findings from one area often bear on another. For example, a detector that
-measures disagreement between samples cannot reveal a misconception the model
-learned from its data, and retrieval cannot help a model that ignores what is
-retrieved. This survey connects these strands by following a hallucination from
-its origin to its detection, mitigation, and measurement. It addresses four
-questions:
+Research on hallucination is spread across work on training, uncertainty estimation,
+interpretability, retrieval, and evaluation, and findings from one area often bear on
+another. This survey connects these strands by following a hallucination from its origin
+to its detection, mitigation, and measurement. It addresses four questions:
 \begin{enumerate}[label=\textbf{RQ\arabic*.},leftmargin=*]
   \item Why do LLMs hallucinate, and at which stage do the causes arise?
   \item How can hallucinations be detected, and what access to the model does
@@ -40,35 +32,21 @@ questions:
         interpreted?
 \end{enumerate}
 
-\input{tables/tab_related_surveys}
-
 \paragraph{Relation to prior surveys.}
-\Cref{tab:related} positions this work. \citet{ji2023survey} review
-hallucination across natural language generation tasks.
+\citet{ji2023survey} review hallucination across natural language generation tasks.
 \citet{huang2025survey}, \citet{zhang2025siren}, and \citet{alansari2025survey}
 provide broad reviews of hallucination in LLMs, and \citet{lamba2026lifecycle}
-code a focused corpus by lifecycle stage. We build on these taxonomies and do not
-propose a competing one. Our emphasis is on the links between stages: which
-detectors can expose which causes, which interventions address them, and what
-remains unresolved.
+code a focused corpus by lifecycle stage. We build on these taxonomies and
+emphasize the links between stages: which detectors can expose which causes, which
+interventions address them, and what remains unresolved.
 
 \paragraph{Contributions.}
-This survey makes three contributions:
+This survey, outlined in \cref{fig:taxonomy}, makes three contributions:
 \begin{itemize}
   \item It gives a two-axis account of hallucination with explicit definitions
-        that connect error types to their lifecycle origins
-        (\cref{sec:taxonomy,sec:causes}).
+        that connect error types to their lifecycle origins.
   \item It compares detection methods, mitigation methods, and benchmarks on
         common criteria, including access requirements, cost, and known failure
-        modes (\cref{tab:detection,tab:mitigation,tab:benchmarks}).
-  \item It synthesizes these comparisons into a map from causes to remedies
-        (\cref{tab:synthesis}), guidance by level of model access
-        (\cref{tab:access}), and a set of open problems (\cref{sec:discussion}).
+        modes.
+  \item It synthesizes these comparisons into a map from causes to remedies, guidance by level of model access, and a set of open problems.
 \end{itemize}
-
-\paragraph{Organization.}
-\Cref{fig:taxonomy} gives an overview. \Cref{sec:taxonomy} defines
-hallucination and its types. \Cref{sec:causes,sec:detection,sec:mitigation}
-cover causes, detection, and mitigation. \Cref{sec:benchmarks} examines
-evaluation, \cref{sec:discussion} synthesizes the findings and discusses open
-problems, and \cref{sec:conclusion} concludes.

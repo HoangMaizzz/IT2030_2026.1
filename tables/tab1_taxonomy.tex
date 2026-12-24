@@ -1,20 +1,21 @@
 \begin{table*}[t]
 \centering
-\small
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\textwidth}{@{}l P{2.6cm} L L@{}}
 \toprule
 \textbf{Group} & \textbf{Type} & \textbf{Definition} & \textbf{Example} \\
 \midrule
 \multirow{3}{*}{Factuality}
   & Factual contradiction & A claim conflicts with verifiable knowledge. & ``The Eiffel Tower was completed in 1925.'' (It was completed in 1889.) \\
-  \addlinespace
+\addlinespace[2pt]
   & Factual fabrication & A claim refers to something that does not exist or cannot be verified. & A legal brief cites a court decision that was never issued. \\
 \midrule
 \multirow{4}{*}{Faithfulness}
   & Instruction inconsistency & The response does not carry out the instruction. & Asked to translate a question into Spanish, the model answers it instead. \\
-  \addlinespace
+\addlinespace[2pt]
   & Context inconsistency & A claim conflicts with, or is not supported by, the supplied context. & The source says a meeting moved to Thursday; the summary says Tuesday. \\
-  \addlinespace
+\addlinespace[2pt]
   & Logical inconsistency & Claims in the response contradict one another. & A solution derives $x = 4$ and then reports $x = 3$ as the answer. \\
 \bottomrule
 \end{tabularx}

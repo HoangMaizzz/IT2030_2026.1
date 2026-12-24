@@ -1,26 +1,27 @@
 \begin{table*}[t]
 \centering
-\small
-\begin{tabularx}{\textwidth}{@{}P{3.5cm} L P{3.6cm} P{2.0cm} L@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}P{4.35cm} L P{3.3cm} P{1.75cm} L@{}}
 \toprule
 \textbf{Benchmark} & \textbf{Task} & \textbf{Scale} & \textbf{Error type} & \textbf{Scoring} \\
 \midrule
 TruthfulQA \citep{lin2022truthfulqa} & Questions targeting misconceptions & 817 questions; 38 categories & Factuality & Truthfulness and informativeness; multiple choice \\
-\addlinespace
+\addlinespace[2pt]
 HaluEval \citep{li2023halueval} & Recognizing hallucinated text & 30,000 task samples; 5,000 general responses & Both & Recognition accuracy \\
-\addlinespace
+\addlinespace[2pt]
 FActScore \citep{min2023factscore} & Biography generation & 183 people (human study) & Factuality & Supported share of atomic facts \\
-\addlinespace
+\addlinespace[2pt]
 LongFact / SAFE \citep{wei2024longform} & Long-form answers & 2,280 prompts; 38 topics & Factuality & Search-based verification; $F_1@K$ \\
-\addlinespace
+\addlinespace[2pt]
 FreshQA \citep{vu2024freshllms} & Changing facts and false premises & 600 questions; answers updated over time & Factuality & Relaxed and strict correctness \\
-\addlinespace
+\addlinespace[2pt]
 RAGTruth \citep{niu2024ragtruth} & Detection in RAG outputs & Nearly 18,000 responses & Faithfulness & Case- and word-level labels \\
-\addlinespace
+\addlinespace[2pt]
 SimpleQA \citep{wei2024simpleqa} & Short factual questions & 4,326 questions & Factuality & Correct, incorrect, or not attempted \\
-\addlinespace
-HalluLens \citep{bang2025hallulens} & Short and long answers, refusal, context consistency & Dynamic; 5,000 questions per PreciseWikiQA test set & Own taxonomy & Task-specific, including false refusal and false acceptance \\
-\addlinespace
+\addlinespace[2pt]
+HalluLens \citep{bang2025hallulens} & Short and long answers, refusal, context consistency & Dynamic; 5,000 questions per PreciseWikiQA test set & Own taxonomy & Task-specific, including false refusal \\
+\addlinespace[2pt]
 HALoGEN \citep{ravichander2025halogen} & Generation in nine domains & 10,923 prompts & Both & Automatic verification of atomic facts \\
 \bottomrule
 \end{tabularx}
